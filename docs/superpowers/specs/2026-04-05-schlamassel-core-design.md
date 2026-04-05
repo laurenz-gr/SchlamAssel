@@ -336,7 +336,7 @@ Roster-Philosophie: **kleiner Pool pro Run** (3–5 eigene Assel), nicht 50 Stü
 
 - **Nutzer-Review** dieser Datei (siehe Abschnitt 15).  
 - Danach optional: **Playtest-Plan** (Szenarien, Metriken: „fühlt sich Niederlage lehrreich an?“) statt Implementation-Plan, solange kein Code-Scope festliegt.  
-- Wenn Code-Start gewünscht: separates technisches Architektur-Dokument (Simulationstakt, Speicherformat, UI-Screens).
+- Wenn Code-Start gewünscht: separates technisches Architektur-Dokument (Simulationstakt, Speicherformat, UI-Screens). **Aktueller Implementierungsplan (MVP Vertical Slice):** [docs/superpowers/plans/2026-04-05-schlamassel-mvp-implementation.md](../plans/2026-04-05-schlamassel-mvp-implementation.md).
 
 ---
 
