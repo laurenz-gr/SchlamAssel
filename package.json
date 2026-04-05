@@ -7,6 +7,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "demo": "tsx src/cli/demoRace.ts",
+    "play": "tsx src/cli/playInteractive.ts",
     "build": "tsc"
   },
   "devDependencies": {

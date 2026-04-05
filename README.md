@@ -12,21 +12,29 @@ Roguelike-Rennstall mit Kellerasseln (Design + MVP-Simulation). Siehe [Core GDD]
 npm install
 ```
 
-## Spielen (aktuell: Terminal-Demo)
+## Spielen
 
-Ein vollständiges Rennen mit Log, Quoten, fest eingebauten Beispiel-Wetten und Post-Mortem:
+### Interaktiv (eigene Wetten, readline)
+
+Ein Rennen mit Eingabe von Seed, WIN- und optionaler PLACE-Wette über die Tastatur:
+
+```bash
+npm run play
+```
+
+### Demo (fest verdrahtet)
+
+Vollständiges Rennen mit ausführlicherem Segment-Log, Quoten und fest eingebauten Beispiel-Wetten plus Post-Mortem:
 
 ```bash
 npm run demo
 ```
 
-Anderes Ergebnis (deterministischer Seed):
+Anderes Ergebnis (deterministischer Seed, nur Demo):
 
 ```bash
 SEED=123 npm run demo
 ```
-
-**Hinweis:** Es gibt noch keine interaktive Eingabe – Wetten und Asseln sind im Demo-Skript fest verdrahtet. Nächster Schritt wäre z. B. readline/prompt oder eine Web-UI.
 
 ## Tests
 
