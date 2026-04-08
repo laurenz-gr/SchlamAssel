@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TraitData" load_steps=2 format=3 uid="uid://trait_tunnelblick"]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_key = "tunnelblick"
+display_name = "TRAIT_TUNNELBLICK_NAME"
+description = "TRAIT_TUNNELBLICK_DESC"
+rarity = 2
+placeholder_color = Color(0.45, 0.42, 0.38, 1)
+narrow_track_bonus = 0.7
+cornering_bonus = 0.35

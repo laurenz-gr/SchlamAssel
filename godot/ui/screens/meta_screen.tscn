@@ -1,0 +1,119 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://ui/screens/meta_screen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/components/header_bar.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://ui/components/stat_row.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://ui/components/reward_card.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://ui/components/footer_action_bar.tscn" id="5"]
+[node name="MetaScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+[node name="HeaderBar" parent="SafeArea/Layout" instance=ExtResource("2")]
+layout_mode = 2
+[node name="ProgressRows" type="VBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+[node name="StatRow" parent="SafeArea/Layout/ProgressRows" instance=ExtResource("3")]
+layout_mode = 2
+[node name="TwRow" parent="SafeArea/Layout/ProgressRows" instance=ExtResource("3")]
+layout_mode = 2
+[node name="UnlockHistory" parent="SafeArea/Layout" instance=ExtResource("4")]
+layout_mode = 2
+[node name="ChallengePanel" type="VBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 6
+[node name="ChallengeTitle" type="Label" parent="SafeArea/Layout/ChallengePanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "UI_META_CHALLENGES_TITLE"
+[node name="ChallengeHint" type="Label" parent="SafeArea/Layout/ChallengePanel"]
+layout_mode = 2
+autowrap_mode = 2
+text = "UI_META_CHALLENGES_HINT"
+[node name="ChallengeRows" type="VBoxContainer" parent="SafeArea/Layout/ChallengePanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+[node name="UnlockShop" type="PanelContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+[node name="Margin" type="MarginContainer" parent="SafeArea/Layout/UnlockShop"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+[node name="Layout" type="VBoxContainer" parent="SafeArea/Layout/UnlockShop/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+[node name="Title" type="Label" parent="SafeArea/Layout/UnlockShop/Margin/Layout"]
+layout_mode = 2
+text = ""
+[node name="Hint" type="Label" parent="SafeArea/Layout/UnlockShop/Margin/Layout"]
+layout_mode = 2
+autowrap_mode = 2
+text = ""
+[node name="ScrollContainer" type="ScrollContainer" parent="SafeArea/Layout/UnlockShop/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 200)
+horizontal_scroll_mode = 0
+[node name="UnlockRows" type="VBoxContainer" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+[node name="RowTemplate" type="PanelContainer" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows"]
+visible = false
+layout_mode = 2
+[node name="Margin" type="MarginContainer" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows/RowTemplate"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+[node name="Layout" type="VBoxContainer" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows/RowTemplate/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+[node name="Name" type="Label" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows/RowTemplate/Margin/Layout"]
+layout_mode = 2
+text = ""
+[node name="Badge" type="Label" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows/RowTemplate/Margin/Layout"]
+layout_mode = 2
+horizontal_alignment = 2
+text = ""
+[node name="Details" type="RichTextLabel" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows/RowTemplate/Margin/Layout"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+text = ""
+[node name="Actions" type="HBoxContainer" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows/RowTemplate/Margin/Layout"]
+layout_mode = 2
+[node name="BuyButton" type="Button" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows/RowTemplate/Margin/Layout/Actions"]
+layout_mode = 2
+text = ""
+[node name="Status" type="Label" parent="SafeArea/Layout/UnlockShop/Margin/Layout/ScrollContainer/UnlockRows/RowTemplate/Margin/Layout/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = ""
+[node name="Footer" type="HBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+[node name="FooterActionBar" parent="SafeArea/Layout/Footer" instance=ExtResource("5")]
+layout_mode = 2

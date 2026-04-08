@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "test.ui_core_flow_e2e",
+      "name": "UI Core Flow E2E",
+      "kategorie": "qa_flow",
+      "beschreibung": "MainMenu -> Run -> Pause -> Result -> Endscreen -> MainMenu.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.pause_menu", "ui.endscreens"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": [],
+      "testbedarf": ["automated_integration"]
+    },
+    {
+      "id": "test.no_dead_end_scan",
+      "name": "UI-Sackgassen-Test",
+      "kategorie": "qa_navigation",
+      "beschreibung": "Alle slice-kritischen Buttons führen zu gültigem Ziel oder bewusstem Modal.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.main_menu_completion", "ui.confirm_dialog"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": [],
+      "testbedarf": ["automated_navigation_checks"]
+    },
+    {
+      "id": "test.pause_state_regression",
+      "name": "Pause-State Regression",
+      "kategorie": "qa_state",
+      "beschreibung": "Pause darf Gameplay stoppen, UI aber nicht einfrieren; Unpause muss sauber sein.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["sys.pause_controller"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": [],
+      "testbedarf": ["state_machine_integration"]
+    },
+    {
+      "id": "test.localization_fullscreen_smoke",
+      "name": "Lokalisierung Fullscreen Smoke",
+      "kategorie": "qa_localization",
+      "beschreibung": "DE/EN auf allen slice-kritischen Screens ohne fehlende Keys oder harte Overflows.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "partial",
+      "abhängigkeiten": ["text.pause_keys", "text.endscreen_keys"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": ["alle neuen Keys"],
+      "testbedarf": ["l10n_snapshot_checks", "missing_key_guard"]
+    },
+    {
+      "id": "test.settings_apply_persist",
+      "name": "Settings Apply & Persist",
+      "kategorie": "qa_settings",
+      "beschreibung": "Audio/UI-Scale/Locale wirken live und bleiben nach Neustart erhalten.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.settings_live_controls"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": [],
+      "testbedarf": ["integration_persist_tests"]
+    }
+  ]
+}

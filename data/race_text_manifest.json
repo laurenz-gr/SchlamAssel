@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "description": "Race UI / narrative keys — Pflege in en.po/de.po parallel halten.",
+  "pre_race": [
+    "UI_PRE_RACE_PARTICIPANTS_ROSTER",
+    "UI_PRE_RACE_DETAILS_QUAL",
+    "UI_PRE_RACE_YOUR_PICK",
+    "ODDS_EXPLAIN_QUAL_LINE",
+    "TRACK_PREVIEW_STATS_QUAL",
+    "RACE_TAG_SURFACE_MOSS",
+    "RACE_TAG_HUMID_WET"
+  ],
+  "race_live": [
+    "UI_RACE_STATUS_LIVE",
+    "UI_RACE_EVENT_KIND",
+    "UI_RACE_EVENT_INTRO"
+  ],
+  "result": [
+    "RESULT_WHY_QUAL_OPEN",
+    "RESULT_WHY_QUAL_PLACE",
+    "RESULT_WHY_QUAL_EVENTS",
+    "UI_FINISH_WINNER_LINE",
+    "UI_FINISH_YOUR_LINE",
+    "UI_FINISH_PAYOUT_QUAL"
+  ],
+  "racer_highlight": [
+    "UI_RACE_YOUR_ASSEL_MARK"
+  ]
+}

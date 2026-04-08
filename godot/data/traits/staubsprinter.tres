@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TraitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_key = "staubsprinter"
+display_name = "TRAIT_DRY_SPRINTER_NAME"
+description = "TRAIT_DRY_SPRINTER_DESC"
+rarity = 1
+placeholder_color = Color(0.7, 0.55, 0.3, 1)
+gravel_affinity_bonus = 0.25
+narrow_track_bonus = 0.2

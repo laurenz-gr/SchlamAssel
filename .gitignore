@@ -3,3 +3,7 @@ dist/
 coverage/
 *.log
 .DS_Store
+
+# Von localization_visual_snapshots.gd erzeugt (lokal/regression)
+godot/localization_snapshots/*.png
+godot/gui_stack_snapshots/*.png

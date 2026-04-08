@@ -1,0 +1,73 @@
+[gd_scene load_steps=3 format=3 uid="uid://shop"]
+
+[ext_resource type="Script" path="res://scenes/ui/shop_panel.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_stall_panel.png" id="2"]
+
+[node name="ShopPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Bg" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+patch_margin_left = 26
+patch_margin_top = 26
+patch_margin_right = 26
+patch_margin_bottom = 26
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Content" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Content/VBox"]
+layout_mode = 2
+text = "UI_SHOP_TITLE"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="Hint" type="Label" parent="Content/VBox"]
+layout_mode = 2
+text = "UI_SHOP_HINT"
+autowrap_mode = 2
+
+[node name="BuildSummary" type="RichTextLabel" parent="Content/VBox"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Offers" type="VBoxContainer" parent="Content/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12

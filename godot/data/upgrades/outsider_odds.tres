@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3 uid="uid://up_odds"]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+upgrade_name = "UPGRADE_OUTSIDER_ODDS_NAME"
+description = "UPGRADE_OUTSIDER_ODDS_DESC"
+is_relic = false
+effect_kind = 3
+effect_value = 0.12
+placeholder_color = Color(0.45, 0.4, 0.75, 1)

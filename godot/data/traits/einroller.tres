@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TraitData" load_steps=2 format=3 uid="uid://trait_einroller"]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_key = "einroller"
+display_name = "TRAIT_EINROLLER_NAME"
+description = "TRAIT_EINROLLER_DESC"
+rarity = 2
+placeholder_color = Color(0.55, 0.5, 0.45, 1)
+hazard_resist = 0.55

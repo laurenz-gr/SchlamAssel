@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TrackData" load_steps=2 format=3 uid="uid://track_moos"]
+
+[ext_resource type="Script" path="res://scripts/data/track_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+track_name = "TRACK_MOSS_OVAL_NAME"
+length = 95.0
+surface_type = 0
+humidity = 0.82
+temperature = 0.35
+turn_count = 3
+hazards = 1
+event_chance = 0.14
+visual_theme = "terrarium_moss"
+description = "TRACK_MOSS_OVAL_DESC"

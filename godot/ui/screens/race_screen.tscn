@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://ui/screens/race_screen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/components/header_bar.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://ui/components/race_status_chip.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://ui/components/race_event_feed.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://ui/components/footer_action_bar.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/race/race_scene.tscn" id="6"]
+
+[node name="RaceScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderBar" parent="SafeArea/Layout" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="RaceViewport" type="PanelContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 300)
+size_flags_vertical = 3
+theme_type_variation = &"PanelCard"
+
+[node name="RaceScene" parent="SafeArea/Layout/RaceViewport" instance=ExtResource("6")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RaceLegendBar" type="PanelContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+theme_type_variation = &"PanelCard"
+
+[node name="LegendMargin" type="MarginContainer" parent="SafeArea/Layout/RaceLegendBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="LegendVBox" type="VBoxContainer" parent="SafeArea/Layout/RaceLegendBar/LegendMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LegendTitle" type="Label" parent="SafeArea/Layout/RaceLegendBar/LegendMargin/LegendVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.82, 0.88, 0.94, 1)
+text = "UI_RACE_LEGEND_TITLE"
+
+[node name="LegendFlow" type="HFlowContainer" parent="SafeArea/Layout/RaceLegendBar/LegendMargin/LegendVBox"]
+layout_mode = 2
+
+[node name="Overlay" type="VBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StatusRow" type="HBoxContainer" parent="SafeArea/Layout/Overlay"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RaceStatusChip" parent="SafeArea/Layout/Overlay/StatusRow" instance=ExtResource("3")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="RaceEventFeed" parent="SafeArea/Layout/Overlay" instance=ExtResource("4")]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="FooterActionBar" parent="SafeArea/Layout" instance=ExtResource("5")]
+layout_mode = 2

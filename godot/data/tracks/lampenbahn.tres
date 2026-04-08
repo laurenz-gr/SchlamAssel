@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TrackData" load_steps=2 format=3 uid="uid://track_lampe"]
+
+[ext_resource type="Script" path="res://scripts/data/track_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+track_name = "TRACK_LAMP_ARENA_NAME"
+length = 110.0
+surface_type = 4
+humidity = 0.28
+temperature = 0.78
+turn_count = 2
+hazards = 2
+event_chance = 0.24
+visual_theme = "heat_lamp_arena"
+is_boss_track = true
+description = "TRACK_LAMP_ARENA_DESC"

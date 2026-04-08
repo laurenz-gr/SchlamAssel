@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "ui.main_menu_completion",
+      "name": "Main Menu vollständig",
+      "kategorie": "ui_shell",
+      "beschreibung": "Main Menu mit Continue, Credits/Info, Version und Beenden ergänzen.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "partial",
+      "abhängigkeiten": ["feat.confirm_dialog_standard"],
+      "asset-bedarf": ["ui/panel_credits"],
+      "sfx-bedarf": ["ui.button.hover", "ui.button.click"],
+      "vfx-bedarf": ["vfx.ui.hover_glow"],
+      "localization-bedarf": ["UI_ACTION_CONTINUE", "UI_ACTION_QUIT", "UI_CREDITS_*", "UI_VERSION_*"],
+      "testbedarf": ["menu_navigation_smoke"]
+    },
+    {
+      "id": "ui.pause_menu",
+      "name": "Pause-Menü",
+      "kategorie": "ui_system",
+      "beschreibung": "Pause-Overlay mit Resume, Settings, Return-to-Menu und Abandon Run.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["sys.pause_controller", "sys.modal_manager"],
+      "asset-bedarf": ["ui/screen_pause_menu"],
+      "sfx-bedarf": ["ui.confirm", "ui.cancel"],
+      "vfx-bedarf": [],
+      "localization-bedarf": ["UI_PAUSE_*"],
+      "testbedarf": ["flow_pause_resume"]
+    },
+    {
+      "id": "ui.endscreens",
+      "name": "Victory/GameOver Screens",
+      "kategorie": "ui_flow",
+      "beschreibung": "Endscreens in den aktiven `ui/`-Flow integrieren.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.pause_menu"],
+      "asset-bedarf": ["ui/screen_victory", "ui/screen_game_over"],
+      "sfx-bedarf": ["sting.victory.short", "sting.defeat.short"],
+      "vfx-bedarf": ["vfx.ui.victory_burst", "vfx.ui.defeat_poof"],
+      "localization-bedarf": ["UI_END_*"],
+      "testbedarf": ["flow_final_result_to_endscreen"]
+    },
+    {
+      "id": "ui.confirm_dialog",
+      "name": "Confirm-Dialog-Komponente",
+      "kategorie": "ui_glue",
+      "beschreibung": "Einheitlicher Confirm-Dialog für riskante Aktionen.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["sys.modal_manager"],
+      "asset-bedarf": ["ui/modal_confirm_dialog"],
+      "sfx-bedarf": ["ui.confirm", "ui.cancel", "ui.error"],
+      "vfx-bedarf": [],
+      "localization-bedarf": ["UI_CONFIRM_*"],
+      "testbedarf": ["confirm_no_state_change_on_cancel"]
+    },
+    {
+      "id": "ui.settings_live_controls",
+      "name": "Settings-Regler live wirksam",
+      "kategorie": "ui_settings",
+      "beschreibung": "Audio- und UI-Scale-Regler wirksam machen und speichern.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "partial",
+      "abhängigkeiten": ["sys.settings_save_model"],
+      "asset-bedarf": [],
+      "sfx-bedarf": ["ui.confirm"],
+      "vfx-bedarf": [],
+      "localization-bedarf": ["UI_LABEL_AUDIO_MASTER", "UI_LABEL_AUDIO_MUSIC", "UI_LABEL_AUDIO_SFX"],
+      "testbedarf": ["settings_audio_persist", "settings_ui_scale_persist"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TraitData" load_steps=2 format=3 uid="uid://trait_mooslaeufer"]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_key = "mooslaeufer"
+display_name = "TRAIT_MOOSLAEUFER_NAME"
+description = "TRAIT_MOOSLAEUFER_DESC"
+rarity = 2
+placeholder_color = Color(0.35, 0.65, 0.4, 1)
+moisture_score_bonus = 0.45
+moss_affinity_bonus = 0.35

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "description": "Race-Presentation Audio — IDs als Zielvorgaben für AudioManager / Ressourcen.",
+  "events": [
+    {"id": "race.start.count", "phase": "pre_go", "priority": "high", "loop": false},
+    {"id": "race.go.click", "phase": "go", "priority": "high", "loop": false},
+    {"id": "race.crowd.loop", "phase": "race", "priority": "medium", "loop": true},
+    {"id": "race.scuttle.loop", "phase": "race", "priority": "medium", "loop": true},
+    {"id": "race.overtake.swish", "phase": "race", "priority": "high", "loop": false},
+    {"id": "race.lead.change", "phase": "race", "priority": "medium", "loop": false},
+    {"id": "race.finish.line", "phase": "finish", "priority": "high", "loop": false},
+    {"id": "race.sting.win", "phase": "result", "priority": "high", "loop": false},
+    {"id": "race.sting.lose", "phase": "result", "priority": "high", "loop": false}
+  ]
+}

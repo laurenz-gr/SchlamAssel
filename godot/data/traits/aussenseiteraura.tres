@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TraitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_key = "underdog_aura"
+display_name = "TRAIT_UNDERDOG_AURA_NAME"
+description = "TRAIT_UNDERDOG_AURA_DESC"
+rarity = 3
+placeholder_color = Color(0.86, 0.77, 0.24, 1)
+moisture_score_bonus = 0.1
+pack_proximity_bonus = 0.12

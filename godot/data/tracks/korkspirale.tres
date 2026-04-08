@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TrackData" load_steps=2 format=3 uid="uid://track_kork"]
+
+[ext_resource type="Script" path="res://scripts/data/track_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+track_name = "TRACK_CORK_SPIRAL_NAME"
+length = 100.0
+surface_type = 1
+humidity = 0.42
+temperature = 0.48
+turn_count = 5
+hazards = 2
+event_chance = 0.12
+visual_theme = "cork_ramp"
+description = "TRACK_CORK_SPIRAL_DESC"

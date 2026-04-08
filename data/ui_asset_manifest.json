@@ -1,0 +1,176 @@
+{
+  "version": "1.1.0",
+  "project": "schlamassel",
+  "scope": "ui_refactor_foundation",
+  "scope_secondary": "ui_visual_cleanup_2026",
+  "items": [
+    {
+      "ui_element_id": "gui_manager",
+      "new_assets": [],
+      "new_states": ["layer_debug_overlay"],
+      "new_tooltips": [],
+      "new_text_keys": ["UI_PHASE_LOADING"],
+      "new_sfx": [],
+      "new_vfx": [],
+      "priority": "must_have",
+      "implementation_effort": "S"
+    },
+    {
+      "ui_element_id": "title_screen",
+      "new_assets": ["ui_title_logo_frame", "ui_title_cta_backplate"],
+      "new_states": ["default", "focus_primary_cta"],
+      "new_tooltips": [],
+      "new_text_keys": ["UI_TITLE_START", "UI_TITLE_SETTINGS", "UI_TITLE_META"],
+      "new_sfx": ["sfx_ui_title_confirm"],
+      "new_vfx": ["vfx_ui_title_focus_glow"],
+      "priority": "should_have",
+      "implementation_effort": "M"
+    },
+    {
+      "ui_element_id": "main_hud",
+      "new_assets": ["ui_hud_budget_icon", "ui_hud_risk_badge", "ui_hud_event_ticker_bg"],
+      "new_states": ["normal", "warning", "critical"],
+      "new_tooltips": ["TOOLTIP_HUD_RISK", "TOOLTIP_HUD_TRACK_CONDITION"],
+      "new_text_keys": ["UI_HUD_BUDGET", "UI_HUD_RISK_LEVEL", "UI_HUD_TRACK_CONDITION"],
+      "new_sfx": ["sfx_ui_budget_tick", "sfx_ui_risk_warning"],
+      "new_vfx": ["vfx_ui_budget_glow", "vfx_ui_risk_pulse"],
+      "priority": "must_have",
+      "implementation_effort": "M"
+    },
+    {
+      "ui_element_id": "pre_race_panel",
+      "new_assets": ["ui_card_assel_frame", "ui_track_condition_icons", "ui_selection_marker"],
+      "new_states": ["idle", "hover", "selected", "locked"],
+      "new_tooltips": ["TOOLTIP_PRE_RACE_TRACK", "TOOLTIP_PRE_RACE_TRAITS"],
+      "new_text_keys": ["UI_PRE_RACE_TITLE", "UI_PRE_RACE_CONTINUE_BETTING"],
+      "new_sfx": ["sfx_ui_assel_hover", "sfx_ui_assel_select"],
+      "new_vfx": ["vfx_ui_selection_ring_soft"],
+      "priority": "must_have",
+      "implementation_effort": "M"
+    },
+    {
+      "ui_element_id": "betting_panel",
+      "new_assets": ["ui_bet_card_win", "ui_bet_card_place", "ui_odds_delta_arrow_up", "ui_odds_delta_arrow_down"],
+      "new_states": ["editable", "invalid_budget", "confirm_ready", "confirmed"],
+      "new_tooltips": ["TOOLTIP_BET_ODDS_EXPLAIN", "TOOLTIP_BET_RISK"],
+      "new_text_keys": ["UI_BETTING_TOTAL_STAKE", "UI_BETTING_INVALID_BUDGET", "UI_BETTING_CONFIRM"],
+      "new_sfx": ["sfx_ui_bet_adjust", "sfx_ui_bet_invalid", "sfx_ui_bet_commit"],
+      "new_vfx": ["vfx_ui_odds_delta_flash", "vfx_ui_invalid_shake"],
+      "priority": "must_have",
+      "implementation_effort": "L"
+    },
+    {
+      "ui_element_id": "race_overlay",
+      "new_assets": ["ui_race_position_chip", "ui_race_trigger_marker", "ui_race_status_strip"],
+      "new_states": ["calm", "active_event", "danger"],
+      "new_tooltips": ["TOOLTIP_RACE_TRIGGER_ACTIVE", "TOOLTIP_RACE_STATUS"],
+      "new_text_keys": ["UI_RACE_OVERLAY_POSITION", "UI_RACE_OVERLAY_TRIGGER_ACTIVE"],
+      "new_sfx": ["sfx_ui_trigger_ping", "sfx_ui_position_shift"],
+      "new_vfx": ["vfx_ui_trigger_stamp", "vfx_ui_rank_swap_blip"],
+      "priority": "must_have",
+      "implementation_effort": "M"
+    },
+    {
+      "ui_element_id": "result_panel",
+      "new_assets": ["ui_result_summary_block", "ui_result_factor_bar", "ui_result_outcome_stamp"],
+      "new_states": ["win", "loss", "neutral"],
+      "new_tooltips": ["TOOLTIP_RESULT_FACTORS", "TOOLTIP_RESULT_NET"],
+      "new_text_keys": ["UI_RESULT_TITLE_WIN", "UI_RESULT_TITLE_LOSS", "UI_RESULT_PAYOUT_LINE"],
+      "new_sfx": ["sfx_ui_result_reveal", "sfx_ui_payout_countup"],
+      "new_vfx": ["vfx_ui_result_stamp_win", "vfx_ui_result_stamp_loss", "vfx_ui_payout_spark"],
+      "priority": "must_have",
+      "implementation_effort": "M"
+    },
+    {
+      "ui_element_id": "shop_panel",
+      "new_assets": ["ui_shop_card_common", "ui_shop_card_rare", "ui_shop_compare_marker"],
+      "new_states": ["affordable", "unaffordable", "selected"],
+      "new_tooltips": ["TOOLTIP_SHOP_SYNERGY", "TOOLTIP_SHOP_RARITY"],
+      "new_text_keys": ["UI_SHOP_COMPARE_HEADER", "UI_SHOP_PICK", "UI_SHOP_CANT_AFFORD"],
+      "new_sfx": ["sfx_ui_shop_hover", "sfx_ui_shop_pick"],
+      "new_vfx": ["vfx_ui_card_focus_soft", "vfx_ui_pick_confirm"],
+      "priority": "must_have",
+      "implementation_effort": "M"
+    },
+    {
+      "ui_element_id": "meta_progression_panel",
+      "new_assets": ["ui_meta_tab_icons", "ui_meta_milestone_node", "ui_meta_progress_track"],
+      "new_states": ["locked", "unlocked", "active_track"],
+      "new_tooltips": ["TOOLTIP_META_MILESTONE", "TOOLTIP_META_RESOURCE"],
+      "new_text_keys": ["UI_META_TITLE", "UI_META_PROGRESS_NEXT", "UI_META_NEW_UNLOCK"],
+      "new_sfx": ["sfx_ui_tab_switch_soft"],
+      "new_vfx": ["vfx_ui_node_unlock_ping"],
+      "priority": "should_have",
+      "implementation_effort": "L"
+    },
+    {
+      "ui_element_id": "settings_panel",
+      "new_assets": ["ui_settings_toggle", "ui_settings_slider_cap", "ui_focus_ring_strong"],
+      "new_states": ["default", "focused", "changed", "disabled"],
+      "new_tooltips": ["TOOLTIP_SETTINGS_LANGUAGE", "TOOLTIP_SETTINGS_REDUCE_MOTION"],
+      "new_text_keys": ["UI_SETTINGS_TITLE", "UI_SETTINGS_APPLY", "UI_SETTINGS_RESET"],
+      "new_sfx": ["sfx_ui_toggle_soft", "sfx_ui_apply"],
+      "new_vfx": [],
+      "priority": "should_have",
+      "implementation_effort": "S"
+    },
+    {
+      "ui_element_id": "tooltip_panel",
+      "new_assets": ["ui_tooltip_basic_bg", "ui_tooltip_extended_bg", "ui_tooltip_system_bg"],
+      "new_states": ["basic", "extended", "context_help"],
+      "new_tooltips": [],
+      "new_text_keys": ["UI_TOOLTIP_MORE", "UI_TOOLTIP_LESS"],
+      "new_sfx": [],
+      "new_vfx": [],
+      "priority": "must_have",
+      "implementation_effort": "S"
+    },
+    {
+      "ui_element_id": "unlock_panel",
+      "new_assets": ["ui_unlock_reveal_frame", "ui_unlock_category_badges"],
+      "new_states": ["hidden", "revealing", "claimed"],
+      "new_tooltips": ["TOOLTIP_UNLOCK_EFFECT"],
+      "new_text_keys": ["UI_UNLOCK_TITLE", "UI_UNLOCK_CLAIM", "UI_UNLOCK_NEW"],
+      "new_sfx": ["sfx_ui_unlock_ping", "sfx_ui_unlock_claim"],
+      "new_vfx": ["vfx_ui_unlock_reveal", "vfx_ui_unlock_claim"],
+      "priority": "should_have",
+      "implementation_effort": "M"
+    },
+    {
+      "ui_element_id": "run_summary_panel",
+      "new_assets": ["ui_run_summary_timeline", "ui_run_summary_stat_chip"],
+      "new_states": ["compact", "expanded"],
+      "new_tooltips": ["TOOLTIP_RUN_SUMMARY_CAUSE"],
+      "new_text_keys": ["UI_RUN_SUMMARY_TITLE", "UI_RUN_SUMMARY_CAUSES", "UI_RUN_SUMMARY_NEXT"],
+      "new_sfx": ["sfx_ui_summary_open"],
+      "new_vfx": ["vfx_ui_summary_highlight"],
+      "priority": "should_have",
+      "implementation_effort": "M"
+    },
+    {
+      "ui_element_id": "ui_visual_cleanup_2026",
+      "new_assets": [
+        "ui_hero_main_menu_frame",
+        "ui_menu_assel_silhouette",
+        "ui_selection_frame_shop",
+        "ui_selection_frame_roster",
+        "ui_badge_rarity_common",
+        "ui_badge_rarity_rare",
+        "ui_badge_rarity_risk",
+        "ui_chip_meta_budget",
+        "ui_odds_strip_bg",
+        "ui_card_backplate_common",
+        "ui_card_backplate_rare",
+        "ui_card_backplate_special"
+      ],
+      "new_states": ["hero", "minimal_header", "selected", "recommended"],
+      "new_tooltips": [],
+      "new_text_keys": [],
+      "new_sfx": [],
+      "new_vfx": [],
+      "priority": "must_have",
+      "implementation_effort": "M",
+      "notes": "Siehe docs/ui_cleanup_asset_needs.md"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "version": "1.0.0",
+  "project": "schlamassel",
+  "naming_convention": "vfx_{category}_{event}_{color_or_style}_{variant}.{ext}",
+  "assets": [
+    {
+      "id": "vfx.race.speed_trail",
+      "category": "race",
+      "filename": "vfx_race_speed_trail_moss_01.png",
+      "style": "pixel_streak",
+      "color_family": "moss_green",
+      "trigger": "race.assel.high_speed",
+      "priority": "must_have",
+      "notes": "Kurze Richtungslinien hinter Asseln."
+    },
+    {
+      "id": "vfx.race.wet_splash",
+      "category": "race",
+      "filename": "vfx_race_wet_splash_teal_01.png",
+      "style": "pixel_splash",
+      "color_family": "teal_cyan",
+      "trigger": "race.track.moisture_contact",
+      "priority": "must_have",
+      "notes": "Kurzer Splash mit 3-6 Partikeln."
+    },
+    {
+      "id": "vfx.race.dust_gravel_kick",
+      "category": "race",
+      "filename": "vfx_race_dust_gravel_kick_earth_01.png",
+      "style": "pixel_burst",
+      "color_family": "earth_brown",
+      "trigger": "race.assel.accelerate_or_turn",
+      "priority": "must_have",
+      "notes": "Mini-Staubkicks auf Kies."
+    },
+    {
+      "id": "vfx.race.stumble_wobble_star",
+      "category": "race",
+      "filename": "vfx_race_stumble_wobble_star_yellow_01.png",
+      "style": "wobble_star",
+      "color_family": "warm_yellow",
+      "trigger": "race.assel.stumble",
+      "priority": "must_have",
+      "notes": "Stern/Wobble kurz ueber der Assel."
+    },
+    {
+      "id": "vfx.weather.lamp_heat_shimmer",
+      "category": "weather",
+      "filename": "vfx_weather_lamp_heat_shimmer_warm_01.png",
+      "style": "heat_distortion",
+      "color_family": "warm_amber",
+      "trigger": "environment.heat_lamp.active",
+      "priority": "must_have",
+      "notes": "Subtiler Loop nahe Lampe."
+    },
+    {
+      "id": "vfx.rewards.reward_sparkle",
+      "category": "rewards",
+      "filename": "vfx_rewards_reward_sparkle_gold_01.png",
+      "style": "sparkle_burst",
+      "color_family": "gold_amber",
+      "trigger": "reward.reveal",
+      "priority": "must_have",
+      "notes": "Kurzer Highlight-Effekt bei Rewards."
+    },
+    {
+      "id": "vfx.ui.card_reveal_flash",
+      "category": "ui",
+      "filename": "vfx_ui_card_reveal_flash_warm_01.png",
+      "style": "card_flash",
+      "color_family": "warm_cream",
+      "trigger": "ui.card.reveal",
+      "priority": "must_have",
+      "notes": "Sehr kurze Aufhellung beim Umdrehen."
+    },
+    {
+      "id": "vfx.ui.payout_burst",
+      "category": "ui",
+      "filename": "vfx_ui_payout_burst_gold_01.png",
+      "style": "coin_like_burst",
+      "color_family": "gold_amber",
+      "trigger": "economy.payout.gain",
+      "priority": "must_have",
+      "notes": "Positiver Burst fuer Gewinn."
+    },
+    {
+      "id": "vfx.ui.victory_burst",
+      "category": "ui",
+      "filename": "vfx_ui_victory_burst_mint_01.png",
+      "style": "celebration_burst",
+      "color_family": "mint_gold",
+      "trigger": "run.victory.popup",
+      "priority": "must_have",
+      "notes": "Kompakter Sieg-Output."
+    },
+    {
+      "id": "vfx.ui.defeat_poof",
+      "category": "ui",
+      "filename": "vfx_ui_defeat_poof_muddy_01.png",
+      "style": "soft_poof",
+      "color_family": "mud_brown",
+      "trigger": "run.defeat.popup",
+      "priority": "must_have",
+      "notes": "Weiches, kurzes Negativfeedback."
+    },
+    {
+      "id": "vfx.ui.hover_glow",
+      "category": "ui",
+      "filename": "vfx_ui_hover_glow_soft_amber_01.png",
+      "style": "micro_glow",
+      "color_family": "soft_amber",
+      "trigger": "ui.button.hover",
+      "priority": "must_have",
+      "notes": "Subtiler Hover-Rand statt Neon."
+    },
+    {
+      "id": "vfx.ui.selection_ring",
+      "category": "ui",
+      "filename": "vfx_ui_selection_ring_teal_01.png",
+      "style": "ring_pulse",
+      "color_family": "teal",
+      "trigger": "ui.item.selected",
+      "priority": "must_have",
+      "notes": "Klare Auswahl-Markierung."
+    },
+    {
+      "id": "vfx.race.trait_proc_pop",
+      "category": "race",
+      "filename": "vfx_race_trait_proc_pop_lime_01.png",
+      "style": "icon_pop",
+      "color_family": "lime_green",
+      "trigger": "race.trait.proc",
+      "priority": "must_have",
+      "notes": "Kleiner Pop fuer Trait-Aktivierungen."
+    },
+    {
+      "id": "vfx.ui.odds_update_pulse",
+      "category": "ui",
+      "filename": "vfx_ui_odds_update_pulse_blue_01.png",
+      "style": "number_pulse",
+      "color_family": "cool_blue",
+      "trigger": "bet.odds.reveal",
+      "priority": "must_have",
+      "notes": "Lesbarer Wert-Update-Impuls."
+    },
+    {
+      "id": "vfx.transitions.race_intro_wipe",
+      "category": "transitions",
+      "filename": "vfx_transitions_race_intro_wipe_moss_01.png",
+      "style": "short_wipe",
+      "color_family": "moss_green",
+      "trigger": "scene.race.enter",
+      "priority": "nice_to_have",
+      "notes": "Kurze Transition in Rennen."
+    },
+    {
+      "id": "vfx.weather.condensation_drift",
+      "category": "weather",
+      "filename": "vfx_weather_condensation_drift_teal_01.png",
+      "style": "ambient_drift",
+      "color_family": "teal_gray",
+      "trigger": "environment.humidity_high",
+      "priority": "nice_to_have",
+      "notes": "Subtile Luftfeuchte fuer Hub/Shop."
+    }
+  ]
+}

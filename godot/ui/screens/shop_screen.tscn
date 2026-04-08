@@ -1,0 +1,70 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://ui/screens/shop_screen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/components/header_bar.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://ui/components/relic_card.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://ui/components/reward_card.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://ui/components/action_footer.tscn" id="5"]
+[node name="ShopScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+[node name="HeaderBar" parent="SafeArea/Layout" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="LoadoutRow" type="VBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LoadoutTitle" type="Label" parent="SafeArea/Layout/LoadoutRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.78, 0.84, 0.92, 1)
+text = "UI_RUN_LOADOUT_TITLE"
+
+[node name="LoadoutFlow" type="HFlowContainer" parent="SafeArea/Layout/LoadoutRow"]
+layout_mode = 2
+
+[node name="HintRow" type="HBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+[node name="ShopHint" type="Label" parent="SafeArea/Layout/HintRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "UI_SHOP_HINT"
+[node name="RerollButton" type="Button" parent="SafeArea/Layout/HintRow"]
+layout_mode = 2
+visible = false
+text = "UI_SHOP_REROLL_OFFERS"
+[node name="Cards" type="HBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+[node name="RelicCard" parent="SafeArea/Layout/Cards" instance=ExtResource("3")]
+layout_mode = 2
+size_flags_horizontal = 3
+[node name="RewardCard" parent="SafeArea/Layout/Cards" instance=ExtResource("4")]
+layout_mode = 2
+size_flags_horizontal = 3
+[node name="OfferCard3" parent="SafeArea/Layout/Cards" instance=ExtResource("3")]
+layout_mode = 2
+size_flags_horizontal = 3
+[node name="Footer" type="HBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+[node name="ActionFooter" parent="SafeArea/Layout/Footer" instance=ExtResource("5")]
+layout_mode = 2

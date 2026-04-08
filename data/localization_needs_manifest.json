@@ -1,0 +1,657 @@
+{
+  "version": "1.0.0",
+  "project": "schlamassel",
+  "items": [
+    {
+      "content_id": "trait.moisture_feeder",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_MOISTURE_FEEDER_NAME",
+        "TRAIT_MOISTURE_FEEDER_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.dry_sprinter",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_DRY_SPRINTER_NAME",
+        "TRAIT_DRY_SPRINTER_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.pack_tunneler",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_PACK_TUNNELER_NAME",
+        "TRAIT_PACK_TUNNELER_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.heat_dodger",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_HEAT_DODGER_NAME",
+        "TRAIT_HEAT_DODGER_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.chaos_junkie",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_CHAOS_JUNKIE_NAME",
+        "TRAIT_CHAOS_JUNKIE_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.late_bloomer",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_LATE_BLOOMER_NAME",
+        "TRAIT_LATE_BLOOMER_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.gate_burster",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_GATE_BURSTER_NAME",
+        "TRAIT_GATE_BURSTER_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.mold_scout",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_MOLD_SCOUT_NAME",
+        "TRAIT_MOLD_SCOUT_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trait.betting_muse",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_BETTING_MUSE_NAME",
+        "TRAIT_BETTING_MUSE_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trait.underdog_aura",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_UNDERDOG_AURA_NAME",
+        "TRAIT_UNDERDOG_AURA_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trait.terrarium_native",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_TERRARIUM_NATIVE_NAME",
+        "TRAIT_TERRARIUM_NATIVE_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trait.bait_sniper",
+      "content_type": "trait",
+      "translation_keys": [
+        "TRAIT_BAIT_SNIPER_NAME",
+        "TRAIT_BAIT_SNIPER_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "relic.condensation_jar",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_CONDENSATION_JAR_NAME",
+        "RELIC_CONDENSATION_JAR_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.bookmaker_ledger",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_BOOKMAKER_LEDGER_NAME",
+        "RELIC_BOOKMAKER_LEDGER_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.illegal_heat_coil",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_ILLEGAL_HEAT_COIL_NAME",
+        "RELIC_ILLEGAL_HEAT_COIL_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.terrarium_map",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_TERRARIUM_MAP_NAME",
+        "RELIC_TERRARIUM_MAP_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.bait_forceps",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_BAIT_FORCEPS_NAME",
+        "RELIC_BAIT_FORCEPS_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.signal_lamp",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_SIGNAL_LAMP_NAME",
+        "RELIC_SIGNAL_LAMP_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.split_brain_coach",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_SPLIT_BRAIN_COACH_NAME",
+        "RELIC_SPLIT_BRAIN_COACH_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "relic.odds_magnet",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_ODDS_MAGNET_NAME",
+        "RELIC_ODDS_MAGNET_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "relic.safebox_larva",
+      "content_type": "relic",
+      "translation_keys": [
+        "RELIC_SAFEBOX_LARVA_NAME",
+        "RELIC_SAFEBOX_LARVA_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "event.bookmaker_inspection",
+      "content_type": "event",
+      "translation_keys": [
+        "EVENT_BOOKMAKER_INSPECTION_TITLE",
+        "EVENT_BOOKMAKER_INSPECTION_DESC",
+        "EVENT_BOOKMAKER_INSPECTION_OPTION_A",
+        "EVENT_BOOKMAKER_INSPECTION_OPTION_B"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.illegal_mod_deal",
+      "content_type": "event",
+      "translation_keys": [
+        "EVENT_ILLEGAL_MOD_DEAL_TITLE",
+        "EVENT_ILLEGAL_MOD_DEAL_DESC",
+        "EVENT_ILLEGAL_MOD_DEAL_OPTION_A",
+        "EVENT_ILLEGAL_MOD_DEAL_OPTION_B"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "event.power_outage",
+      "content_type": "event",
+      "translation_keys": [
+        "EVENT_POWER_OUTAGE_TITLE",
+        "EVENT_POWER_OUTAGE_DESC",
+        "EVENT_POWER_OUTAGE_OPTION_A",
+        "EVENT_POWER_OUTAGE_OPTION_B"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.fan_riot",
+      "content_type": "event",
+      "translation_keys": [
+        "EVENT_FAN_RIOT_TITLE",
+        "EVENT_FAN_RIOT_DESC",
+        "EVENT_FAN_RIOT_OPTION_A",
+        "EVENT_FAN_RIOT_OPTION_B"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "event.feeder_spill",
+      "content_type": "event",
+      "translation_keys": [
+        "EVENT_FEEDER_SPILL_TITLE",
+        "EVENT_FEEDER_SPILL_DESC",
+        "EVENT_FEEDER_SPILL_OPTION_A",
+        "EVENT_FEEDER_SPILL_OPTION_B"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.humidity_burst",
+      "content_type": "event",
+      "translation_keys": [
+        "EVENT_HUMIDITY_BURST_TITLE",
+        "EVENT_HUMIDITY_BURST_DESC",
+        "EVENT_HUMIDITY_BURST_OPTION_A",
+        "EVENT_HUMIDITY_BURST_OPTION_B"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.rival_sabotage",
+      "content_type": "event",
+      "translation_keys": [
+        "EVENT_RIVAL_SABOTAGE_TITLE",
+        "EVENT_RIVAL_SABOTAGE_DESC",
+        "EVENT_RIVAL_SABOTAGE_OPTION_A",
+        "EVENT_RIVAL_SABOTAGE_OPTION_B"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.sponsor_dare",
+      "content_type": "event",
+      "translation_keys": [
+        "EVENT_SPONSOR_DARE_TITLE",
+        "EVENT_SPONSOR_DARE_DESC",
+        "EVENT_SPONSOR_DARE_OPTION_A",
+        "EVENT_SPONSOR_DARE_OPTION_B"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trackmod.wet_pockets",
+      "content_type": "trackmod",
+      "translation_keys": [
+        "TRACKMOD_WET_POCKETS_NAME",
+        "TRACKMOD_WET_POCKETS_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trackmod.dust_lanes",
+      "content_type": "trackmod",
+      "translation_keys": [
+        "TRACKMOD_DUST_LANES_NAME",
+        "TRACKMOD_DUST_LANES_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trackmod.lamp_hotspots",
+      "content_type": "trackmod",
+      "translation_keys": [
+        "TRACKMOD_LAMP_HOTSPOTS_NAME",
+        "TRACKMOD_LAMP_HOTSPOTS_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trackmod.toy_tunnels",
+      "content_type": "trackmod",
+      "translation_keys": [
+        "TRACKMOD_TOY_TUNNELS_NAME",
+        "TRACKMOD_TOY_TUNNELS_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trackmod.bait_checkpoints",
+      "content_type": "trackmod",
+      "translation_keys": [
+        "TRACKMOD_BAIT_CHECKPOINTS_NAME",
+        "TRACKMOD_BAIT_CHECKPOINTS_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "bet.top2",
+      "content_type": "bet",
+      "translation_keys": [
+        "BET_TOP2_NAME",
+        "BET_TOP2_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "bet.underdog_win",
+      "content_type": "bet",
+      "translation_keys": [
+        "BET_UNDERDOG_WIN_NAME",
+        "BET_UNDERDOG_WIN_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "bet.split_checkpoint",
+      "content_type": "bet",
+      "translation_keys": [
+        "BET_SPLIT_CHECKPOINT_NAME",
+        "BET_SPLIT_CHECKPOINT_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "bet.trigger_event",
+      "content_type": "bet",
+      "translation_keys": [
+        "BET_TRIGGER_EVENT_NAME",
+        "BET_TRIGGER_EVENT_DESC"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "special.elite_risk_cup",
+      "content_type": "special",
+      "translation_keys": [
+        "SPECIAL_ELITE_RISK_CUP_NAME",
+        "SPECIAL_ELITE_RISK_CUP_DESC",
+        "SPECIAL_ELITE_RISK_CUP_RULE"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "special.blackout_sprint",
+      "content_type": "special",
+      "translation_keys": [
+        "SPECIAL_BLACKOUT_SPRINT_NAME",
+        "SPECIAL_BLACKOUT_SPRINT_DESC",
+        "SPECIAL_BLACKOUT_SPRINT_RULE"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "special.feeder_frenzy",
+      "content_type": "special",
+      "translation_keys": [
+        "SPECIAL_FEEDER_FRENZY_NAME",
+        "SPECIAL_FEEDER_FRENZY_DESC",
+        "SPECIAL_FEEDER_FRENZY_RULE"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "special.terrarium_gauntlet",
+      "content_type": "special",
+      "translation_keys": [
+        "SPECIAL_TERRARIUM_GAUNTLET_NAME",
+        "SPECIAL_TERRARIUM_GAUNTLET_DESC",
+        "SPECIAL_TERRARIUM_GAUNTLET_RULE"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "meta.escalation_pressure",
+      "content_type": "meta",
+      "translation_keys": [
+        "META_ESCALATION_PRESSURE_NAME",
+        "META_ESCALATION_PRESSURE_DESC",
+        "UI_ESCALATION_PRESSURE_LABEL"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "meta.moisture_cycle",
+      "content_type": "meta",
+      "translation_keys": [
+        "META_MOISTURE_CYCLE_NAME",
+        "META_MOISTURE_CYCLE_DESC",
+        "UI_MOISTURE_CYCLE_LABEL"
+      ],
+      "locales": [
+        "de",
+        "en"
+      ],
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    }
+  ],
+  "global_ui_keys": [
+    "UI_NODE_RISK_SAFE",
+    "UI_NODE_RISK_BALANCED",
+    "UI_NODE_RISK_RISKY",
+    "UI_PRESSURE_LABEL",
+    "UI_PRESSURE_LEVEL",
+    "UI_CLIMATE_STREAK_LABEL",
+    "UI_CLIMATE_STREAK_REMAINING",
+    "UI_BET_ODDS_DELTA_POSITIVE",
+    "UI_BET_ODDS_DELTA_NEGATIVE",
+    "UI_SPECIAL_RULE_ACTIVE",
+    "UI_SPECIAL_RULE_PHASE"
+  ]
+}

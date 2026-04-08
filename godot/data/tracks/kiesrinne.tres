@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TrackData" load_steps=2 format=3 uid="uid://track_kies"]
+
+[ext_resource type="Script" path="res://scripts/data/track_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+track_name = "TRACK_GRAVEL_GUTTER_NAME"
+length = 105.0
+surface_type = 2
+humidity = 0.38
+temperature = 0.5
+turn_count = 2
+hazards = 3
+event_chance = 0.18
+visual_theme = "gravel_gutter"
+description = "TRACK_GRAVEL_GUTTER_DESC"

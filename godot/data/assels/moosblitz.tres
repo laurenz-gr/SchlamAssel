@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AsselData" load_steps=4 format=3 uid="uid://assel_moosblitz"]
+
+[ext_resource type="Script" path="res://scripts/data/assel_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/traits/mooslaeufer.tres" id="2"]
+[ext_resource type="Resource" path="res://data/traits/restefresser.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+assel_name = "ASSEL_MOOSBLITZ_NAME"
+sprite_id = "moosblitz"
+species_style = "ASSEL_MOOSBLITZ_STYLE"
+base_speed = 6.2
+acceleration = 5.4
+stamina = 4.8
+cornering = 4.2
+moisture_affinity = 0.82
+surface_affinity_moss = 0.92
+surface_affinity_bark = 0.42
+surface_affinity_gravel = 0.38
+weight = 0.95
+rarity = 2
+traits = [ExtResource("2"), ExtResource("3")]
+portrait_color = Color(0.32, 0.62, 0.38, 1)
+description = "ASSEL_MOOSBLITZ_DESC"

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "description": "Quotenableitung und Auszahlung; Anker main.gd und odds_calculator.gd",
+  "win_probability": {
+    "method": "softmax_of_base_performance",
+    "formula": "p_i = exp(score_i) / sum(exp(score_j))"
+  },
+  "place_probability": {
+    "method": "derived_from_win_vector",
+    "implementation": "place_probabilities_from_win",
+    "balance_risk": "high_ev_if_payout_generous"
+  },
+  "decimal_odds": {
+    "overround": 1.08,
+    "p_clamp": [0.025, 0.9],
+    "min_decimal_odds": 1.1,
+    "snap": 0.1,
+    "bookmaker_relic_multiplier": 1.08,
+    "source": "decimal_odds_from_prob"
+  },
+  "place_decimal_odds": {
+    "source": "place_decimal_odds_from_prob",
+    "place_extra_overround": 2.2,
+    "effective_overround": "1.08 * place_extra_overround",
+    "rationale": "place_p aus place_probabilities_from_win vs. Tick-Sim-Top-N; kalibriert mit balance_probe Place ROI ~1.0"
+  },
+  "integer_payout": {
+    "source": "integer_payout_from_decimal_odds",
+    "rule": "floor(stake * decimal_odds)",
+    "rationale": "ceil verzerrt kleine Stakes (z. B. 1 x 1.1 -> 2)"
+  },
+  "runtime_multipliers_main_recompute": {
+    "outsider_threshold_p": 0.2,
+    "outsider_factor": "1 + outsider_odds_bonus",
+    "race_risk_per_index": 0.04,
+    "race_risk_formula": "1 + current_race_index * 0.04",
+    "temp_win_mult": "race_temp_win_odds_mult",
+    "temp_place_mult": "race_temp_place_odds_mult"
+  },
+  "payout": {
+    "win": "floor(win_stake * cached_win_odds) on hit",
+    "place": "floor(place_stake * cached_place_odds) on hit",
+    "extras": "extra_bets dictionary + special rules",
+    "event_bonus": "race_temp_reward_bonus additive",
+    "source": "main.gd race result handling"
+  },
+  "design_rules": [
+    "Quotes frozen at bet time (cached_win_odds)",
+    "Safe bet (place) must not always dominate EV after tuning",
+    "Risky bet must not always dominate EV"
+  ],
+  "target_corridors_ref": "data/balance_targets_manifest.json"
+}

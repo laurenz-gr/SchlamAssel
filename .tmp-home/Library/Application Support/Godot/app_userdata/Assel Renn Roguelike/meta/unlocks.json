@@ -1,0 +1,17 @@
+{
+	"active_challenges": [],
+	"active_difficulty": "difficulty.normal",
+	"auto_unlocked_ids": [],
+	"cosmetic_banners": [],
+	"milestones": {
+
+	},
+	"schema_version": 1,
+	"unlocked_ids": [],
+	"updated_at_utc": "2026-04-08 10:16:23",
+	"wallet": {
+		"lifetime_earned": 0,
+		"lifetime_spent": 0,
+		"tw_balance": 0
+	}
+}

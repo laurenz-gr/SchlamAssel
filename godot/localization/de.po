@@ -1,0 +1,1966 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SchlamAssel\n"
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "COMMON_DASH"
+msgstr "-"
+
+msgid "LANGUAGE_GERMAN"
+msgstr "Deutsch"
+
+msgid "LANGUAGE_ENGLISH"
+msgstr "English"
+
+msgid "TITLE_NAME"
+msgstr "Assel-Renn Roguelike"
+
+msgid "TITLE_TAGLINE"
+msgstr "Vertical Slice - Terrarium, Quoten, ein bisschen Drama."
+
+msgid "UI_LANGUAGE_LABEL"
+msgstr "Sprache"
+
+msgid "UI_START_RUN"
+msgstr "Run starten"
+
+msgid "UI_QUIT"
+msgstr "Beenden"
+
+msgid "TOOLTIP_TITLE_START"
+msgstr "Neuen 3-Rennen-Run starten."
+
+msgid "TOOLTIP_TITLE_QUIT"
+msgstr "Spiel beenden."
+
+msgid "UI_PRE_RACE_TITLE"
+msgstr "Stall - Assel wählen"
+
+msgid "UI_PRE_RACE_CONFIRM"
+msgstr "Weiter zur Wette"
+
+msgid "TOOLTIP_PRE_RACE_LIST"
+msgstr "Asseln vergleichen."
+
+msgid "TOOLTIP_PRE_RACE_CONFIRM"
+msgstr "Starter-Assel festlegen."
+
+msgid "UI_PRE_RACE_LIST_ENTRY"
+msgstr "%s - %s"
+
+msgid "UI_TRACK_BOX"
+msgstr "[b]%s[/b] - Untergrund: %s\nFeuchte %.0f%% - Temp %.0f%% - Kurven %d - Events %.0f%%\n%s"
+
+msgid "TRACK_SURFACE_MOSS"
+msgstr "Moos"
+
+msgid "TRACK_SURFACE_BARK"
+msgstr "Kork/Rinde"
+
+msgid "TRACK_SURFACE_GRAVEL"
+msgstr "Kies"
+
+msgid "TRACK_SURFACE_CARDBOARD"
+msgstr "Pappe/Karton"
+
+msgid "TRACK_SURFACE_LAMP"
+msgstr "Lampen-Arena"
+
+msgid "UI_PRE_RACE_TRAIT_LINE"
+msgstr "%s• [b]%s[/b]: %s\n"
+
+msgid "UI_PRE_RACE_DETAILS"
+msgstr "[b]%s[/b] (%s)\n%s\n--\nSpeed %.1f - Acc %.1f - Stamina %.1f - Kurve %.1f\nFeuchteliebe %.2f - Moos %.2f - Rinde %.2f - Kies %.2f\n--\n%s"
+
+msgid "UI_BETTING_TITLE"
+msgstr "Wettbüro"
+
+msgid "UI_BETTING_ASSELS"
+msgstr "Asseln"
+
+msgid "UI_BETTING_WIN_BET"
+msgstr "Siegwette"
+
+msgid "UI_BETTING_PLACE_BET_INITIAL"
+msgstr "Platzwette"
+
+msgid "UI_BETTING_PLACE_BET"
+msgstr "Platz (Top %d)"
+
+msgid "UI_BETTING_CONFIRM"
+msgstr "Wette platzieren"
+
+msgid "TOOLTIP_BET_WIN_PICK"
+msgstr "Assel für die Siegwette."
+
+msgid "TOOLTIP_BET_PLACE_PICK"
+msgstr "Assel für die Platzwette."
+
+msgid "TOOLTIP_BET_WIN_STAKE"
+msgstr "Einsatz für die Siegwette."
+
+msgid "TOOLTIP_BET_PLACE_STAKE"
+msgstr "Einsatz für die Platzwette."
+
+msgid "TOOLTIP_BET_CONFIRM"
+msgstr "Wetten fixieren und starten."
+
+msgid "UI_BETTING_ODDS_TEXT"
+msgstr "Sieg [b]%s[/b]: [b]x%.1f[/b]\nPlatz [b]%s[/b] (Top %d): [b]x%.2f[/b]\nEinsatz gesamt: %d (Budget %d)"
+
+msgid "UI_STABLE_TITLE"
+msgstr "Stall"
+
+msgid "UI_STABLE_SUMMARY_PLACEHOLDER"
+msgstr "SPD +0.0 | ACC +0.0 | STA +0.0 | KURVE +0.0"
+
+msgid "UI_STABLE_CHOICE_SPRINT"
+msgstr "Sprinttraining (+ACC, +SPD)"
+
+msgid "UI_STABLE_CHOICE_CORNERS"
+msgstr "Kurvenlinie (+KURVE)"
+
+msgid "UI_STABLE_CHOICE_STAMINA"
+msgstr "Ausdauerblock (+STA)"
+
+msgid "UI_STABLE_TITLE_WITH_NAME"
+msgstr "Stall: %s"
+
+msgid "TOOLTIP_STABLE_SPRINT"
+msgstr "Temporärer Stallfokus: mehr Start- und Topspeed."
+
+msgid "TOOLTIP_STABLE_CORNERS"
+msgstr "Verbessert Linienwahl auf kurvigen Strecken."
+
+msgid "TOOLTIP_STABLE_STAMINA"
+msgstr "Mehr Ausdauer für lange Läufe."
+
+msgid "UI_SHOP_TITLE"
+msgstr "Zwischenfütterung / Shop"
+
+msgid "UI_SHOP_HINT"
+msgstr ""
+
+msgid "UI_SHOP_CARD_TEXT"
+msgstr "[b]%s[/b]%s\n%s"
+
+msgid "UI_SHOP_RELIC_TAG"
+msgstr " (Relikt)"
+
+msgid "UI_TAKE"
+msgstr "Nehmen"
+
+msgid "TOOLTIP_SHOP_TAKE"
+msgstr "Dieses Upgrade nehmen."
+
+msgid "RESULT_TITLE"
+msgstr "Ergebnis"
+
+msgid "UI_CONTINUE"
+msgstr "Weiter"
+
+msgid "TOOLTIP_RESULT_CONTINUE"
+msgstr "Weiter zur nächsten Run-Phase."
+
+msgid "HUD_BUDGET_INITIAL"
+msgstr "Budget: 0"
+
+msgid "HUD_RACE_INFO_INITIAL"
+msgstr "Rennen 1 / 3"
+
+msgid "HUD_TRACK_INFO_EMPTY"
+msgstr "Strecke: -"
+
+msgid "HUD_BUDGET"
+msgstr "Budget: %d 🪙"
+
+msgid "HUD_RACE_INFO"
+msgstr "Rennen %d / %d"
+
+msgid "HUD_TRACK_INFO"
+msgstr "Strecke: %s"
+
+msgid "HUD_RISK_INITIAL"
+msgstr "Risiko: -"
+
+msgid "HUD_RISK_FORMAT"
+msgstr "Risiko: %s"
+
+msgid "UI_HUD_ECON_HIGH"
+msgstr "Hoch"
+
+msgid "UI_HUD_ECON_MID"
+msgstr "Mittel"
+
+msgid "UI_HUD_ECON_LOW"
+msgstr "Niedrig"
+
+msgid "UI_HUD_RISK_BUDGET_LINE"
+msgstr "%s | Druck %d"
+
+msgid "UI_NODE_RISK_SAFE"
+msgstr "Sicheres Rennen"
+
+msgid "UI_NODE_RISK_BALANCED"
+msgstr "Standardrennen"
+
+msgid "UI_NODE_RISK_RISKY"
+msgstr "Riskantes Rennen"
+
+msgid "UI_CLIMATE_WET"
+msgstr "Nass"
+
+msgid "UI_CLIMATE_DRY"
+msgstr "Trocken"
+
+msgid "UI_CLIMATE_MIXED"
+msgstr "Gemischt"
+
+msgid "UI_HUD_RISK_PRE_RACE_LINE"
+msgstr "%s | Druck %d | %s %d"
+
+msgid "UI_META_LAST_RUN_TW"
+msgstr "Letzter Run TW: +%d"
+
+msgid "TOOLTIP_UNLOCK_CONTINUE"
+msgstr "Weiter zur Auswertung."
+
+msgid "HUD_ANNOUNCE_SUMMARY"
+msgstr "%s | %s"
+
+msgid "RUN_TRAINING_SUMMARY"
+msgstr "SPD +%.1f | ACC +%.1f | STA +%.1f | KURVE +%.1f"
+
+msgid "RUN_AFTEREFFECT_SUMMARY"
+msgstr "Eventeffekt SPD %.2f | ACC %.2f | STA %.2f | KURVE %.2f | FEUCHTE %.2f"
+
+msgid "RUN_FINISHED_THREE_RACES"
+msgstr "Drei Rennen geschafft!"
+
+msgid "EVENT_ANNOUNCE_DROP"
+msgstr "Wassertropfen - Moosfreunde spurtieren kurz!"
+
+msgid "EVENT_ANNOUNCE_HEAT"
+msgstr "Lampe knallt an - Hitze auf der Bahn!"
+
+msgid "EVENT_ANNOUNCE_GRAVEL"
+msgstr "Kieselrutsch - Kurvenkünstler profitieren."
+
+msgid "EVENT_ANNOUNCE_FOOD"
+msgstr "Futterkrümel - kurzer Lockruf!"
+
+msgid "EVENT_ANNOUNCE_PACK"
+msgstr "Gedränge im Pulk - Kontaktrennen!"
+
+msgid "RESULT_EMPTY"
+msgstr "Kein Ergebnis."
+
+msgid "RESULT_SECTION_PLACEMENTS"
+msgstr "[b]Platzierungen[/b]"
+
+msgid "RESULT_PLACEMENT_LINE"
+msgstr "%d. %s%s"
+
+msgid "RESULT_SECTION_PRESSURE"
+msgstr "\n[b]Aufseherdruck[/b]"
+
+msgid "RESULT_PRESSURE_SUMMARY"
+msgstr "Wert: %d | Stufe %d | Änderung seit Wettabschluss: %+d"
+
+msgid "RESULT_PRESSURE_HINT_EVENTS"
+msgstr "Details zu Druck oft in den Event-Hinweisen oben."
+
+msgid "RESULT_SECTION_BETTING"
+msgstr "\n[b]Wette[/b]"
+
+msgid "RESULT_BET_WIN_LINE"
+msgstr "Siegtipp: %s (%d) - %s"
+
+msgid "RESULT_BET_PLACE_LINE"
+msgstr "Platztipp: %s (%d) - %s"
+
+msgid "RESULT_HIT"
+msgstr "Treffer"
+
+msgid "RESULT_MISS"
+msgstr "Niete"
+
+msgid "RESULT_PLACE_RULE"
+msgstr "Platzregel: Top %d zählt."
+
+msgid "RESULT_STABLE_BUILD"
+msgstr "Stall-Build: %s"
+
+msgid "RESULT_AFTEREFFECT"
+msgstr "Nachwirkung: %s"
+
+msgid "RESULT_PAYOUT"
+msgstr "\nAuszahlung: [b]%d[/b] 🪙 (Einsatz war %d)"
+
+msgid "RESULT_WIN_ODDS"
+msgstr "Siegwette: Quote x%.1f"
+
+msgid "RESULT_PLACE_ODDS"
+msgstr "Platzwette: Quote x%.2f"
+
+msgid "RESULT_NET_GAIN"
+msgstr "\n[i]Netto-Gewinn: du liest das System richtig.[/i]"
+
+msgid "RESULT_NET_LOSS"
+msgstr "\n[i]Peinlich - aber der Stall lernt dazu.[/i]"
+
+msgid "RESULT_SECTION_POST_MORTEM"
+msgstr "\n[b]Post-Mortem[/b]"
+
+msgid "RESULT_BANKRUPT"
+msgstr "\n[b]Bankrott![/b]"
+
+msgid "POST_MORTEM_RANK"
+msgstr "Platz %d von %d für %s."
+
+msgid "POST_MORTEM_HUMIDITY_HIGH"
+msgstr "Hohe Feuchte: diese Assel ist eher für trockenere Bedingungen gebaut."
+
+msgid "POST_MORTEM_HUMIDITY_LOW"
+msgstr "Trockene Luft: deine Feuchte-Assel musste gegen ihren Habitat-Fit arbeiten."
+
+msgid "POST_MORTEM_SURFACE_BARK"
+msgstr "Kork/Rinde war eigentlich ein Vorteil - Event-Tempo war hier wichtiger."
+
+msgid "POST_MORTEM_SURFACE_GRAVEL"
+msgstr "Kies passt nicht ideal: Grip- und Stabilitätsnachteile wurden sichtbar."
+
+msgid "POST_MORTEM_SURFACE_CARDBOARD"
+msgstr "Enge Kartonlinien bevorzugen bessere Kurvenwerte und Tunnel-Traits."
+
+msgid "POST_MORTEM_EVENT_HEAT"
+msgstr "Lampenhitze hat feuchtigkeitsabhängige Asseln spürbar ausgebremst."
+
+msgid "POST_MORTEM_EVENT_GRAVEL"
+msgstr "Kieselrutsch war ein Schlüsselmoment: Resistenz- und Panzer-Traits helfen hier."
+
+msgid "POST_MORTEM_EVENT_PACK"
+msgstr "Pulkphasen belohnen Nähe-Boni wie Pulkgeist und robustere Asseln."
+
+msgid "POST_MORTEM_TIP"
+msgstr "Tipp: Vor der Wette Bahnwerte (Feuchte/Untergrund/Kurven) gegen Traits abgleichen."
+
+msgid "END_TITLE_VICTORY"
+msgstr "Sieg!"
+
+msgid "END_TITLE_GAME_OVER"
+msgstr "Game Over"
+
+msgid "END_BUDGET_LEFT"
+msgstr "Budget übrig: %d 🪙"
+
+msgid "UI_BACK_TO_TITLE"
+msgstr "Zum Titel"
+
+msgid "END_REASON_BANKRUPT"
+msgstr "Budget leer - Stall dicht.\n%s"
+
+msgid "END_REASON_VICTORY"
+msgstr "Drei Rennen überstanden. Dein Terrarium ist Legende.\n%s"
+
+msgid "UI_RACER_LABEL"
+msgstr "Assel"
+
+msgid "ASSEL_MOOSBLITZ_NAME"
+msgstr "Moosblitz"
+
+msgid "ASSEL_MOOSBLITZ_STYLE"
+msgstr "Porcellio-Sprinter"
+
+msgid "ASSEL_MOOSBLITZ_DESC"
+msgstr "Feuchte-Spezialist: auf Moos explosiv, auf Kies nur Durchschnitt."
+
+msgid "ASSEL_KORK_KARL_NAME"
+msgstr "Kork-Karl"
+
+msgid "ASSEL_KORK_KARL_STYLE"
+msgstr "Kork-Kletterer"
+
+msgid "ASSEL_KORK_KARL_DESC"
+msgstr "Schwer, griffig - auf Rinde und in Kurven top, Sprintstart mäßig."
+
+msgid "ASSEL_KIES_KAETHE_NAME"
+msgstr "Kies-Käthe"
+
+msgid "ASSEL_KIES_KAETHE_STYLE"
+msgstr "Kiesel-Platte"
+
+msgid "ASSEL_KIES_KAETHE_DESC"
+msgstr "Auf Kies zuhause; Moos und Feuchte sind nicht ihre Wellenlänge."
+
+msgid "ASSEL_KUGELMAX_NAME"
+msgstr "Kugelmax"
+
+msgid "ASSEL_KUGELMAX_STYLE"
+msgstr "Pillen-Performer"
+
+msgid "ASSEL_KUGELMAX_DESC"
+msgstr "Rollt mit - im Pulk stärker, engen Passagen gewachsen."
+
+msgid "ASSEL_SCHWARM_SUSI_NAME"
+msgstr "Schwarm-Susi"
+
+msgid "ASSEL_SCHWARM_SUSI_STYLE"
+msgstr "Gruppen-Taktikerin"
+
+msgid "ASSEL_SCHWARM_SUSI_DESC"
+msgstr "Nutzt das Feld - nah am Pulk schneller, Krümel sind Motivation."
+
+msgid "ASSEL_TROEPFEL_TONI_NAME"
+msgstr "Tröpfel-Toni"
+
+msgid "ASSEL_TROEPFEL_TONI_STYLE"
+msgstr "Tropfstein-Zögerer"
+
+msgid "ASSEL_TROEPFEL_TONI_DESC"
+msgstr "Liebt Tropfnähe; unter grellem Lampentrockenstress wird er nervös."
+
+msgid "TRAIT_MOOSLAEUFER_NAME"
+msgstr "Moosläufer"
+
+msgid "TRAIT_MOOSLAEUFER_DESC"
+msgstr "Bonus auf feuchten Moosstrecken; liebt hohe Luftfeuchte."
+
+msgid "TRAIT_EINROLLER_NAME"
+msgstr "Einroller"
+
+msgid "TRAIT_EINROLLER_DESC"
+msgstr "Robust bei Kollisionen und Kiesel-Hindernissen."
+
+msgid "TRAIT_TUNNELBLICK_NAME"
+msgstr "Tunnelblick"
+
+msgid "TRAIT_TUNNELBLICK_DESC"
+msgstr "Stark in engen Karton-Kurven und Sprintschächten."
+
+msgid "TRAIT_PULKGEIST_NAME"
+msgstr "Pulkgeist"
+
+msgid "TRAIT_PULKGEIST_DESC"
+msgstr "Zieht im Gedränge Energie aus der Nähe anderer Asseln."
+
+msgid "TRAIT_LAMPENPANIK_NAME"
+msgstr "Lampenpanik"
+
+msgid "TRAIT_LAMPENPANIK_DESC"
+msgstr "Gerät unter trockener Lampenhitze aus dem Tritt."
+
+msgid "TRAIT_RESTEFRESSER_NAME"
+msgstr "Restefresser"
+
+msgid "TRAIT_RESTEFRESSER_DESC"
+msgstr "Profitiert sichtbar von Futterkrümel-Events."
+
+msgid "TRACK_MOSS_OVAL_NAME"
+msgstr "Feuchtes Moosoval"
+
+msgid "TRACK_MOSS_OVAL_DESC"
+msgstr "Feuchtes Moosoval."
+
+msgid "TRACK_CORK_SPIRAL_NAME"
+msgstr "Korkspirale"
+
+msgid "TRACK_CORK_SPIRAL_DESC"
+msgstr "Enge Korkspirale."
+
+msgid "TRACK_GRAVEL_GUTTER_NAME"
+msgstr "Kiesrinne"
+
+msgid "TRACK_GRAVEL_GUTTER_DESC"
+msgstr "Grober Kieskanal."
+
+msgid "TRACK_CARDBOARD_SPRINT_NAME"
+msgstr "Schuhkarton-Sprint"
+
+msgid "TRACK_CARDBOARD_SPRINT_DESC"
+msgstr "Enger Kartonkanal."
+
+msgid "TRACK_LAMP_ARENA_NAME"
+msgstr "Lampenbahn"
+
+msgid "TRACK_LAMP_ARENA_DESC"
+msgstr "Trockene Lampenbahn."
+
+msgid "UPGRADE_MOISTURE_FIT_NAME"
+msgstr "Moosfilm-Salbe"
+
+msgid "UPGRADE_MOISTURE_FIT_DESC"
+msgstr "+10 % Feuchte-Fit."
+
+msgid "UPGRADE_BUDGET_NEXT_NAME"
+msgstr "Kleingeldkrokodil"
+
+msgid "UPGRADE_BUDGET_NEXT_DESC"
+msgstr "+5 Budget im nächsten Rennen."
+
+msgid "UPGRADE_MID_SPRINT_NAME"
+msgstr "Halbzeit-Pfeffer"
+
+msgid "UPGRADE_MID_SPRINT_DESC"
+msgstr "Kleiner Schub ab Rennhälfte."
+
+msgid "UPGRADE_OUTSIDER_ODDS_NAME"
+msgstr "Außenseiter-Flüstern"
+
+msgid "UPGRADE_OUTSIDER_ODDS_DESC"
+msgstr "Bessere Auszahlung auf Außenseiter."
+
+msgid "UPGRADE_EXTRA_TRAIT_SLOT_NAME"
+msgstr "Zusatzpanzer-Slot"
+
+msgid "UPGRADE_EXTRA_TRAIT_SLOT_DESC"
+msgstr "+1 Trait-Slot."
+
+msgid "RELIC_FOG_SPRAYER_NAME"
+msgstr "Nebelsprüher"
+
+msgid "RELIC_FOG_SPRAYER_DESC"
+msgstr "Permanente Feuchtehilfe."
+
+msgid "RELIC_LUCKY_MOSS_NAME"
+msgstr "Glücksmoos"
+
+msgid "RELIC_LUCKY_MOSS_DESC"
+msgstr "Günstigere Rennvarianz."
+
+msgid "RELIC_BOOKMAKER_NAME"
+msgstr "Buchmacherfehler"
+
+msgid "RELIC_BOOKMAKER_DESC"
+msgstr "Bessere Siegquote."
+
+msgid "RELIC_CORK_TRAINING_NAME"
+msgstr "Korkplatten-Training"
+
+msgid "RELIC_CORK_TRAINING_DESC"
+msgstr "Kleiner Bonus auf Kork und Rinde."
+
+msgid "TOOLTIP_PRE_RACE_DETAILS"
+msgstr "Werte und Traits der Assel."
+
+msgid "TOOLTIP_PRE_RACE_TRACK"
+msgstr "Strecke und Eventdruck."
+
+msgid "HUD_ANNOUNCE_PRE_EVENT"
+msgstr "[Event] %s - %s | %s | %s"
+
+msgid "EVENT_ANNOUNCE_DRAFT"
+msgstr "Windschattenphase - enges Feld, Tempo zieht an!"
+
+msgid "EVENT_PRE_STABLE_TONIC_TITLE"
+msgstr "Vor dem Rennen: Stall-Tonic"
+
+msgid "EVENT_PRE_STABLE_TONIC_DESC"
+msgstr "Leichter Speed-/Kurvenbonus für deine Assel im nächsten Rennen."
+
+msgid "EVENT_PRE_ODDS_DRIFT_TITLE"
+msgstr "Vor dem Rennen: Quoten-Drift"
+
+msgid "EVENT_PRE_ODDS_DRIFT_DESC"
+msgstr "Wettmarkt driftet: leicht bessere Quoten, dafür mehr Varianz."
+
+msgid "EVENT_PRE_CROWDED_TRACK_TITLE"
+msgstr "Vor dem Rennen: Überfüllte Bahn"
+
+msgid "EVENT_PRE_CROWDED_TRACK_DESC"
+msgstr "Mehr Mid-Race-Events, dafür Bonusmünzen auf Auszahlungen."
+
+msgid "EVENT_POST_SPONSOR_TIP_TITLE"
+msgstr "Nach dem Rennen: Sponsor-Tipp"
+
+msgid "EVENT_POST_SPONSOR_TIP_DESC"
+msgstr "Kleine Sofortprämie nach dem Zieleinlauf."
+
+msgid "EVENT_POST_REPAIR_COSTS_TITLE"
+msgstr "Nach dem Rennen: Reparaturkosten"
+
+msgid "EVENT_POST_REPAIR_COSTS_DESC"
+msgstr "Verschleiß kostet Münzen, besonders bei schlechtem Lauf."
+
+msgid "EVENT_POST_FAN_BONUS_TITLE"
+msgstr "Nach dem Rennen: Fanbonus"
+
+msgid "EVENT_POST_FAN_BONUS_DESC"
+msgstr "Top-2 Platzierungen erzeugen Bonusbudget fürs nächste Rennen."
+
+msgid "EVENT_REASON_PRE_STABLE_TONIC"
+msgstr "Stall-Tonic aktiv: +Tempo und +Kurvenkontrolle für deine Assel."
+
+msgid "EVENT_REASON_PRE_ODDS_DRIFT"
+msgstr "Quoten-Drift: höhere Auszahlungsmultiplikatoren für diese Wettrunde."
+
+msgid "EVENT_REASON_PRE_CROWDED_TRACK"
+msgstr "Überfüllte Bahn: erhöhte Event-Chance und kleines Reward-Polster."
+
+msgid "EVENT_REASON_POST_SPONSOR_TIP"
+msgstr "Sponsor zahlt direkt +%d 🪙."
+
+msgid "EVENT_REASON_POST_REPAIR_COSTS"
+msgstr "Reparaturkosten: -%d 🪙 nach dem Rennen."
+
+msgid "EVENT_REASON_POST_FAN_BONUS"
+msgstr "Fanbonus aktiv: +3 🪙 Startbudget im nächsten Rennen."
+
+msgid "EVENT_REASON_POST_FAN_BONUS_MISS"
+msgstr "Fanbonus verpasst: nur Top 2 hätten den Bonus ausgelöst."
+
+msgid "RESULT_EVENT_REWARD_BONUS"
+msgstr "Event-Bonus auf Auszahlung: +%d 🪙"
+
+msgid "RESULT_SECTION_EVENT_EFFECTS"
+msgstr "\n[b]Event-Folgen[/b]"
+
+msgid "RESULT_EVENT_HEADER"
+msgstr "%s - %s"
+
+msgid "RESULT_SECTION_WHY"
+msgstr "\n[b]Rennnotizen[/b]"
+
+msgid "RESULT_WHY_LINE"
+msgstr "Siegchance beim Wetten: %.1f%% | Track-Fit: %s | Strecke: %s"
+
+msgid "RESULT_WHY_FIT_HIGH"
+msgstr "hoch"
+
+msgid "RESULT_WHY_FIT_MID"
+msgstr "mittel"
+
+msgid "RESULT_WHY_FIT_LOW"
+msgstr "niedrig"
+
+msgid "ODDS_EXPLAIN_LINE"
+msgstr "Quotenfaktoren: Fit %.2f | Trait %.2f | Training %.2f | Variance %.0f%%"
+
+msgid "END_REASON_BANKRUPT_SHORT"
+msgstr "Bankrott"
+
+msgid "END_REASON_VICTORY_SHORT"
+msgstr "Sieg"
+
+msgid "END_UNLOCKS_LINE"
+msgstr "Neu freigeschaltet: %s"
+
+msgid "META_SUMMARY_LINE"
+msgstr "Runs %d | Siege %d | Winrate %.1f%% | Bestes Budget %d"
+
+msgid "META_UNLOCK_SUMMARY_LINE"
+msgstr "Freischaltungen: Tracks %d/%d | Relikte %d/%d"
+
+msgid "META_HISTORY_EMPTY"
+msgstr "Noch keine Run-Historie."
+
+msgid "META_HISTORY_LINE"
+msgstr "Run %d: %s | Budget %d | Events %d"
+
+msgid "META_HISTORY_STATUS_WIN"
+msgstr "Sieg"
+
+msgid "META_HISTORY_STATUS_LOSS"
+msgstr "Niederlage"
+
+msgid "UNLOCK_TRACK_KIES"
+msgstr "Track: Kiesrinne"
+
+msgid "UNLOCK_TRACK_KARTON"
+msgstr "Track: Schuhkarton-Sprint"
+
+msgid "UNLOCK_RELIC_RELIC_BOOK"
+msgstr "Relikt: Buchmacherfehler"
+
+msgid "UNLOCK_RELIC_RELIC_CORK"
+msgstr "Relikt: Korkplatten-Training"
+
+msgid "UNLOCK_RELIC_RELIC_MOSS"
+msgstr "Relikt: Glücksmoos"
+
+msgid "UNLOCK_TRAIT_RESTEFRESSER"
+msgstr "Trait-Pool: Restefresser"
+
+msgid "UNLOCK_TRAIT_PULKGEIST"
+msgstr "Trait-Pool: Pulkgeist"
+
+msgid "UNLOCK_EVENT_PRE_ODDS"
+msgstr "Event: Quoten-Drift"
+
+msgid "UNLOCK_EVENT_MID_DRAFT"
+msgstr "Event: Windschattenphase"
+
+msgid "UNLOCK_EVENT_POST_BONUS"
+msgstr "Event: Fanbonus"
+
+msgid "UI_TITLE_META"
+msgstr "Meta-Fortschritt"
+
+msgid "UI_META_TITLE"
+msgstr "Meta-Fortschritt"
+
+msgid "UI_META_HISTORY_TITLE"
+msgstr "Letzte Runs"
+
+msgid "UI_META_CLOSE"
+msgstr "Schließen"
+
+msgid "UI_UNLOCK_TITLE"
+msgstr "Neue Freischaltungen"
+
+msgid "UI_UNLOCK_NONE"
+msgstr "Diesmal keine neuen Freischaltungen."
+
+msgid "UI_UNLOCK_NEW"
+msgstr "Neu freigeschaltet:"
+
+msgid "UI_UNLOCK_REASON_END_RUN"
+msgstr "Neues für den nächsten Run."
+
+msgid "UI_RESULT_OUTCOME_WIN"
+msgstr "Sieg! Deine Assel gewinnt."
+
+msgid "UI_RESULT_OUTCOME_LOSS"
+msgstr "Niederlage. Das Feld war stärker."
+
+msgid "UI_RESULT_SECTION_WHAT"
+msgstr "Wetten"
+
+msgid "UI_RESULT_SECTION_EVENTS"
+msgstr "Wichtige Events"
+
+msgid "UI_RESULT_SECTION_WHY"
+msgstr "Rennnotizen"
+
+msgid "UI_RACE_OVERLAY_TITLE"
+msgstr "Rennen läuft"
+
+msgid "UI_RACE_OVERLAY_POSITION_INITIAL"
+msgstr "Platz: -"
+
+msgid "UI_RACE_OVERLAY_TRIGGER_INITIAL"
+msgstr "Trigger: -"
+
+msgid "UI_RACE_OVERLAY_POSITION"
+msgstr "Platz: %s"
+
+msgid "UI_RACE_OVERLAY_TRIGGER"
+msgstr "Trigger: %s"
+
+msgid "UI_RACE_OVERLAY_WINNER"
+msgstr "Sieger: %s"
+
+msgid "UI_RACE_OVERLAY_BOSS_PHASE_HEADER"
+msgstr "Boss Phase %d/%d"
+
+msgid "UI_BOSS_PHASE_RULE_1"
+msgstr "Feuchte: Mini-Boost, weniger Events."
+
+msgid "UI_BOSS_PHASE_RULE_2"
+msgstr "Chaos-Spike: mehr Events, Kurven-Würfel."
+
+msgid "UI_BOSS_PHASE_RULE_3"
+msgstr "Ab 70 %%: Ausdauer entscheidet, du leicht im Plus."
+
+msgid "UI_BOSS_PHASES_PREVIEW_HEADER"
+msgstr "[i]Phasen im Lauf:[/i]"
+
+msgid "UI_BOSS_PHASE_PREVIEW_LINE"
+msgstr "• %d – %s"
+
+msgid "UI_SPECIAL_RULE_PHASE"
+msgstr "Sonderregel Phase %d/%d"
+
+msgid "UI_RACE_TRIGGER_DROP"
+msgstr "Wassertropfen"
+
+msgid "UI_RACE_TRIGGER_HEAT"
+msgstr "Hitze"
+
+msgid "UI_RACE_TRIGGER_GRAVEL"
+msgstr "Kieselrutsch"
+
+msgid "UI_RACE_TRIGGER_FOOD"
+msgstr "Futterkrümel"
+
+msgid "UI_RACE_TRIGGER_PACK"
+msgstr "Pulk"
+
+msgid "UI_RACE_TRIGGER_DRAFT"
+msgstr "Windschatten"
+
+msgid "UI_RACE_CALLOUT_DROP"
+msgstr "Nass"
+
+msgid "UI_RACE_CALLOUT_HEAT"
+msgstr "Heiß"
+
+msgid "UI_RACE_CALLOUT_GRAVEL"
+msgstr "Kies"
+
+msgid "UI_RACE_CALLOUT_FOOD"
+msgstr "Krümel"
+
+msgid "UI_RACE_CALLOUT_PACK"
+msgstr "Pulk"
+
+msgid "UI_RACE_CALLOUT_DRAFT"
+msgstr "Sog"
+
+msgid "UI_SHOP_CARD_RICH_TEXT"
+msgstr "[b]%s[/b]%s\n[i]Seltenheit:[/i] %s | [i]Build:[/i] %s\n%s\n[i]Hinweis:[/i] %s"
+
+msgid "TOOLTIP_SHOP_TAKE_EXTENDED"
+msgstr "%s\n%s"
+
+msgid "UI_SHOP_BUILD_SUMMARY"
+msgstr "[b]Aktueller Build[/b]\n%s\n%s"
+
+msgid "UI_RARITY_COMMON"
+msgstr "gewöhnlich"
+
+msgid "UI_RARITY_UNCOMMON"
+msgstr "ungewöhnlich"
+
+msgid "UI_RARITY_RARE"
+msgstr "selten"
+
+msgid "UI_SHOP_BUILD_TRACK_FIT"
+msgstr "Streckenfit"
+
+msgid "UI_SHOP_BUILD_ECONOMY"
+msgstr "Ökonomie"
+
+msgid "UI_SHOP_BUILD_RACE_TEMPO"
+msgstr "Renntempo"
+
+msgid "UI_SHOP_BUILD_BET_VALUE"
+msgstr "Wettwert"
+
+msgid "UI_SHOP_BUILD_LONG_TERM"
+msgstr "Langfristiger Aufbau"
+
+msgid "UI_SHOP_BUILD_FLEXIBLE"
+msgstr "Flexibel"
+
+msgid "UI_SHOP_SYNERGY_MOISTURE"
+msgstr "Gut auf nassen Strecken."
+
+msgid "UI_SHOP_SYNERGY_BUDGET"
+msgstr "Gut bei knappem Budget."
+
+msgid "UI_SHOP_SYNERGY_MID_SPRINT"
+msgstr "Gut für späte Schübe."
+
+msgid "UI_SHOP_SYNERGY_OUTSIDER"
+msgstr "Gut für Außenseiter-Wetten."
+
+msgid "UI_SHOP_SYNERGY_TRAIT_SLOT"
+msgstr "Gut für spätere Trait-Stacks."
+
+msgid "UI_SHOP_SYNERGY_RELIC_FOG"
+msgstr "Gut mit Feuchte-Fit."
+
+msgid "UI_SHOP_SYNERGY_RELIC_MOSS"
+msgstr "Gut in wilden Rennen."
+
+msgid "UI_SHOP_SYNERGY_RELIC_BOOK"
+msgstr "Gut für Siegwetten."
+
+msgid "UI_SHOP_SYNERGY_RELIC_CORK"
+msgstr "Gut auf Kork und in Kurven."
+
+msgid "UI_SHOP_SYNERGY_DEFAULT"
+msgstr "Kein Hinweis."
+
+
+msgid "UI_TITLE_NAME"
+msgstr "Assel-Renn: SchlamAssel"
+
+msgid "UI_TITLE_SUBTITLE"
+msgstr "Roguelike-Management mit Rennen, Wetten und Relikten."
+
+msgid "UI_ACTION_START"
+msgstr "Start"
+
+msgid "UI_ACTION_SETTINGS"
+msgstr "Einstellungen"
+
+msgid "UI_ACTION_NEW_RUN"
+msgstr "Neuer Run"
+
+msgid "UI_ACTION_META"
+msgstr "Meta-Fortschritt"
+
+msgid "UI_ACTION_BACK"
+msgstr "Zurück"
+
+msgid "UI_ACTION_CONTINUE"
+msgstr "Weiter"
+
+msgid "UI_ACTION_CONFIRM_BET"
+msgstr "Wetten fixieren und starten"
+
+msgid "UI_LABEL_LANGUAGE"
+msgstr "Sprache"
+
+msgid "UI_LABEL_AUDIO"
+msgstr "Audio"
+
+msgid "UI_LABEL_UI_SCALE"
+msgstr "UI-Skalierung"
+
+msgid "UI_LABEL_REDUCED_MOTION"
+msgstr "Reduzierte UI-Animation"
+
+msgid "UI_TOOLTIP_REDUCED_MOTION"
+msgstr "Weniger Bewegung und kürzere Übergänge (empfohlen bei Empfindlichkeit gegenüber Bewegung)."
+
+msgid "UI_LABEL_BUDGET"
+msgstr "Budget"
+
+msgid "UI_LABEL_RACE"
+msgstr "Rennen"
+
+msgid "UI_PRE_RACE_PARTICIPANTS"
+msgstr "Teilnehmende Asseln"
+
+msgid "UI_RESULT_WIN"
+msgstr "Rennen abgeschlossen"
+
+msgid "UI_NOTIFICATION_RUN_STARTED"
+msgstr "Run gestartet."
+
+msgid "UI_TOOLTIP_DEFAULT_TITLE"
+msgstr "Info"
+
+msgid "UI_TOOLTIP_DEFAULT_BODY"
+msgstr "Keine weiteren Hinweise."
+
+msgid "UI_SCREEN_TITLE"
+msgstr "SchlamAssel"
+
+msgid "UI_SCREEN_MAIN_MENU_TITLE"
+msgstr "Hauptmenü"
+
+msgid "UI_SCREEN_PRE_RACE_TITLE"
+msgstr "Vor dem Rennen"
+
+msgid "UI_SCREEN_RACE_TITLE"
+msgstr "Rennen"
+
+msgid "UI_SCREEN_RESULT_TITLE"
+msgstr "Ergebnis"
+
+msgid "UI_SCREEN_SHOP_TITLE"
+msgstr "Shop / Upgrade"
+
+msgid "UI_SCREEN_META_TITLE"
+msgstr "Meta-Fortschritt"
+
+msgid "UI_SCREEN_SETTINGS_TITLE"
+msgstr "Einstellungen"
+
+msgid "UI_SCREEN_END_RUN_TITLE"
+msgstr "Run beendet"
+
+msgid "UI_END_VICTORY_TITLE"
+msgstr "Sieg!"
+
+msgid "UI_END_VICTORY_BODY"
+msgstr "Du hast den Run abgeschlossen. Budget: %d."
+
+msgid "UI_END_DEFEAT_TITLE"
+msgstr "Niederlage"
+
+msgid "UI_END_DEFEAT_BODY"
+msgstr "Dein Budget ist leer. Endstand: %d."
+
+msgid "UI_PAUSE_TITLE"
+msgstr "Pause"
+
+msgid "UI_PAUSE_RESUME"
+msgstr "Weiter"
+
+msgid "UI_PAUSE_QUIT_TO_MENU"
+msgstr "Hauptmenü (Run verwerfen)"
+
+msgid "UI_CONFIRM_QUIT_TO_MENU_BODY"
+msgstr "Run wirklich verwerfen und zum Hauptmenü? Ungespeicherter Fortschritt geht verloren."
+
+msgid "UI_ACTION_CONFIRM"
+msgstr "Bestätigen"
+
+msgid "UI_ACTION_FINISH_RACE"
+msgstr "Rennen abschließen"
+
+msgid "UI_ACTION_TAKE_OFFER"
+msgstr "Angebot nehmen"
+
+msgid "UI_RACE_STATUS_RUNNING"
+msgstr "Rennen läuft"
+
+msgid "UI_RACE_LOG_EMPTY"
+msgstr "Noch keine Renn-Events."
+
+msgid "UI_RACE_EVENT_WIN"
+msgstr "Starkes Finish."
+
+msgid "UI_RACE_EVENT_LOSS"
+msgstr "Timing verpasst."
+
+msgid "UI_RESULT_LOSS"
+msgstr "Niederlage"
+
+msgid "UI_RESULT_SUMMARY"
+msgstr "Aktuelles Budget: %d"
+
+msgid "UI_RESULT_REASON_WIN"
+msgstr "Gewonnen."
+
+msgid "UI_RESULT_REASON_LOSS"
+msgstr "Verloren."
+
+msgid "UI_ODDS_PREVIEW"
+msgstr "Quoten-Vorschau: x%.1f"
+
+msgid "UI_TRAIT_NONE"
+msgstr "Keine Traits"
+
+msgid "UI_ASSEL_UNKNOWN"
+msgstr "Unbekannte Assel"
+
+msgid "UI_TRACK_UNKNOWN"
+msgstr "Unbekannte Strecke"
+
+msgid "UI_NOTIFICATION_LANGUAGE_CHANGED"
+msgstr "Sprache geändert."
+
+msgid "UI_TOOLTIP_PRE_RACE_START"
+msgstr "Rennen starten."
+
+msgid "UI_TOOLTIP_PRE_RACE_PARTICIPANTS"
+msgstr "Teilnehmerfeld."
+
+msgid "UI_TOOLTIP_PRE_RACE_DETAILS"
+msgstr "Werte und Traits."
+
+msgid "UI_TOOLTIP_PRE_RACE_TRACK"
+msgstr "Streckenprofil."
+
+msgid "UI_TOOLTIP_PRE_RACE_ASSEL_CARD"
+msgstr "Asselwerte."
+
+msgid "UI_TOOLTIP_PRE_RACE_NO_TRAIT"
+msgstr "Kein Trait."
+
+msgid "UI_TOOLTIP_PRE_RACE_ODDS"
+msgstr "Quotenübersicht."
+
+msgid "UI_PRE_RACE_DETAILS_SHORT"
+msgstr "[b]%s[/b]\n%s · %s\n%s"
+
+msgid "UI_PRE_RACE_DETAILS_TOOLTIP_HINT"
+msgstr "Mehr:"
+
+msgid "UI_ODDS_PREVIEW_COMPACT"
+msgstr "Sieg x%.2f · Top %d x%.2f"
+
+msgid "UI_ODDS_PREVIEW_FULL"
+msgstr "Siegquote x%.2f | Platzquote x%.2f\n%s"
+
+msgid "UI_ODDS_UNAVAILABLE"
+msgstr "Keine Quoten verfügbar."
+
+msgid "UI_TOOLTIP_RACE_LOG"
+msgstr "Rennfeed."
+
+msgid "UI_RACE_EVENT_INTRO"
+msgstr "Start auf Strecke: %s"
+
+msgid "UI_RACE_EVENT_STAKES"
+msgstr "Einsätze: Sieg %d / Platz %d"
+
+msgid "UI_RACE_EVENT_FINISH"
+msgstr "Ziel erreicht: Platz %d"
+
+msgid "UI_RACE_EVENT_PAYOUT"
+msgstr "Auszahlung %d | Neues Budget %d"
+
+msgid "UI_RESULT_EMPTY"
+msgstr "Noch kein Ergebnis verfügbar."
+
+msgid "UI_RESULT_SUMMARY_FULL"
+msgstr "Platz %d | Auszahlung %d\n%s"
+
+msgid "UI_RESULT_PLACEMENT_LINE"
+msgstr "%d. %s"
+
+msgid "UI_RESULT_BB_HEAD"
+msgstr "Platz %d · Auszahlung +%d 🪙"
+
+msgid "UI_RESULT_BB_PLACEMENTS_HEADER"
+msgstr "Platzierungen"
+
+msgid "UI_RESULT_BB_WIN_BET_LINE"
+msgstr "Siegwette auf %s • Einsatz %d • %s"
+
+msgid "UI_RESULT_BB_PLACE_BET_LINE"
+msgstr "Platzwette auf %s (Top %d) • Einsatz %d • %s"
+
+msgid "UI_TITLE_META_STRIP_TOOLTIP"
+msgstr "Fortschritt und letzte Runs."
+
+msgid "UI_MAIN_MENU_META_TEASER"
+msgstr "%d Runs · TW %d"
+
+msgid "UI_MAIN_MENU_META_ONE_LINE"
+msgstr "%d Runs · TW %d"
+
+msgid "UI_MAIN_MENU_HERO_HEAD"
+msgstr "Nächstes Rennen"
+
+msgid "UI_MAIN_MENU_HERO_HINT"
+msgstr "3 Rennen. Wetten setzen. TW holen."
+
+msgid "UI_MAIN_MENU_META_FOOTNOTE"
+msgstr "Verlauf und Freischaltungen."
+
+msgid "UI_HEADER_MODE_MINIMAL"
+msgstr "Budget und Rennfortschritt erscheinen im Run – nicht auf diesem Homescreen."
+
+msgid "UI_HEADER_TW_SHORT"
+msgstr "TW %d"
+
+msgid "UI_PRE_RACE_HERO_LINE"
+msgstr "%s · %s · %s · %s"
+
+msgid "UI_PRE_RACE_DETAILS_MORE"
+msgstr "Daten"
+
+msgid "UI_PRE_RACE_DETAILS_EXTENDED"
+msgstr "Mehr nur in Meta."
+
+msgid "UI_ODDS_LINE_SHORT"
+msgstr "Sieg x%.2f · Platz x%.2f"
+
+msgid "UI_RESULT_SUMMARY_ONE_SCREEN"
+msgstr "Platz %d/%d · +%d Münzen"
+
+msgid "UI_SHOP_CARD_CATEGORY_BADGE"
+msgstr "Angebotsart"
+
+msgid "UI_SHOP_HOOK_OUTSIDER"
+msgstr "Außenseiter-Linie."
+
+msgid "UI_SHOP_HOOK_EARLY"
+msgstr "Schneller Start."
+
+msgid "UI_SHOP_HOOK_SAFE"
+msgstr "Sicheres Budget."
+
+msgid "UI_SHOP_CATEGORY"
+msgstr "Kategorie: %s"
+
+msgid "UI_SHOP_CATEGORY_RELIC"
+msgstr "Relikt"
+
+msgid "UI_SHOP_CATEGORY_UPGRADE"
+msgstr "Upgrade"
+
+msgid "UI_TOOLTIP_SHOP_CARD"
+msgstr "Vergleichbar nach Kategorie, Seltenheit und Build-Relevanz."
+
+msgid "UI_ACTION_SIM_RUNNING"
+msgstr "Simulation läuft"
+
+msgid "UI_RACE_STATUS_LIVE"
+msgstr "Live · Platz %d"
+
+msgid "UI_RACE_EVENT_KIND"
+msgstr "Event: %s"
+
+msgid "UI_RACE_SETUP_FAILED"
+msgstr "Rennsetup fehlgeschlagen."
+
+msgid "UI_META_UNLOCK_SHOP_TITLE"
+msgstr "Freischaltungen"
+
+msgid "UI_META_UNLOCK_SHOP_HINT"
+msgstr "Für TW. 1x neu mischen gratis."
+
+msgid "UI_META_TW_BALANCE"
+msgstr "Renommee: %d TW"
+
+msgid "UI_META_REROLL"
+msgstr "Angebot neu mischen"
+
+msgid "UI_META_REROLL_INFO"
+msgstr "Kostenlose Neumischungen übrig: %d"
+
+msgid "UI_META_OPTION_EMPTY"
+msgstr "Keine passende Option"
+
+msgid "UI_META_OPTION_EMPTY_DESC"
+msgstr "Keine passende Freischaltung."
+
+msgid "UI_META_OPTION_DETAILS"
+msgstr "%s\n[b]%d TW[/b]"
+
+msgid "UI_META_PURCHASE"
+msgstr "Freischalten"
+
+msgid "UI_META_PURCHASED"
+msgstr "Freigeschaltet"
+
+msgid "UI_META_OPTION_AFFORDABLE"
+msgstr "Bezahlbar"
+
+msgid "UI_META_OPTION_NOT_AFFORDABLE"
+msgstr "Es fehlen %d TW"
+
+msgid "UI_META_OPTION_PURCHASED_STATUS"
+msgstr "Neu freigeschaltet"
+
+msgid "UI_META_BADGE_NEW"
+msgstr "Neu"
+
+msgid "UI_META_BADGE_UNLOCKED"
+msgstr "Gekauft"
+
+msgid "UI_META_PURCHASE_SUCCESS"
+msgstr "Freigeschaltet: %s"
+
+msgid "UI_META_CATEGORY_TRAIT"
+msgstr "Trait"
+
+msgid "UI_META_CATEGORY_RELIC"
+msgstr "Relikt"
+
+msgid "UI_META_CATEGORY_TRACK_MOD"
+msgstr "Streckenmodifikator"
+
+msgid "UI_META_CATEGORY_EVENT_POOL"
+msgstr "Event-Pool"
+
+msgid "UI_META_CATEGORY_BET_TYPE"
+msgstr "Wettart"
+
+msgid "UI_META_CATEGORY_COMFORT"
+msgstr "Komfort"
+
+msgid "UI_META_CATEGORY_COSMETIC"
+msgstr "Kosmetik"
+
+msgid "UI_META_CATEGORY_ARCHETYPE"
+msgstr "Archetyp"
+
+msgid "UI_META_CATEGORY_CHALLENGE_MODE"
+msgstr "Challenge-Modus"
+
+msgid "UI_META_CATEGORY_DIFFICULTY"
+msgstr "Schwierigkeitsgrad"
+
+msgid "UI_META_PROGRESSION_TITLE"
+msgstr "Freischaltungen"
+
+msgid "UI_META_PROGRESSION_HINT"
+msgstr "Dauerhafte Freischaltungen für TW. Mehr öffnet sich mit Fortschritt."
+
+msgid "UI_META_BADGE_LOCKED"
+msgstr "Gesperrt"
+
+msgid "UI_META_ROW_LOCKED_STATUS"
+msgstr "Voraussetzung: %s"
+
+msgid "UI_META_COND_RUNS"
+msgstr "Mindestens %d Runs abschließen"
+
+msgid "UI_META_COND_CHALLENGE_WINS"
+msgstr "Mindestens %d Challenge-Siege"
+
+msgid "UI_META_COND_AFTER_RUN"
+msgstr "Nach Run %d"
+
+msgid "UI_META_COND_MILESTONE_FIRST_FINISH"
+msgstr "Meilenstein: Erster Run abgeschlossen"
+
+msgid "UI_META_COND_MILESTONE_FIRST_WIN"
+msgstr "Meilenstein: Erster Sieg"
+
+msgid "UI_META_COND_MILESTONE_SYSTEM_MIXER"
+msgstr "Meilenstein: Drei Wettentypen in einem Run"
+
+msgid "UI_META_COND_MILESTONE_EVENT_VETERAN"
+msgstr "Meilenstein: 20 Events (Leben lang)"
+
+msgid "UI_NODE_REWARD_SAFE"
+msgstr "Ruhigere Kasse, weniger Druck"
+
+msgid "UI_NODE_REWARD_BALANCED"
+msgstr "Ausgewogene Kasse und Druck"
+
+msgid "UI_NODE_REWARD_RISKY"
+msgstr "Mehr Gewinnchance, härtere Bedingungen"
+
+msgid "UI_RUN_NODE_SELECT_TITLE"
+msgstr "Nächstes Rennen"
+
+msgid "UI_RUN_NODE_SELECT_HINT"
+msgstr "Risiko bestimmt das nächste Rennen. Sonderregeln können gelten."
+
+msgid "UI_RUN_NODE_CONFIRM"
+msgstr "Rennen festlegen"
+
+msgid "UI_RUN_NODE_LINE"
+msgstr "%s · %s · %s"
+
+msgid "UI_RACE_OFFER_HEADER_TITLE"
+msgstr "Nächstes Rennen"
+
+msgid "UI_RACE_OFFER_SELECT_TITLE"
+msgstr "Welches Rennen als Nächstes?"
+
+msgid "UI_RACE_OFFER_SELECT_HINT"
+msgstr "Andere Strecken, Preisgelder und Kniffe — such dir das Meeting aus."
+
+msgid "UI_RACE_OFFER_CONFIRM"
+msgstr "Dieses Rennen fahren"
+
+msgid "UI_RACE_OFFER_LINE"
+msgstr "%s · %s · %s"
+
+msgid "TOOLTIP_RACE_OFFER_CONFIRM"
+msgstr "Geh mit diesem Rennen in die Vorbereitung."
+
+msgid "TOOLTIP_RACE_OFFER_LIST"
+msgstr "Strecke, Risiko und Rennformat."
+
+msgid "UI_PRE_RACE_DETAILS_MORE"
+msgstr "Details"
+
+msgid "UI_NODE_TYPE_RACE"
+msgstr "Standard"
+
+msgid "UI_NODE_TYPE_ELITE"
+msgstr "Elite"
+
+msgid "UI_NODE_TYPE_BOSS"
+msgstr "Boss"
+
+msgid "UI_NODE_TYPE_EVENT"
+msgstr "Event-Strecke"
+
+msgid "TOOLTIP_RUN_NODE_SELECT"
+msgstr "Jeder Eintrag = ein möglicher Folge-Knoten mit Risiko und Belohnungshinweis."
+
+msgid "TOOLTIP_RUN_NODE_CONFIRM"
+msgstr "Übernimmt den markierten Knoten und geht in den Stall."
+
+msgid "HUD_CLIMATE_WET"
+msgstr "Feuchte-Serie"
+
+msgid "HUD_CLIMATE_DRY"
+msgstr "Trocken-Serie"
+
+msgid "HUD_CLIMATE_MIXED"
+msgstr "Wechselhaft"
+
+msgid "HUD_CLIMATE_TIMELINE"
+msgstr "%s %s · noch %d/%d Rennen in dieser Serie"
+
+msgid "END_BOSS_PHASES_RECAP"
+msgstr "[b]Boss-Lauf:[/b] Drei Phasen (Feuchte-Boost → Chaos-Spike → Schlussphase) – siehe Renn-Overlay während des Laufs."
+
+msgid "UI_BETTING_EXTRA_BET"
+msgstr "Spezialwette"
+
+msgid "UI_BET_TYPE_TOP2"
+msgstr "Top-2-Wette"
+
+msgid "UI_BET_TYPE_UNDERDOG"
+msgstr "Aussenseiterwette"
+
+msgid "UI_BET_TYPE_CHECKPOINT"
+msgstr "Zwischenzielwette"
+
+msgid "UI_BET_TYPE_EVENT_TRIGGER"
+msgstr "Event-Ausloesewette"
+
+msgid "UI_BETTING_EXTRA_LINE"
+msgstr "%s: Einsatz %d"
+
+msgid "RESULT_EXTRA_BET_NONE"
+msgstr "Keine Spezialwette gesetzt."
+
+msgid "RESULT_EXTRA_BET_LINE"
+msgstr "Spezialwette %s - Einsatz %d - %s (Auszahlung %d)"
+
+msgid "UI_TRACKMODS_ACTIVE"
+msgstr "Aktive Streckenmods: %s"
+
+msgid "UI_SPECIAL_RULE_ACTIVE"
+msgstr "Sonderregel aktiv: %s"
+
+msgid "UI_RULE_RISK_PAYOUT"
+msgstr "Risikoquote"
+
+msgid "TRACKMOD_WET_POCKETS_NAME"
+msgstr "Feuchte Inseln"
+
+msgid "TRACKMOD_DUST_LANES_NAME"
+msgstr "Staubspuren"
+
+msgid "TRACKMOD_LAMP_HOTSPOTS_NAME"
+msgstr "Lampen-Hotspots"
+
+msgid "TRACKMOD_TOY_TUNNELS_NAME"
+msgstr "Spielzeug-Tunnel"
+
+msgid "TRACKMOD_BAIT_CHECKPOINTS_NAME"
+msgstr "Koeder-Zwischenziele"
+
+msgid "SPECIAL_ELITE_RISK_CUP_NAME"
+msgstr "Elite: Risiko-Cup"
+
+msgid "SPECIAL_BLACKOUT_SPRINT_NAME"
+msgstr "Blackout Sprint"
+
+msgid "SPECIAL_TERRARIUM_GAUNTLET_NAME"
+msgstr "Boss: Terrarium-Krone"
+
+msgid "EVENT_BOOKMAKER_INSPECTION_TITLE"
+msgstr "Buchmacher-Kontrolle"
+
+msgid "EVENT_BOOKMAKER_INSPECTION_DESC"
+msgstr "Aufseher pruefen deinen Stall."
+
+msgid "EVENT_POWER_OUTAGE_TITLE"
+msgstr "Lampen-Ausfall"
+
+msgid "EVENT_POWER_OUTAGE_DESC"
+msgstr "Die Waermelampen flackern aus."
+
+msgid "EVENT_HUMIDITY_BURST_TITLE"
+msgstr "Feuchtewelle"
+
+msgid "EVENT_HUMIDITY_BURST_DESC"
+msgstr "Die Luft wird ploetzlich klamm."
+
+msgid "EVENT_SPONSOR_DARE_TITLE"
+msgstr "Sponsor-Challenge"
+
+msgid "EVENT_SPONSOR_DARE_DESC"
+msgstr "Mehr Risiko für mehr Ruhm."
+
+msgid "EVENT_FEEDER_SPILL_TITLE"
+msgstr "Futter-Unfall"
+
+msgid "EVENT_FEEDER_SPILL_DESC"
+msgstr "Koeder verteilt sich auf der Strecke."
+
+msgid "EVENT_RIVAL_SABOTAGE_TITLE"
+msgstr "Stall-Sabotage"
+
+msgid "EVENT_RIVAL_SABOTAGE_DESC"
+msgstr "Jemand hat deinen Stall manipuliert."
+
+msgid "EVENT_ILLEGAL_MOD_DEAL_TITLE"
+msgstr "Schwarzmarkt-Mod"
+
+msgid "EVENT_ILLEGAL_MOD_DEAL_DESC"
+msgstr "Ein dubioses Upgrade wird angeboten."
+
+msgid "EVENT_REASON_BOOKMAKER_INSPECTION_PENALTY"
+msgstr "Kontrollkosten bezahlt, Druck sinkt."
+
+msgid "EVENT_REASON_BOOKMAKER_INSPECTION_PASS"
+msgstr "Knapp durchgekommen, Druck steigt leicht."
+
+msgid "EVENT_REASON_POWER_OUTAGE"
+msgstr "Blackout-Regel aktiv für das Rennen."
+
+msgid "EVENT_REASON_HUMIDITY_BURST"
+msgstr "Feuchte-Serie wurde verstaerkt."
+
+msgid "EVENT_REASON_SPONSOR_DARE"
+msgstr "Sponsor fordert mehr Risiko gegen Bonus."
+
+msgid "EVENT_REASON_FEEDER_SPILL"
+msgstr "Koeder-Zwischenziele wurden aktiviert."
+
+msgid "EVENT_REASON_RIVAL_SABOTAGE_COST"
+msgstr "Sabotage abgewehrt, aber Budgetverlust."
+
+msgid "EVENT_REASON_RIVAL_SABOTAGE_DEBUFF"
+msgstr "Sabotage wirkt nach, Druck steigt."
+
+msgid "EVENT_REASON_ILLEGAL_MOD_DEAL"
+msgstr "Illegales Mod aktiv: mehr Tempo, mehr Druck."
+
+msgid "TRAIT_MOISTURE_FEEDER_NAME"
+msgstr "Feuchtefresser"
+
+msgid "TRAIT_MOISTURE_FEEDER_DESC"
+msgstr "Wird auf feuchten Passagen schneller, verliert auf trockenen etwas Tempo."
+
+msgid "TRAIT_DRY_SPRINTER_NAME"
+msgstr "Staubsprinter"
+
+msgid "TRAIT_DRY_SPRINTER_DESC"
+msgstr "Explosiver Start auf trockenen Strecken."
+
+msgid "TRAIT_LATE_BLOOMER_NAME"
+msgstr "Nachzuegler-Turbo"
+
+msgid "TRAIT_LATE_BLOOMER_DESC"
+msgstr "Dreht im letzten Renndrittel auf."
+
+msgid "TRAIT_GATE_BURSTER_NAME"
+msgstr "Torbrecher"
+
+msgid "TRAIT_GATE_BURSTER_DESC"
+msgstr "Hat an Zwischenzielen kurze Leistungsspitzen."
+
+msgid "TRAIT_CHAOS_JUNKIE_NAME"
+msgstr "Chaosjunkie"
+
+msgid "TRAIT_CHAOS_JUNKIE_DESC"
+msgstr "Profitiert von unruhigen Rennen mit vielen Ereignissen."
+
+msgid "TRAIT_UNDERDOG_AURA_NAME"
+msgstr "Aussenseiteraura"
+
+msgid "TRAIT_UNDERDOG_AURA_DESC"
+msgstr "Wenn unterschätzt, waechst die Rennenergie."
+
+msgid "RELIC_CONDENSATION_JAR_NAME"
+msgstr "Kondensglas"
+
+msgid "RELIC_CONDENSATION_JAR_DESC"
+msgstr "Verstaerkt feuchte Rennbedingungen im Run."
+
+msgid "RELIC_SIGNAL_LAMP_NAME"
+msgstr "Startlampe"
+
+msgid "RELIC_SIGNAL_LAMP_DESC"
+msgstr "Verbessert fruehe Rennphasen."
+
+msgid "RELIC_BAIT_FORCEPS_NAME"
+msgstr "Koederpinzette"
+
+msgid "RELIC_BAIT_FORCEPS_DESC"
+msgstr "Erhoehter Nutzen aus Koeder-Situationen."
+
+msgid "RELIC_ILLEGAL_HEAT_COIL_NAME"
+msgstr "Illegale Heizspule"
+
+msgid "RELIC_ILLEGAL_HEAT_COIL_DESC"
+msgstr "Mehr Tempo bei Hitze, aber mehr Aufseherdruck."
+
+msgid "RELIC_TERRARIUM_MAP_NAME"
+msgstr "Terrariumkarte"
+
+msgid "RELIC_TERRARIUM_MAP_DESC"
+msgstr "Bessere Pfadvorschau und Build-Planung."
+
+msgid "ODDS_EXPLAIN_QUAL_LINE"
+msgstr "Strecke %s • Traits %s • Training %s • Risiko %s"
+
+msgid "UI_PRE_RACE_DETAILS_QUAL"
+msgstr "[b]%s[/b] (%s)\n%s\n\n[b]%s[/b] • %s\n%s"
+
+msgid "TRACK_PREVIEW_STATS_QUAL"
+msgstr "Feuchte %d%% • Hitze %d%% • Kurven %d"
+
+msgid "TRACK_PREVIEW_ODDS_SPREAD_HINT"
+msgstr "Ab Rennen 2 gehen Siegquoten weiter auseinander."
+
+msgid "UI_BETTING_OUTSIDER_ODDS_ACTIVE"
+msgstr "Außenseiter-Bonus aktiv."
+
+msgid "RACE_COPY_FIT_STRONG"
+msgstr "starker Fit"
+
+msgid "RACE_COPY_FIT_OK"
+msgstr "solider Fit"
+
+msgid "RACE_COPY_FIT_WEAK"
+msgstr "schwacher Fit"
+
+msgid "RACE_COPY_VAR_HIGH"
+msgstr "wild"
+
+msgid "RACE_COPY_VAR_MID"
+msgstr "mittel"
+
+msgid "RACE_COPY_VAR_LOW"
+msgstr "ruhig"
+
+msgid "RACE_COPY_TRAINING_NONE"
+msgstr "kein Training"
+
+msgid "RACE_COPY_TRAINING_HIGH"
+msgstr "viel Training"
+
+msgid "RACE_COPY_TRAINING_MID"
+msgstr "etwas Training"
+
+msgid "RACE_COPY_TRAINING_LOW"
+msgstr "wenig Training"
+
+msgid "RACE_COPY_TRAIT_STRONG"
+msgstr "stark"
+
+msgid "RACE_COPY_TRAIT_OK"
+msgstr "okay"
+
+msgid "RACE_COPY_TRAIT_BAD"
+msgstr "schwach"
+
+msgid "RACE_COPY_TRAIT_NEUTRAL"
+msgstr "neutral"
+
+msgid "RACE_COPY_CHANCE_FAVORITE"
+msgstr "Favorit"
+
+msgid "RACE_COPY_CHANCE_CONTENDER"
+msgstr "vorn dabei"
+
+msgid "RACE_COPY_CHANCE_OUTSIDER"
+msgstr "Außenseiter"
+
+msgid "RACE_COPY_CHANCE_LONGSHOT"
+msgstr "Fernschuss"
+
+msgid "RACE_TAG_SURFACE_MOSS"
+msgstr "Moos"
+
+msgid "RACE_TAG_SURFACE_BARK"
+msgstr "Kork/Rinde"
+
+msgid "RACE_TAG_SURFACE_GRAVEL"
+msgstr "Kies"
+
+msgid "RACE_TAG_SURFACE_CARDBOARD"
+msgstr "Karton"
+
+msgid "RACE_TAG_SURFACE_MIXED"
+msgstr "Gemischt"
+
+msgid "RACE_TAG_HUMID_WET"
+msgstr "Feuchte Luft"
+
+msgid "RACE_TAG_HUMID_DRY"
+msgstr "Trockene Luft"
+
+msgid "RACE_TAG_HUMID_MILD"
+msgstr "Ausgewogene Feuchte"
+
+msgid "UI_PRE_RACE_PARTICIPANTS_ROSTER"
+msgstr "Startaufstellung — Assel antippen"
+
+msgid "UI_PRE_RACE_BET_HEADER"
+msgstr "Deine Wetten"
+
+msgid "UI_PRE_RACE_BET_WIN"
+msgstr "Platz 1"
+
+msgid "UI_PRE_RACE_BET_PLACE"
+msgstr "Platz"
+
+msgid "UI_PRE_RACE_STAKE_SHORT"
+msgstr "Münzen"
+
+msgid "UI_PRE_RACE_YOUR_PICK"
+msgstr "Deine Wahl"
+
+msgid "UI_TRAIT_RARITY_TIP"
+msgstr "Seltenheit %d • %s"
+
+msgid "RESULT_WHY_QUAL_OPEN"
+msgstr "%s • %s • %s"
+
+msgid "RESULT_WHY_QUAL_TRACK"
+msgstr "Strecke: %s"
+
+msgid "RESULT_WHY_QUAL_PLACE"
+msgstr "Zielankunft: Platz %d."
+
+msgid "RESULT_WHY_QUAL_EVENTS"
+msgstr "Letztes Event: %s."
+
+msgid "UI_FINISH_WINNER_LINE"
+msgstr "Sieger: %s"
+
+msgid "UI_FINISH_YOUR_LINE"
+msgstr "Dein Tipp: %s • %s"
+
+msgid "UI_FINISH_RANK_PLACE"
+msgstr "Platz %d von %d"
+
+msgid "UI_FINISH_PAYOUT_QUAL"
+msgstr "Kasse: +%d Münzen • Siegwette: %s • Platzwette: %s"
+
+msgid "UI_FINISH_HIT_WIN"
+msgstr "Treffer"
+
+msgid "UI_FINISH_MISS_WIN"
+msgstr "daneben"
+
+msgid "UI_FINISH_HIT_PLACE"
+msgstr "Treffer (Top %d)"
+
+msgid "UI_FINISH_MISS_PLACE"
+msgstr "daneben (Top %d)"
+
+msgid "UI_RACE_YOUR_ASSEL_MARK"
+msgstr "★"
+
+msgid "UI_RACE_LEGEND_TITLE"
+msgstr "Feld"
+
+msgid "UI_TOOLTIP_PRE_RACE_GRID_SHORT"
+msgstr "Assel antippen = deine Startassel."
+
+msgid "UI_TOOLTIP_PRE_RACE_START_SHORT"
+msgstr "Wetten fixieren."
+
+msgid "UI_RUN_LOADOUT_TITLE"
+msgstr "Loadout"
+
+msgid "RUN_LOADOUT_EMPTY"
+msgstr "Noch keine Upgrades oder Relikte"
+
+msgid "UI_BROKE_STIPEND_LINE"
+msgstr "Kassenlöchlein: +%d Münzen (einmal pro Run)"
+
+msgid "RUN_CHIP_FOG"
+msgstr "Nebelsprüher"
+
+msgid "RUN_CHIP_LUCKY_MOSS"
+msgstr "Glücksmoos"
+
+msgid "RUN_CHIP_BOOK"
+msgstr "Buchmacherfehler"
+
+msgid "RUN_CHIP_CORK"
+msgstr "Korktraining"
+
+msgid "RUN_CHIP_COMPASS"
+msgstr "Mooskompass"
+
+msgid "RUN_CHIP_MOISTURE"
+msgstr "Feuchte +%d%%"
+
+msgid "RUN_CHIP_SPRINT"
+msgstr "Endspurt"
+
+msgid "RUN_CHIP_OUTSIDER"
+msgstr "Außenseiterbonus"
+
+msgid "RUN_CHIP_SLOTS"
+msgstr "+%d Trait-Slot(s)"
+
+msgid "RUN_CHIP_STABLE"
+msgstr "Stall-Bonus"
+
+msgid "RUN_CHIP_EVENT_TAIL"
+msgstr "Event-Nachwehen"
+
+msgid "UI_RACE_LANE_PANEL_PLACEHOLDER"
+msgstr "Hier landet später Lane-Chrome (Polish)."
+
+msgid "UI_SHOP_REROLL_OFFERS"
+msgstr "Neu mischen %d"
+
+msgid "UI_END_TW_BREAKDOWN_HEADER"
+msgstr "Renommee in diesem Run"
+
+msgid "UI_END_TW_LINE_BASE"
+msgstr "Grundlage: +%d TW"
+
+msgid "UI_END_TW_LINE_RACES"
+msgstr "Rennen: +%d TW"
+
+msgid "UI_END_TW_LINE_BETS"
+msgstr "Wetten: +%d TW"
+
+msgid "UI_END_TW_LINE_EVENTS"
+msgstr "Events: +%d TW"
+
+msgid "UI_END_TW_LINE_WIN"
+msgstr "Platzierung: +%d TW"
+
+msgid "UI_END_TW_LINE_STREAK"
+msgstr "Streak-Hilfe: +%d TW"
+
+msgid "UI_END_TW_LINE_FLOOR"
+msgstr "Mindestausgleich (2+ Rennen): aktiv"
+
+msgid "UI_END_TW_LINE_TOTAL"
+msgstr "Summe: +%d TW"
+
+msgid "UI_META_CODEX_HEADER"
+msgstr "Codex (Freischaltungen)"
+
+msgid "UI_META_CODEX_RELICS_HEADER"
+msgstr "Relikte:"
+
+msgid "UI_META_CODEX_EVENTS_HEADER"
+msgstr "Events:"
+
+msgid "RELIC_MOSS_COMPASS_NAME"
+msgstr "Mooskompass"
+
+msgid "RELIC_MOSS_COMPASS_DESC"
+msgstr "Ruhigere Nass-Segmente."
+
+msgid "UNLOCK_RELIC_RELIC_MOSS_COMPASS"
+msgstr "Relikt: Mooskompass"
+
+msgid "EVENT_BOOKMAKER_OVERTIME_TITLE"
+msgstr "Buchmacher-Nachtschicht"
+
+msgid "EVENT_BOOKMAKER_OVERTIME_DESC"
+msgstr "Längere Schalter — knappere Quoten, aber du darfst dein Ticket umbiegen."
+
+msgid "EVENT_VAPOR_LOCK_PRACTICE_TITLE"
+msgstr "Terrarium-Übung: Dampfschleuse"
+
+msgid "EVENT_VAPOR_LOCK_PRACTICE_DESC"
+msgstr "Kurzes Drill — mehr Event-Chance, aber saubere Kurvenhilfe."
+
+msgid "EVENT_POST_TERRANIUM_CATCHUP_TITLE"
+msgstr "Nachzahlung Ventil"
+
+msgid "EVENT_POST_TERRANIUM_CATCHUP_DESC"
+msgstr "Die Anlage kassiert eine kleine Nachzahlung — du bekommst einen Mikro-Bonus fürs nächste Rennen."
+
+msgid "EVENT_REASON_BOOKMAKER_OVERTIME"
+msgstr "Die Nachtschicht strafft die Quoten — du hältst den Druck besser aus, wirst aber nervöser."
+
+msgid "EVENT_REASON_VAPOR_LOCK_PRACTICE"
+msgstr "Dampfschleusen-Training: Kurven plus, etwas mehr Event-Puls im Sauseschritt."
+
+msgid "EVENT_REASON_POST_TERRANIUM_CATCHUP"
+msgstr "Ventil-Nachzahlung: %d Münzen, dafür +1 Budget-Bonus im nächsten Rennen."
+
+msgid "UI_PRE_RACE_EVENT_STRIP"
+msgstr "Vor dem Start: %s — %s"
+
+msgid "UI_PRE_RACE_EXTRA_BETS_HEADER"
+msgstr "Zusatzwetten (Meta)"
+
+msgid "UI_PRE_RACE_EXTRA_EXACTA"
+msgstr "Exakta"
+
+msgid "UI_PRE_RACE_EXTRA_SPLIT"
+msgstr "Split-Swing (Führungswechsel)"
+
+msgid "UI_BET_TYPE_EXACTA"
+msgstr "Exakta Top-2"
+
+msgid "UI_BET_TYPE_SPLIT_SWING"
+msgstr "Split-Swing"
+
+msgid "UI_META_CODEX_BANNERS_HEADER"
+msgstr "Stallbanner:"
+
+msgid "UI_META_CHALLENGES_TITLE"
+msgstr "Challenges"
+
+msgid "UI_META_CHALLENGES_HINT"
+msgstr "Nur gekaufte Modi."
+
+msgid "UI_META_POOL_PREVIEW_TRAIT"
+msgstr "Pool: %s"
+
+msgid "UI_META_POOL_PREVIEW_FEUCHTE"
+msgstr "+Trait Nass/Start (Feuchtefresser)"
+
+msgid "UI_META_POOL_PREVIEW_QUOTE"
+msgstr "+Trait Quotenleser"
+
+msgid "UI_META_POOL_PREVIEW_RELIC_REROLL"
+msgstr "+1 Shop-Angebots-Neumischung pro Run"
+
+msgid "UI_META_POOL_PREVIEW_RELIC_COMPASS"
+msgstr "+Relikt Mooskompass (Shop-Pool)"
+
+msgid "UI_META_POOL_PREVIEW_TRACK"
+msgstr "+Streckenvariante: %s"
+
+msgid "UI_META_POOL_PREVIEW_KIES"
+msgstr "Kiesrinne (trockener Burst)"
+
+msgid "UI_META_POOL_PREVIEW_KARTON"
+msgstr "Schuhkarton / eng"
+
+msgid "UI_META_POOL_PREVIEW_EVENTS_BOOKMAKER"
+msgstr "+Events „Buchmacher-Nachtschicht“"
+
+msgid "UI_META_POOL_PREVIEW_EVENTS_HAZARD"
+msgstr "+Events „Terrarium-Störungen“"
+
+msgid "UI_META_POOL_PREVIEW_BET_EXACTA"
+msgstr "+Wettart Exakta (Top-2-Reihenfolge)"
+
+msgid "UI_META_POOL_PREVIEW_BET_SPLIT"
+msgstr "+Wettart Split-Swing (Führungswechsel)"
+
+msgid "UI_ACTION_CONTINUE_RUN"
+msgstr "Run fortsetzen"
+
+msgid "UI_ACTION_INFO"
+msgstr "Info"
+
+msgid "UI_ACTION_QUIT_GAME"
+msgstr "Spiel beenden"
+
+msgid "UI_MAIN_MENU_CONTINUE_READY"
+msgstr "Gespeicherten Run fortsetzen."
+
+msgid "UI_MAIN_MENU_CONTINUE_DISABLED"
+msgstr "Kein gespeicherter Run."
+
+msgid "UI_BUILD_VERSION_LINE"
+msgstr "Version %s"
+
+msgid "UI_SCREEN_INFO_TITLE"
+msgstr "Info"
+
+msgid "UI_INFO_CARD_TITLE"
+msgstr "Build"
+
+msgid "UI_INFO_BODY_INTRO"
+msgstr "%s Alpha. 3 Rennen, Meta, Auswertung."
+
+msgid "UI_INFO_BODY_CREDITS"
+msgstr "Lokal gebaut."
+
+msgid "UI_INFO_BODY_BUILD"
+msgstr "Build: %s\nEngine: Godot %s"
+
+msgid "UI_CONFIRM_NEW_RUN_OVERWRITE"
+msgstr "Es existiert bereits ein gespeicherter Run. Ein neuer Run verwirft diesen Fortsetzungspunkt."
+
+msgid "UI_CONFIRM_QUIT_APP_BODY"
+msgstr "SchlamAssel jetzt beenden?"
+
+msgid "UI_NOTIFICATION_RESUME_UNAVAILABLE"
+msgstr "Fortsetzung nicht verfügbar."
+
+msgid "UI_ACTION_SKIP"
+msgstr "Überspringen"
+
+msgid "UI_ACTION_TAKE_OFFER_COST"
+msgstr "Nehmen (-%d)"
+
+msgid "UI_SHOP_HINT_COST"
+msgstr "Kosten: %d · Budget: %d"
+
+msgid "UI_SHOP_BUY_BLOCKED"
+msgstr "Zu wenig Budget für dieses Angebot."

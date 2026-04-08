@@ -1,0 +1,14 @@
+{
+  "dirs": [
+    "res://tests/unit",
+    "res://tests/integration",
+    "res://tests/regression"
+  ],
+  "prefix": "test_",
+  "suffix": ".gd",
+  "should_exit": true,
+  "ignore_pause": true,
+  "hide_orphans": true,
+  "tests": [],
+  "log_level": 1
+}

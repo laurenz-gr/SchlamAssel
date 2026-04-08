@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "description": "Rennsim- und Quoten-Faktoren mit Rollenklassifikation; Abgleich mit godot/scripts/managers/odds_calculator.gd und race_simulator.gd",
+  "factor_layers": [
+    {
+      "id": "core_stats",
+      "role": "primary",
+      "source": "AsselData speed/acc/sta/corner",
+      "weights_in_core": { "speed": 0.35, "stamina": 0.25, "cornering": 0.2, "acceleration": 0.2 },
+      "max_share_of_core_single_stat": 0.5,
+      "notes": "Keine einzelne Stat dominiert das Rating allein"
+    },
+    {
+      "id": "track_fit",
+      "role": "strong",
+      "source": "track_fit_score",
+      "components": ["moisture_fit", "surface_affinity", "turn_fit", "heat_stress"],
+      "relic_modifiers": ["relic_fog_sprayer", "relic_cork_training"],
+      "notes": "Haupthebel fuer situative Staerke"
+    },
+    {
+      "id": "traits",
+      "role": "medium",
+      "source": "trait_score_bonus",
+      "typical_max_ideal_bonus_score": 0.7,
+      "notes": "Playtest: Einzeltrait ideal nicht endlos skalieren"
+    },
+    {
+      "id": "player_training",
+      "role": "medium",
+      "source": "additive stats + synergy scalars in _synergy_bonus",
+      "notes": "Langsam ueber Run; nicht Sprung Rennen 1"
+    },
+    {
+      "id": "event_carryover",
+      "role": "modifier",
+      "source": "RunState.event_*_mod",
+      "clamp_reference": "apply_race_aftereffects"
+    },
+    {
+      "id": "race_temp",
+      "role": "modifier",
+      "source": "race_temp_*",
+      "notes": "Nur aktuelles oder naechstes Rennen je nach Feld"
+    },
+    {
+      "id": "synergy",
+      "role": "situational_high_impact",
+      "source": "_synergy_bonus",
+      "examples": ["fog_sprayer + mooslaeufer", "cork_training + einroller/tunnelblick"],
+      "risk": "dominance_on_matching_tracks"
+    },
+    {
+      "id": "odds_noise",
+      "role": "light_to_medium",
+      "source": "BASE_NOISE + hazards*0.008 + event_chance*0.03",
+      "relic": "relic_lucky_moss"
+    },
+    {
+      "id": "tick_simulation",
+      "role": "outcome_variance",
+      "source": "RaceSimulator: step variance, events, stamina",
+      "policy": "correlate_with_win_p_via_telemetry"
+    }
+  ],
+  "variance_scaling": {
+    "race_variance_scale": "run_state.gd: index 0 ~0.85, 1 ~1.0, 2+ ~1.2 + pressure*0.06",
+    "tick_step_jitter": "0.92-1.08"
+  },
+  "rubber_banding": {
+    "default": "none_aggressive",
+    "exceptions": ["boss_phase_event_chance_modifiers", "pressure_increases_variance_slightly"]
+  }
+}

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3 uid="uid://up_budget"]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+upgrade_name = "UPGRADE_BUDGET_NEXT_NAME"
+description = "UPGRADE_BUDGET_NEXT_DESC"
+is_relic = false
+effect_kind = 1
+effect_value = 3.0
+placeholder_color = Color(0.75, 0.7, 0.35, 1)

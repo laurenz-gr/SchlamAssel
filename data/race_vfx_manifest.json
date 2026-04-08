@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "description": "Race-Presentation VFX — IDs müssen in vfx_manifest.json existieren.",
+  "by_event_kind": {
+    "drop": {"vfx_id": "vfx.race.wet_splash", "attach": "leader", "duration_s": 0.35},
+    "heat": {"vfx_id": "vfx.weather.lamp_heat_shimmer", "attach": "random_mid", "duration_s": 0.4},
+    "gravel": {"vfx_id": "vfx.race.dust_gravel_kick", "attach": "trigger_index", "duration_s": 0.3},
+    "food": {"vfx_id": "vfx.race.trait_proc_pop", "attach": "lane", "duration_s": 0.45},
+    "pack": {"vfx_id": "vfx.race.stumble_wobble_star", "attach": "peloton", "duration_s": 0.5},
+    "draft": {"vfx_id": "vfx.race.speed_trail", "attach": "player_if_mid", "duration_s": 0.35}
+  },
+  "ui": {
+    "finish_confetti": {"vfx_id": "vfx.ui.victory_burst", "when": "big_win"}
+  }
+}

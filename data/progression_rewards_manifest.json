@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "currency_id": "currency.terrarium_wissen",
+  "run_reward_formula": {
+    "id": "post_run_formula_v1",
+    "minimum_tw_if_run_reached_race_2": 8,
+    "components": [
+      {
+        "id": "base",
+        "type": "flat",
+        "value": 6
+      },
+      {
+        "id": "race_component",
+        "type": "per_completed_race",
+        "value": 1,
+        "cap": 6
+      },
+      {
+        "id": "bet_component",
+        "type": "per_successful_bet",
+        "value": 1,
+        "cap": 4
+      },
+      {
+        "id": "event_component",
+        "type": "per_two_events_resolved",
+        "value": 1,
+        "cap": 4
+      },
+      {
+        "id": "placement_bonus",
+        "type": "if_run_won",
+        "value": 5
+      },
+      {
+        "id": "streak_breaker_bonus",
+        "type": "if_prev_run_lost_and_current_won",
+        "value": 2
+      }
+    ]
+  },
+  "milestone_rewards": [
+    {
+      "milestone_id": "milestone.first_finish",
+      "reward_type": "currency",
+      "currency_amount": 8
+    },
+    {
+      "milestone_id": "milestone.first_win",
+      "reward_type": "currency_and_unlock",
+      "currency_amount": 10,
+      "unlock_id": "auto.challenge_tab_hint"
+    },
+    {
+      "milestone_id": "milestone.system_mixer",
+      "reward_type": "currency_and_shop_bonus",
+      "currency_amount": 12,
+      "extra_shop_options_next_session": 1
+    },
+    {
+      "milestone_id": "milestone.event_veteran",
+      "reward_type": "currency",
+      "currency_amount": 12
+    }
+  ],
+  "challenge_rewards": {
+    "policy": "no_core_power",
+    "allowed_reward_types": [
+      "cosmetic",
+      "codex_stamp",
+      "title_badge"
+    ]
+  },
+  "long_term_goals": [
+    {
+      "id": "goal.stallmeister_1",
+      "condition": "unlock_12_unique_entries",
+      "reward": {
+        "type": "title_badge",
+        "id": "title.stallmeister_1"
+      }
+    },
+    {
+      "id": "goal.wettanalyst",
+      "condition": "win_single_run_with_3_successful_bet_types",
+      "reward": {
+        "type": "codex_stamp",
+        "id": "stamp.wettanalyst"
+      }
+    },
+    {
+      "id": "goal.terrarium_professor",
+      "condition": "discover_all_base_codex_entries",
+      "reward": {
+        "type": "cosmetic",
+        "id": "cosmetic.banner_professor"
+      }
+    }
+  ]
+}

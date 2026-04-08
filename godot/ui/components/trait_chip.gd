@@ -1,0 +1,13 @@
+extends PanelContainer
+class_name UiTraitChip
+
+signal clicked(payload: Dictionary)
+
+@onready var _title: Label = $Margin/Layout/Title
+
+func present(data: Dictionary) -> void:
+	var key := str(data.get("title_key", ""))
+	_title.text = tr(key) if key != "" else str(data.get("title", ""))
+
+func emit_action() -> void:
+	clicked.emit({"id": "trait_chip", "node": self})

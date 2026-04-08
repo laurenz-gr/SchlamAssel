@@ -1,0 +1,205 @@
+{
+  "version": "1.0.0",
+  "project": "schlamassel",
+  "locales": [
+    "de",
+    "en"
+  ],
+  "meta_currency_keys": [
+    "META_CURRENCY_TW_NAME",
+    "META_CURRENCY_TW_SHORT",
+    "META_CURRENCY_TW_DESC"
+  ],
+  "ui_keys": [
+    "UI_META_REWARD_TITLE_WIN",
+    "UI_META_REWARD_TITLE_LOSS",
+    "UI_META_REWARD_TW_EARNED",
+    "UI_META_REWARD_BREAKDOWN_BASE",
+    "UI_META_REWARD_BREAKDOWN_RACES",
+    "UI_META_REWARD_BREAKDOWN_BETS",
+    "UI_META_REWARD_BREAKDOWN_EVENTS",
+    "UI_META_REWARD_BREAKDOWN_WIN_BONUS",
+    "UI_META_REWARD_BREAKDOWN_STREAK_BONUS",
+    "UI_META_NEW_UNLOCKS",
+    "UI_META_TO_UNLOCK_HUB",
+    "UI_META_NEXT_RUN",
+    "UI_UNLOCK_CARD_COST",
+    "UI_UNLOCK_CARD_ADD_TO_POOL",
+    "UI_UNLOCK_CARD_BALANCE_RISK",
+    "UI_UNLOCK_CARD_NOT_ENOUGH_TW",
+    "UI_UNLOCK_REROLL",
+    "UI_CODEX_TAB_LABEL",
+    "UI_STATS_TAB_LABEL",
+    "UI_CHALLENGE_TAB_LABEL",
+    "UI_CHALLENGE_OPTIONAL_NOTE",
+    "UI_DIFFICULTY_CONFIRM"
+  ],
+  "stats_keys": [
+    "STAT_RUNS_STARTED",
+    "STAT_RUNS_WON",
+    "STAT_WIN_RATE",
+    "STAT_TOTAL_TW_EARNED",
+    "STAT_TW_SPENT",
+    "STAT_BEST_BANKROLL",
+    "STAT_SUCCESSFUL_BETS_TOTAL",
+    "STAT_EVENTS_RESOLVED_TOTAL",
+    "STAT_FAVORITE_ARCHETYPE"
+  ],
+  "milestone_keys": [
+    "MILESTONE_FIRST_FINISH_NAME",
+    "MILESTONE_FIRST_FINISH_DESC",
+    "MILESTONE_FIRST_WIN_NAME",
+    "MILESTONE_FIRST_WIN_DESC",
+    "MILESTONE_SYSTEM_MIXER_NAME",
+    "MILESTONE_SYSTEM_MIXER_DESC",
+    "MILESTONE_EVENT_VETERAN_NAME",
+    "MILESTONE_EVENT_VETERAN_DESC"
+  ],
+  "unlock_key_groups": [
+    {
+      "unlock_id": "unlock.trait_mud_rocket",
+      "keys": [
+        "UNLOCK_TRAIT_MUD_ROCKET_NAME",
+        "UNLOCK_TRAIT_MUD_ROCKET_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.trait_risk_reader",
+      "keys": [
+        "UNLOCK_TRAIT_RISK_READER_NAME",
+        "UNLOCK_TRAIT_RISK_READER_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.relic_ledger_clip",
+      "keys": [
+        "UNLOCK_RELIC_LEDGER_CLIP_NAME",
+        "UNLOCK_RELIC_LEDGER_CLIP_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.relic_moss_compass",
+      "keys": [
+        "UNLOCK_RELIC_MOSS_COMPASS_NAME",
+        "UNLOCK_RELIC_MOSS_COMPASS_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.track_sawdust_loop",
+      "keys": [
+        "UNLOCK_TRACK_SAWDUST_LOOP_NAME",
+        "UNLOCK_TRACK_SAWDUST_LOOP_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.track_glass_bridge",
+      "keys": [
+        "UNLOCK_TRACK_GLASS_BRIDGE_NAME",
+        "UNLOCK_TRACK_GLASS_BRIDGE_DESC"
+      ],
+      "priority": "shortly_after"
+    },
+    {
+      "unlock_id": "unlock.event_pool_bookmaker_nights",
+      "keys": [
+        "UNLOCK_EVENT_POOL_BOOKMAKER_NIGHTS_NAME",
+        "UNLOCK_EVENT_POOL_BOOKMAKER_NIGHTS_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.event_pool_terrarium_hazards",
+      "keys": [
+        "UNLOCK_EVENT_POOL_TERRARIUM_HAZARDS_NAME",
+        "UNLOCK_EVENT_POOL_TERRARIUM_HAZARDS_DESC"
+      ],
+      "priority": "shortly_after"
+    },
+    {
+      "unlock_id": "unlock.bet_exacta_duo",
+      "keys": [
+        "UNLOCK_BET_EXACTA_DUO_NAME",
+        "UNLOCK_BET_EXACTA_DUO_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.bet_split_swing",
+      "keys": [
+        "UNLOCK_BET_SPLIT_SWING_NAME",
+        "UNLOCK_BET_SPLIT_SWING_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.comfort_event_log_plus",
+      "keys": [
+        "UNLOCK_COMFORT_EVENT_LOG_PLUS_NAME",
+        "UNLOCK_COMFORT_EVENT_LOG_PLUS_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.cosmetic_banner_pack_a",
+      "keys": [
+        "UNLOCK_COSMETIC_BANNER_PACK_A_NAME",
+        "UNLOCK_COSMETIC_BANNER_PACK_A_DESC"
+      ],
+      "priority": "shortly_after"
+    },
+    {
+      "unlock_id": "unlock.archetype_digger",
+      "keys": [
+        "UNLOCK_ARCHETYPE_DIGGER_NAME",
+        "UNLOCK_ARCHETYPE_DIGGER_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.archetype_sprinter",
+      "keys": [
+        "UNLOCK_ARCHETYPE_SPRINTER_NAME",
+        "UNLOCK_ARCHETYPE_SPRINTER_DESC"
+      ],
+      "priority": "shortly_after"
+    },
+    {
+      "unlock_id": "unlock.challenge_rain_clock",
+      "keys": [
+        "UNLOCK_CHALLENGE_RAIN_CLOCK_NAME",
+        "UNLOCK_CHALLENGE_RAIN_CLOCK_DESC"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "unlock_id": "unlock.challenge_debt_spiral",
+      "keys": [
+        "UNLOCK_CHALLENGE_DEBT_SPIRAL_NAME",
+        "UNLOCK_CHALLENGE_DEBT_SPIRAL_DESC"
+      ],
+      "priority": "shortly_after"
+    },
+    {
+      "unlock_id": "unlock.challenge_noisy_crowd",
+      "keys": [
+        "UNLOCK_CHALLENGE_NOISY_CROWD_NAME",
+        "UNLOCK_CHALLENGE_NOISY_CROWD_DESC"
+      ],
+      "priority": "shortly_after"
+    },
+    {
+      "unlock_id": "unlock.difficulty_house_rules_plus",
+      "keys": [
+        "UNLOCK_DIFFICULTY_HOUSE_RULES_PLUS_NAME",
+        "UNLOCK_DIFFICULTY_HOUSE_RULES_PLUS_DESC"
+      ],
+      "priority": "shortly_after"
+    }
+  ],
+  "estimated_total_new_keys": 81
+}

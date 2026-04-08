@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "suite_name": "core_regression_suite",
+  "owner": "solo-dev",
+  "run_policy": {
+    "on_bugfix": true,
+    "before_merge": true,
+    "before_milestone_tag": true
+  },
+  "regressions": [
+    {
+      "id": "REG-ODDS-NEGATIVE-BUDGET",
+      "covers_test_id": "OD-006",
+      "risk": "economy_corruption",
+      "trigger_files": [
+        "godot/scripts/managers/odds_calculator.gd",
+        "godot/scripts/managers/run_state.gd"
+      ]
+    },
+    {
+      "id": "REG-RACE-SEED-DRIFT",
+      "covers_test_id": "RS-001",
+      "risk": "nondeterministic_race_outcomes",
+      "trigger_files": [
+        "godot/scripts/managers/race_simulator.gd"
+      ]
+    },
+    {
+      "id": "REG-RUN-END-SOFTLOCK",
+      "covers_test_id": "RF-002",
+      "risk": "flow_blocker",
+      "trigger_files": [
+        "godot/scripts/managers/run_state.gd",
+        "godot/ui/ui_router.gd"
+      ]
+    },
+    {
+      "id": "REG-PROFILE-CORRUPT-LOAD",
+      "covers_test_id": "SL-002",
+      "risk": "savegame_loss",
+      "trigger_files": [
+        "godot/scripts/managers/game_state.gd"
+      ]
+    },
+    {
+      "id": "REG-LOCALE-NOT-PERSISTED",
+      "covers_test_id": "SL-004",
+      "risk": "settings_regression",
+      "trigger_files": [
+        "godot/scripts/managers/game_state.gd",
+        "godot/ui/screens/settings_screen.gd"
+      ]
+    },
+    {
+      "id": "REG-MISSING-L10N-KEYS",
+      "covers_test_id": "L10N-001",
+      "risk": "runtime_text_failures",
+      "trigger_files": [
+        "godot/localization/de.po",
+        "godot/localization/en.po",
+        "godot/localization/translations.csv",
+        "godot/data"
+      ]
+    }
+  ]
+}

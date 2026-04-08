@@ -1,0 +1,24 @@
+{
+	"active_challenges": [],
+	"active_difficulty": "difficulty.normal",
+	"auto_unlocked_ids": [
+		"auto.meta_codex_unlock",
+		"auto.reward_breakdown",
+		"auto.challenge_tab_hint"
+	],
+	"cosmetic_banners": [],
+	"milestones": {
+		"milestone.first_finish": true,
+		"milestone.first_win": true
+	},
+	"schema_version": 1,
+	"unlocked_ids": [
+		"unlock.archetype_digger"
+	],
+	"updated_at_utc": "2026-04-08 10:16:23",
+	"wallet": {
+		"lifetime_earned": 37,
+		"lifetime_spent": 20,
+		"tw_balance": 17
+	}
+}

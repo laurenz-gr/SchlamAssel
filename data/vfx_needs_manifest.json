@@ -1,0 +1,446 @@
+{
+  "version": "1.0.0",
+  "project": "schlamassel",
+  "items": [
+    {
+      "content_id": "trait.moisture_feeder",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_moisture_feeder_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.dry_sprinter",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_dry_sprinter_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.pack_tunneler",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_pack_tunneler_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.heat_dodger",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_heat_dodger_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.chaos_junkie",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_chaos_junkie_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.late_bloomer",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_late_bloomer_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.gate_burster",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_gate_burster_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trait.mold_scout",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_mold_scout_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trait.betting_muse",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_betting_muse_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trait.underdog_aura",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_underdog_aura_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trait.terrarium_native",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_terrarium_native_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trait.bait_sniper",
+      "content_type": "trait",
+      "vfx_needed": [
+        "vfx_trait_bait_sniper_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "relic.condensation_jar",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_condensation_jar_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.bookmaker_ledger",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_bookmaker_ledger_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.illegal_heat_coil",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_illegal_heat_coil_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.terrarium_map",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_terrarium_map_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.bait_forceps",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_bait_forceps_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.signal_lamp",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_signal_lamp_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "relic.split_brain_coach",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_split_brain_coach_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "relic.odds_magnet",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_odds_magnet_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "relic.safebox_larva",
+      "content_type": "relic",
+      "vfx_needed": [
+        "vfx_relic_safebox_larva_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "event.bookmaker_inspection",
+      "content_type": "event",
+      "vfx_needed": [
+        "vfx_event_bookmaker_inspection_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.illegal_mod_deal",
+      "content_type": "event",
+      "vfx_needed": [
+        "vfx_event_illegal_mod_deal_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "event.power_outage",
+      "content_type": "event",
+      "vfx_needed": [
+        "vfx_event_power_outage_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.fan_riot",
+      "content_type": "event",
+      "vfx_needed": [
+        "vfx_event_fan_riot_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "event.feeder_spill",
+      "content_type": "event",
+      "vfx_needed": [
+        "vfx_event_feeder_spill_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.humidity_burst",
+      "content_type": "event",
+      "vfx_needed": [
+        "vfx_event_humidity_burst_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.rival_sabotage",
+      "content_type": "event",
+      "vfx_needed": [
+        "vfx_event_rival_sabotage_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "event.sponsor_dare",
+      "content_type": "event",
+      "vfx_needed": [
+        "vfx_event_sponsor_dare_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trackmod.wet_pockets",
+      "content_type": "trackmod",
+      "vfx_needed": [
+        "vfx_trackmod_wet_pockets_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trackmod.dust_lanes",
+      "content_type": "trackmod",
+      "vfx_needed": [
+        "vfx_trackmod_dust_lanes_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trackmod.lamp_hotspots",
+      "content_type": "trackmod",
+      "vfx_needed": [
+        "vfx_trackmod_lamp_hotspots_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "trackmod.toy_tunnels",
+      "content_type": "trackmod",
+      "vfx_needed": [
+        "vfx_trackmod_toy_tunnels_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "trackmod.bait_checkpoints",
+      "content_type": "trackmod",
+      "vfx_needed": [
+        "vfx_trackmod_bait_checkpoints_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "bet.top2",
+      "content_type": "bet",
+      "vfx_needed": [
+        "vfx_bet_top2_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "bet.underdog_win",
+      "content_type": "bet",
+      "vfx_needed": [
+        "vfx_bet_underdog_win_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "bet.split_checkpoint",
+      "content_type": "bet",
+      "vfx_needed": [
+        "vfx_bet_split_checkpoint_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "bet.trigger_event",
+      "content_type": "bet",
+      "vfx_needed": [
+        "vfx_bet_trigger_event_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "special.elite_risk_cup",
+      "content_type": "special",
+      "vfx_needed": [
+        "vfx_special_elite_risk_cup_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "special.blackout_sprint",
+      "content_type": "special",
+      "vfx_needed": [
+        "vfx_special_blackout_sprint_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "special.feeder_frenzy",
+      "content_type": "special",
+      "vfx_needed": [
+        "vfx_special_feeder_frenzy_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "slice_2",
+      "delivery_phase": "slice_2"
+    },
+    {
+      "content_id": "special.terrarium_gauntlet",
+      "content_type": "special",
+      "vfx_needed": [
+        "vfx_special_terrarium_gauntlet_01"
+      ],
+      "ui_vfx_needed": false,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "meta.escalation_pressure",
+      "content_type": "meta",
+      "vfx_needed": [
+        "vfx_meta_escalation_pressure_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    },
+    {
+      "content_id": "meta.moisture_cycle",
+      "content_type": "meta",
+      "vfx_needed": [
+        "vfx_meta_moisture_cycle_01"
+      ],
+      "ui_vfx_needed": true,
+      "priority": "must_have",
+      "delivery_phase": "vertical_slice"
+    }
+  ]
+}

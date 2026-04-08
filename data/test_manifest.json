@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "project": "schlamassel-godot",
+  "last_updated": "2026-04-06",
+  "framework": {
+    "primary": "GUT",
+    "secondary": [
+      "headless-godot-dev-scripts"
+    ]
+  },
+  "test_types": [
+    "unit",
+    "integration",
+    "smoke",
+    "regression",
+    "manual"
+  ],
+  "tests": [
+    {
+      "id": "DV-001",
+      "category": "data_validation",
+      "type": "unit",
+      "priority": "P0",
+      "target": "TraitData resources",
+      "description": "No duplicate trait_key values.",
+      "requires_seed": false,
+      "requires_fixture": true
+    },
+    {
+      "id": "DV-006",
+      "category": "data_validation",
+      "type": "integration",
+      "priority": "P0",
+      "target": "Localization + data references",
+      "description": "All referenced localization keys exist in de/en.",
+      "requires_seed": false,
+      "requires_fixture": true
+    },
+    {
+      "id": "OD-001",
+      "category": "odds",
+      "type": "unit",
+      "priority": "P0",
+      "target": "OddsCalculator.win_probabilities",
+      "description": "Win probabilities normalize to 1.0.",
+      "requires_seed": true,
+      "requires_fixture": true
+    },
+    {
+      "id": "OD-005",
+      "category": "betting",
+      "type": "integration",
+      "priority": "P0",
+      "target": "bet settlement",
+      "description": "Win + place payout equals expected budget delta.",
+      "requires_seed": false,
+      "requires_fixture": true
+    },
+    {
+      "id": "RS-001",
+      "category": "race_simulation",
+      "type": "integration",
+      "priority": "P0",
+      "target": "RaceSimulator",
+      "description": "Same seed yields same final order.",
+      "requires_seed": true,
+      "requires_fixture": true
+    },
+    {
+      "id": "RF-002",
+      "category": "run_flow",
+      "type": "integration",
+      "priority": "P0",
+      "target": "RunState",
+      "description": "Run ends correctly after configured race count.",
+      "requires_seed": false,
+      "requires_fixture": false
+    },
+    {
+      "id": "MP-002",
+      "category": "meta_progression",
+      "type": "unit",
+      "priority": "P0",
+      "target": "GameState unlock handling",
+      "description": "Duplicate unlock attempts do not duplicate entries.",
+      "requires_seed": false,
+      "requires_fixture": false
+    },
+    {
+      "id": "SL-002",
+      "category": "save_load",
+      "type": "integration",
+      "priority": "P0",
+      "target": "GameState profile loader",
+      "description": "Corrupt profile falls back to sane defaults.",
+      "requires_seed": false,
+      "requires_fixture": true
+    },
+    {
+      "id": "SL-004",
+      "category": "save_load",
+      "type": "integration",
+      "priority": "P1",
+      "target": "GameState preferences",
+      "description": "Locale persists after save/load cycle.",
+      "requires_seed": false,
+      "requires_fixture": true
+    },
+    {
+      "id": "L10N-002",
+      "category": "localization",
+      "type": "integration",
+      "priority": "P0",
+      "target": "de.po visible UI strings",
+      "description": "No ASCII umlaut replacements in visible German copy.",
+      "requires_seed": false,
+      "requires_fixture": true
+    },
+    {
+      "id": "UIF-002",
+      "category": "ui_flow",
+      "type": "smoke",
+      "priority": "P0",
+      "target": "UI router flow",
+      "description": "No dead-end in required screen transitions.",
+      "requires_seed": false,
+      "requires_fixture": true
+    },
+    {
+      "id": "SMK-001",
+      "category": "smoke",
+      "type": "smoke",
+      "priority": "P0",
+      "target": "main scene",
+      "description": "Main scene loads headless without errors.",
+      "requires_seed": false,
+      "requires_fixture": false
+    }
+  ]
+}

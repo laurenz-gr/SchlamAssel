@@ -1,0 +1,761 @@
+{
+  "version": "1.0.0",
+  "project": "schlamassel",
+  "naming_convention": "{group}_{category}_{event}_{variant}.{ext}",
+  "assets": [
+    {
+      "id": "music.title.loop",
+      "category": "music",
+      "filename": "music_title_loop_a.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "must_have",
+      "scene_usage": [
+        "title",
+        "main_menu"
+      ],
+      "notes": "Hauptmenü-Loop (WAV, nahtlos).",
+      "variations": [
+        "music_title_loop_b.wav"
+      ]
+    },
+    {
+      "id": "music.race.loop",
+      "category": "music",
+      "filename": "music_race_loop_a.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "must_have",
+      "scene_usage": [
+        "race"
+      ],
+      "notes": "Standard-Race, bouncy und percussiv.",
+      "variations": [
+        "music_race_loop_b.wav"
+      ]
+    },
+    {
+      "id": "music.race.tense.loop",
+      "category": "music",
+      "filename": "music_race_tense_loop_a.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "must_have",
+      "scene_usage": [
+        "boss_race",
+        "tense_race"
+      ],
+      "notes": "Dichtere Race-Version mit mehr Dringlichkeit.",
+      "variations": [
+        "music_race_tense_loop_b.wav",
+        "event_risk_01.wav"
+      ]
+    },
+    {
+      "id": "music.shop.loop",
+      "category": "music",
+      "filename": "music_shop_loop_a.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "must_have",
+      "scene_usage": [
+        "shop",
+        "upgrade_screen"
+      ],
+      "notes": "Leichter und verspielter als Race.",
+      "variations": [
+        "music_shop_loop_b.wav",
+        "event_rare_01.wav"
+      ]
+    },
+    {
+      "id": "music.ambient.terrarium.loop",
+      "category": "music",
+      "filename": "music_ambient_terrarium_loop_a.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "hub",
+        "idle_menu"
+      ],
+      "notes": "Optionale ruhige Bed unter UI.",
+      "variations": [
+        "music_ambient_terrarium_loop_b.wav",
+        "event_weather_01.wav"
+      ]
+    },
+    {
+      "id": "sting.victory.short",
+      "category": "stings",
+      "filename": "race_1st_place.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_result_win",
+        "victory_popup"
+      ],
+      "notes": "Kurzer positiver Abschluss mit Motivzelle.",
+      "variations": [
+        "new_best_01.wav"
+      ]
+    },
+    {
+      "id": "sting.defeat.short",
+      "category": "stings",
+      "filename": "race_crowd_boo.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_result_loss",
+        "defeat_popup"
+      ],
+      "notes": "Kurz abfallend, nicht bestrafend.",
+      "variations": []
+    },
+    {
+      "id": "sting.reward.reveal",
+      "category": "stings",
+      "filename": "prestige_unlock.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "reward_reveal",
+        "relic_obtain"
+      ],
+      "notes": "Glitzernder Belohnungsakzent.",
+      "variations": [
+        "reward_major_01.wav"
+      ]
+    },
+    {
+      "id": "ui.button.hover",
+      "category": "sfx_ui",
+      "filename": "ui_hover_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "all_ui"
+      ],
+      "notes": "Sehr kurz, hohe Nutzungsfrequenz.",
+      "variations": [
+        "ui_scroll_01.wav"
+      ]
+    },
+    {
+      "id": "ui.button.click",
+      "category": "sfx_ui",
+      "filename": "ui_click_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "all_ui"
+      ],
+      "notes": "Taktiles Hauptklicksignal.",
+      "variations": [
+        "ui_click_02.wav"
+      ]
+    },
+    {
+      "id": "ui.confirm",
+      "category": "sfx_ui",
+      "filename": "ui_select_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "all_ui",
+        "shop"
+      ],
+      "notes": "Positive Bestaetigung.",
+      "variations": [
+        "ui_success_01.wav",
+        "assel_select_01.wav"
+      ]
+    },
+    {
+      "id": "ui.cancel",
+      "category": "sfx_ui",
+      "filename": "ui_back_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "all_ui"
+      ],
+      "notes": "Neutral-negativer Rueckschritt.",
+      "variations": []
+    },
+    {
+      "id": "ui.error",
+      "category": "sfx_ui",
+      "filename": "ui_error_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "all_ui",
+        "betting"
+      ],
+      "notes": "Fehlerhinweis mit Cooldown im Code.",
+      "variations": [
+        "ui_warning_01.wav",
+        "shop_insufficient.wav"
+      ]
+    },
+    {
+      "id": "ui.card.flip",
+      "category": "sfx_ui",
+      "filename": "shop_card_select.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "betting",
+        "shop"
+      ],
+      "notes": "Kartenfeedback fuer Wett- und Trait-Infos.",
+      "variations": [
+        "shop_card_hover.wav"
+      ]
+    },
+    {
+      "id": "bet.placed",
+      "category": "sfx_ui",
+      "filename": "bet_place_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "betting"
+      ],
+      "notes": "Befriedigender Commit-Moment.",
+      "variations": []
+    },
+    {
+      "id": "bet.odds.reveal",
+      "category": "sfx_ui",
+      "filename": "ui_open_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "betting",
+        "race_prep"
+      ],
+      "notes": "Infosichtbarkeit statt harter Impact.",
+      "variations": []
+    },
+    {
+      "id": "race.start",
+      "category": "sfx_race",
+      "filename": "race_start_horn.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_start"
+      ],
+      "notes": "Startimpuls beim GO-Moment.",
+      "variations": []
+    },
+    {
+      "id": "race.countdown.tick",
+      "category": "sfx_race",
+      "filename": "ace_countdown_1.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_countdown"
+      ],
+      "notes": "Klarer Tick fuer jede Countdown-Stufe.",
+      "variations": [
+        "race_countdown_2.wav",
+        "race_countdown_3.wav"
+      ]
+    },
+    {
+      "id": "race.crowd.cheer.small",
+      "category": "sfx_race",
+      "filename": "race_crowd_cheer_oneshot.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "race_mid_events"
+      ],
+      "notes": "Subtiles Crowd-Feedback fuer kleine Momente.",
+      "variations": []
+    },
+    {
+      "id": "race.crowd.cheer.win",
+      "category": "sfx_race",
+      "filename": "race_crowd_cheer_oneshot.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "race_result_win"
+      ],
+      "notes": "Deutlicher Sieg-Jubel, kurz gehalten.",
+      "variations": []
+    },
+    {
+      "id": "race.assel.scuttle",
+      "category": "sfx_race",
+      "filename": "assel_walk_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_core_motion"
+      ],
+      "notes": "Wiederholtes Lauf-/Schabsignal mit No-Repeat-Logik.",
+      "variations": []
+    },
+    {
+      "id": "race.assel.stumble",
+      "category": "sfx_race",
+      "filename": "race_stumble_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_events"
+      ],
+      "notes": "Kurzer Wobble/Fehltritt.",
+      "variations": [
+        "race_roll_defense.wav"
+      ]
+    },
+    {
+      "id": "race.assel.collision",
+      "category": "sfx_race",
+      "filename": "track_hazard_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_events"
+      ],
+      "notes": "Kurzer Impact mit Kiesanteil.",
+      "variations": []
+    },
+    {
+      "id": "race.moisture.splash",
+      "category": "sfx_race",
+      "filename": "race_moisture_boost.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_track_interaction"
+      ],
+      "notes": "Feuchtigkeitskontakt beim Rennen.",
+      "variations": []
+    },
+    {
+      "id": "race.crumb.pickup",
+      "category": "sfx_race",
+      "filename": "assel_eat_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_pickups"
+      ],
+      "notes": "Kurzes Sammel-Feedback.",
+      "variations": []
+    },
+    {
+      "id": "shop.upgrade.choose",
+      "category": "sfx_ui",
+      "filename": "shop_purchase_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "shop",
+        "upgrade_screen"
+      ],
+      "notes": "Upgrade-Auswahl mit positiver Klarheit.",
+      "variations": [
+        "upgrade_complete.wav"
+      ]
+    },
+    {
+      "id": "shop.relic.obtain",
+      "category": "sfx_ui",
+      "filename": "upgrade_install.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "shop",
+        "reward_reveal"
+      ],
+      "notes": "Relikt-Obtaining, gern zusammen mit Sting.",
+      "variations": []
+    },
+    {
+      "id": "economy.payout.gain",
+      "category": "sfx_ui",
+      "filename": "bet_win_short.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_result",
+        "economy"
+      ],
+      "notes": "Positives Wette-Ergebnis.",
+      "variations": [
+        "bet_win_long.wav",
+        "reward_coin_01.wav"
+      ]
+    },
+    {
+      "id": "economy.payout.loss",
+      "category": "sfx_ui",
+      "filename": "bet_lose_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_result",
+        "economy"
+      ],
+      "notes": "Negatives Wette-Ergebnis, kurz und trocken.",
+      "variations": []
+    },
+    {
+      "id": "run.victory.popup",
+      "category": "sfx_ui",
+      "filename": "level_up_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_result_win"
+      ],
+      "notes": "Popup-Highlight, mit Sting kombinierbar.",
+      "variations": [
+        "daily_bonus_01.wav",
+        "random_bonus_01.wav"
+      ]
+    },
+    {
+      "id": "run.defeat.popup",
+      "category": "sfx_ui",
+      "filename": "ace_2nd_place.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_result_loss"
+      ],
+      "notes": "Defeat-Popup, kurz und lesbar.",
+      "variations": []
+    },
+    {
+      "id": "ambience.heat_lamp.buzz",
+      "category": "sfx_ambience",
+      "filename": "sfx_ambience_heat_lamp_buzz_loop_01.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "must_have",
+      "scene_usage": [
+        "hub",
+        "shop",
+        "race_prep"
+      ],
+      "notes": "Niedriger Pegel, identitaetsstiftend.",
+      "variations": [
+        "sfx_ambience_heat_lamp_buzz_loop_02.wav"
+      ]
+    },
+    {
+      "id": "ambience.terrarium.drip",
+      "category": "sfx_ambience",
+      "filename": "sfx_ambience_terrarium_drip_loop_01.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "hub",
+        "idle_menu"
+      ],
+      "notes": "Subtile Feuchtigkeitsatmosphaere.",
+      "variations": [
+        "sfx_ambience_terrarium_drip_loop_02.wav"
+      ]
+    },
+    {
+      "id": "ambience.soft_room.bed",
+      "category": "sfx_ambience",
+      "filename": "sfx_ambience_soft_room_bed_loop_01.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "main_menu",
+        "hub"
+      ],
+      "notes": "Sehr leiser Raumteppich.",
+      "variations": [
+        "sfx_ambience_soft_room_bed_loop_02.wav"
+      ]
+    },
+    {
+      "id": "race.go.click",
+      "category": "sfx_race",
+      "filename": "race_start_horn.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_go"
+      ],
+      "notes": "Go-Moment, alias Startimpuls.",
+      "variations": [
+        "race_sprint_01.wav"
+      ]
+    },
+    {
+      "id": "race.crowd.loop",
+      "category": "music",
+      "filename": "race_crowd_cheer_loop.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_ambience"
+      ],
+      "notes": "Zuschauer-Schicht unter Race (asset_downloads/race_crowd_cheer).",
+      "variations": []
+    },
+    {
+      "id": "race.scuttle.loop",
+      "category": "sfx_race",
+      "filename": "race_assel_run_01.wav",
+      "type": "loop",
+      "loop": true,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "race_motion_bed"
+      ],
+      "notes": "Leises Laufbett unter dem Rennen.",
+      "variations": []
+    },
+    {
+      "id": "race.overtake.swish",
+      "category": "sfx_race",
+      "filename": "race_overtake_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "race_overtake"
+      ],
+      "notes": "Kurzes Mikrofeedback bei Platzgewinn.",
+      "variations": []
+    },
+    {
+      "id": "race.lead.change",
+      "category": "sfx_race",
+      "filename": "race_sprint_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "race_lead"
+      ],
+      "notes": "Spitze uebernommen.",
+      "variations": []
+    },
+    {
+      "id": "race.finish.line",
+      "category": "stings",
+      "filename": "race_finish_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_finish"
+      ],
+      "notes": "Ziellinie-Marker.",
+      "variations": []
+    },
+    {
+      "id": "race.sting.win",
+      "category": "stings",
+      "filename": "race_1st_place.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_result_win"
+      ],
+      "notes": "Manifest-Alias Ergebnis Gewinn.",
+      "variations": []
+    },
+    {
+      "id": "race.sting.lose",
+      "category": "sfx_ui",
+      "filename": "bet_lose_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "race_result_loss"
+      ],
+      "notes": "Manifest-Alias Ergebnis Verlust.",
+      "variations": [
+        "race_crowd_boo.wav"
+      ]
+    },
+    {
+      "id": "ui.pause.open",
+      "category": "sfx_ui",
+      "filename": "ui_pause_in_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "pause_menu"
+      ],
+      "notes": "Pause-Oeffnen.",
+      "variations": []
+    },
+    {
+      "id": "ui.pause.close",
+      "category": "sfx_ui",
+      "filename": "ui_pause_out_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "pause_menu"
+      ],
+      "notes": "Pause-Schliessen / Fortsetzen.",
+      "variations": []
+    },
+    {
+      "id": "meta.unlock.purchased",
+      "category": "sfx_ui",
+      "filename": "unlock_trait_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "must_have",
+      "scene_usage": [
+        "meta_progression"
+      ],
+      "notes": "Meta-Freischaltung gekauft oder Trait permanent.",
+      "variations": [
+        "prestige_unlock_meta.wav"
+      ]
+    },
+    {
+      "id": "stable.gate.open",
+      "category": "sfx_ui",
+      "filename": "stall_gate_open.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "stable",
+        "stall"
+      ],
+      "notes": "Stall-/Gatter oeffnen (Legacy StablePanel).",
+      "variations": []
+    },
+    {
+      "id": "stable.gate.close",
+      "category": "sfx_ui",
+      "filename": "stall_gate_close.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "stable",
+        "stall"
+      ],
+      "notes": "Stall schliessen.",
+      "variations": []
+    },
+    {
+      "id": "race.assel.idle",
+      "category": "sfx_race",
+      "filename": "assel_idle_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "roster",
+        "stable"
+      ],
+      "notes": "Assel-Idle zur Praesenz (optional Trigger).",
+      "variations": []
+    },
+    {
+      "id": "race.assel.hurt",
+      "category": "sfx_race",
+      "filename": "assel_hurt_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "race_events"
+      ],
+      "notes": "Schaden / harter Kontakt.",
+      "variations": []
+    },
+    {
+      "id": "race.assel.mutate",
+      "category": "sfx_race",
+      "filename": "assel_mutate_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "meta",
+        "mutation"
+      ],
+      "notes": "Trait-/Upgrade-Wandel.",
+      "variations": []
+    },
+    {
+      "id": "race.assel.roll",
+      "category": "sfx_race",
+      "filename": "assel_roll_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "race_special"
+      ],
+      "notes": "Einrollen / Defensive.",
+      "variations": []
+    },
+    {
+      "id": "race.assel.stress",
+      "category": "sfx_race",
+      "filename": "assel_stress_01.wav",
+      "type": "one_shot",
+      "loop": false,
+      "priority": "nice_to_have",
+      "scene_usage": [
+        "pressure",
+        "race_events"
+      ],
+      "notes": "Stress / Druckmoment.",
+      "variations": []
+    }
+  ]
+}

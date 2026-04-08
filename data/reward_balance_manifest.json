@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "description": "In-Run Belohnungen und Oekonomie; Meta-TW siehe docs/meta_progression_economy.md",
+  "run_budget": {
+    "start": 18,
+    "source": "RunState.START_BUDGET",
+    "bankrupt_end": "budget <= 0 after race resolution"
+  },
+  "income_sources": [
+    "win_bet_payout",
+    "place_bet_payout",
+    "extra_bet_payout",
+    "race_temp_reward_bonus",
+    "next_race_budget_bonus",
+    "pre_post_events_context"
+  ],
+  "risk_reward_principles": [
+    "no_mandatory_all_in_meta",
+    "high_risk_visible_in_odds_or_rules",
+    "stack_caps_for_odds_multipliers_recommended"
+  ],
+  "comeback_paths": [
+    "place_partial_success",
+    "delayed_budget_bonus",
+    "shop_recovery_if_available",
+    "training_payoff_next_track"
+  ],
+  "metrics_to_log": [
+    "budget_after_race_1",
+    "budget_after_race_2",
+    "payout_to_stake_ratio_per_race",
+    "lowest_budget_in_run"
+  ]
+}

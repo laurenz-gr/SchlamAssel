@@ -1,0 +1,457 @@
+{
+  "version": "1.0.0",
+  "project": "schlamassel",
+  "expansion": "run_depth_pack_01",
+  "traits": [
+    {
+      "id": "trait.moisture_feeder",
+      "key": "TRAIT_MOISTURE_FEEDER",
+      "name": "Feuchtefresser",
+      "function": "Bonus auf feuchten Segmenten, leichter Malus auf trockenen.",
+      "rarity": "common",
+      "synergies": [
+        "trackmod.wet_pockets",
+        "relic.condensation_jar",
+        "event.humidity_burst"
+      ]
+    },
+    {
+      "id": "trait.dry_sprinter",
+      "key": "TRAIT_DRY_SPRINTER",
+      "name": "Staubsprinter",
+      "function": "Starker Startbonus in trockenen Rennen.",
+      "rarity": "common",
+      "synergies": [
+        "trackmod.dust_lanes",
+        "relic.signal_lamp",
+        "bet.underdog_win"
+      ]
+    },
+    {
+      "id": "trait.pack_tunneler",
+      "key": "TRAIT_PACK_TUNNELER",
+      "name": "Rudelbohrer",
+      "function": "Skaliert mit nahen Asseln im dichten Feld.",
+      "rarity": "uncommon",
+      "synergies": [
+        "event.fan_riot",
+        "special.elite_risk_cup",
+        "relic.split_brain_coach"
+      ]
+    },
+    {
+      "id": "trait.heat_dodger",
+      "key": "TRAIT_HEAT_DODGER",
+      "name": "Lampenschatten",
+      "function": "Weniger Hitze-Mali und Burst nach Hotzone.",
+      "rarity": "uncommon",
+      "synergies": [
+        "trackmod.lamp_hotspots",
+        "relic.illegal_heat_coil",
+        "event.power_outage"
+      ]
+    },
+    {
+      "id": "trait.chaos_junkie",
+      "key": "TRAIT_CHAOS_JUNKIE",
+      "name": "Chaosjunkie",
+      "function": "Gewinnt Momentum bei Event-Triggern.",
+      "rarity": "rare",
+      "synergies": [
+        "bet.trigger_event",
+        "event.fan_riot",
+        "meta.escalation_pressure"
+      ]
+    },
+    {
+      "id": "trait.late_bloomer",
+      "key": "TRAIT_LATE_BLOOMER",
+      "name": "Nachzuegler-Turbo",
+      "function": "Skaliert stark im letzten Renndrittel.",
+      "rarity": "common",
+      "synergies": [
+        "bet.split_checkpoint",
+        "relic.bookmaker_ledger",
+        "special.terrarium_gauntlet"
+      ]
+    },
+    {
+      "id": "trait.gate_burster",
+      "key": "TRAIT_GATE_BURSTER",
+      "name": "Torbrecher",
+      "function": "Bonus an Zwischenzielen mit internem Cooldown.",
+      "rarity": "uncommon",
+      "synergies": [
+        "bet.split_checkpoint",
+        "trackmod.bait_checkpoints",
+        "event.sponsor_dare"
+      ]
+    },
+    {
+      "id": "trait.mold_scout",
+      "key": "TRAIT_MOLD_SCOUT",
+      "name": "Schimmelspaeher",
+      "function": "Zeigt mehr Informationen ueber naechste Knoten.",
+      "rarity": "uncommon",
+      "synergies": [
+        "node.branching",
+        "relic.terrarium_map",
+        "meta.moisture_cycle"
+      ]
+    },
+    {
+      "id": "trait.betting_muse",
+      "key": "TRAIT_BETTING_MUSE",
+      "name": "Quotenfluestern",
+      "function": "Verbessert leicht Odds bei Risiko-Wetten.",
+      "rarity": "rare",
+      "synergies": [
+        "bet.underdog_win",
+        "bet.trigger_event",
+        "relic.odds_magnet"
+      ]
+    },
+    {
+      "id": "trait.underdog_aura",
+      "key": "TRAIT_UNDERDOG_AURA",
+      "name": "Aussenseiteraura",
+      "function": "Tempo/Fokusbonus als markierter Aussenseiter.",
+      "rarity": "rare",
+      "synergies": [
+        "bet.underdog_win",
+        "relic.bookmaker_ledger",
+        "event.bookmaker_inspection"
+      ]
+    },
+    {
+      "id": "trait.terrarium_native",
+      "key": "TRAIT_TERRARIUM_NATIVE",
+      "name": "Terrariumkind",
+      "function": "Bonus auf Terrarium- und Kinderzimmerstrecken.",
+      "rarity": "common",
+      "synergies": [
+        "special.terrarium_gauntlet",
+        "trackmod.toy_tunnels",
+        "relic.terrarium_map"
+      ]
+    },
+    {
+      "id": "trait.bait_sniper",
+      "key": "TRAIT_BAIT_SNIPER",
+      "name": "Koederpirscher",
+      "function": "Nimmt Koeder effizienter auf, Risiko bei Fehlschlag.",
+      "rarity": "uncommon",
+      "synergies": [
+        "trackmod.bait_checkpoints",
+        "event.feeder_spill",
+        "relic.bait_forceps"
+      ]
+    }
+  ],
+  "relics": [
+    {
+      "id": "relic.condensation_jar",
+      "key": "RELIC_CONDENSATION_JAR",
+      "name": "Kondensglas",
+      "function": "Erzeugt periodisch Feuchtephasen.",
+      "rarity": "uncommon",
+      "synergies": [
+        "trait.moisture_feeder",
+        "meta.moisture_cycle"
+      ]
+    },
+    {
+      "id": "relic.bookmaker_ledger",
+      "key": "RELIC_BOOKMAKER_LEDGER",
+      "name": "Buchmacher-Ledger",
+      "function": "Stackt bei korrekten Risiko-Wetten.",
+      "rarity": "rare",
+      "synergies": [
+        "bet.underdog_win",
+        "trait.betting_muse"
+      ]
+    },
+    {
+      "id": "relic.illegal_heat_coil",
+      "key": "RELIC_ILLEGAL_HEAT_COIL",
+      "name": "Illegale Heizspule",
+      "function": "Mehr Tempo in Hitze gegen Aufseherdruck.",
+      "rarity": "rare",
+      "synergies": [
+        "trait.heat_dodger",
+        "meta.escalation_pressure"
+      ]
+    },
+    {
+      "id": "relic.terrarium_map",
+      "key": "RELIC_TERRARIUM_MAP",
+      "name": "Terrariumkarte",
+      "function": "Mehr Vorschau bei Pfadwahl.",
+      "rarity": "uncommon",
+      "synergies": [
+        "trait.mold_scout",
+        "node.branching"
+      ]
+    },
+    {
+      "id": "relic.bait_forceps",
+      "key": "RELIC_BAIT_FORCEPS",
+      "name": "Koederpinzette",
+      "function": "Staerkt Koeder-Effekte in passenden Rennen.",
+      "rarity": "common",
+      "synergies": [
+        "trackmod.bait_checkpoints",
+        "trait.bait_sniper"
+      ]
+    },
+    {
+      "id": "relic.signal_lamp",
+      "key": "RELIC_SIGNAL_LAMP",
+      "name": "Startlampe",
+      "function": "Mehr Starttempo, etwas schwachere Endphase.",
+      "rarity": "common",
+      "synergies": [
+        "trait.dry_sprinter",
+        "special.blackout_sprint"
+      ]
+    },
+    {
+      "id": "relic.split_brain_coach",
+      "key": "RELIC_SPLIT_BRAIN_COACH",
+      "name": "Split-Coach",
+      "function": "Ein taktischer Fokuswechsel pro Rennen.",
+      "rarity": "rare",
+      "synergies": [
+        "trait.pack_tunneler",
+        "bet.split_checkpoint"
+      ]
+    },
+    {
+      "id": "relic.odds_magnet",
+      "key": "RELIC_ODDS_MAGNET",
+      "name": "Quotenmagnet",
+      "function": "Verschiebt Odds leicht Richtung Risikooptionen.",
+      "rarity": "uncommon",
+      "synergies": [
+        "bet.trigger_event",
+        "trait.betting_muse"
+      ]
+    },
+    {
+      "id": "relic.safebox_larva",
+      "key": "RELIC_SAFEBOX_LARVA",
+      "name": "Larven-Sparbox",
+      "function": "Reserviert Gewinn als Sicherheitskapital.",
+      "rarity": "uncommon",
+      "synergies": [
+        "meta.escalation_pressure",
+        "bet.top2"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "event.bookmaker_inspection",
+      "name": "Buchmacher-Kontrolle",
+      "function": "Kontrolle mit Bestechung-oder-Risiko-Entscheidung.",
+      "rarity": "uncommon",
+      "synergies": [
+        "meta.escalation_pressure",
+        "relic.illegal_heat_coil"
+      ]
+    },
+    {
+      "id": "event.illegal_mod_deal",
+      "name": "Schwarzmarkt-Mod",
+      "function": "Temporarer starker Buff gegen zusaetzlichen Druck.",
+      "rarity": "rare",
+      "synergies": [
+        "meta.escalation_pressure",
+        "trait.chaos_junkie"
+      ]
+    },
+    {
+      "id": "event.power_outage",
+      "name": "Lampen-Ausfall",
+      "function": "Hitze aus, reduzierte Sicht auf Zwischenziele.",
+      "rarity": "common",
+      "synergies": [
+        "trackmod.lamp_hotspots",
+        "special.blackout_sprint"
+      ]
+    },
+    {
+      "id": "event.fan_riot",
+      "name": "Fan-Chaos",
+      "function": "Erhoeht Eventdichte fuer ein Rennen.",
+      "rarity": "uncommon",
+      "synergies": [
+        "trait.chaos_junkie",
+        "bet.trigger_event"
+      ]
+    },
+    {
+      "id": "event.feeder_spill",
+      "name": "Futter-Unfall",
+      "function": "Fuegt zusaetzliche Koederpunkte im naechsten Rennen hinzu.",
+      "rarity": "common",
+      "synergies": [
+        "trait.bait_sniper",
+        "trackmod.bait_checkpoints"
+      ]
+    },
+    {
+      "id": "event.humidity_burst",
+      "name": "Feuchtewelle",
+      "function": "Die naechsten 2 Rennen werden feucht.",
+      "rarity": "uncommon",
+      "synergies": [
+        "trait.moisture_feeder",
+        "meta.moisture_cycle"
+      ]
+    },
+    {
+      "id": "event.rival_sabotage",
+      "name": "Stall-Sabotage",
+      "function": "Wahl zwischen Sofortkosten oder spaeterem Debuff.",
+      "rarity": "rare",
+      "synergies": [
+        "special.elite_risk_cup",
+        "relic.safebox_larva"
+      ]
+    },
+    {
+      "id": "event.sponsor_dare",
+      "name": "Sponsor-Challenge",
+      "function": "Optionales Ziel fuer zusaetzliche Belohnung.",
+      "rarity": "uncommon",
+      "synergies": [
+        "bet.split_checkpoint",
+        "trait.gate_burster"
+      ]
+    }
+  ],
+  "track_modifiers": [
+    {
+      "id": "trackmod.wet_pockets",
+      "name": "Feuchte Inseln",
+      "function": "Periodische Feuchtefelder auf der Strecke.",
+      "priority": "must_have"
+    },
+    {
+      "id": "trackmod.dust_lanes",
+      "name": "Staubspuren",
+      "function": "Trockene Speed-Lanes mit Burnout-Risiko.",
+      "priority": "must_have"
+    },
+    {
+      "id": "trackmod.lamp_hotspots",
+      "name": "Lampen-Hotspots",
+      "function": "Lokale Hitzezonen mit Tempoeinfluss.",
+      "priority": "must_have"
+    },
+    {
+      "id": "trackmod.toy_tunnels",
+      "name": "Spielzeug-Tunnel",
+      "function": "Engstellen fuer Pack-Interaktion.",
+      "priority": "slice_2"
+    },
+    {
+      "id": "trackmod.bait_checkpoints",
+      "name": "Koeder-Zwischenziele",
+      "function": "Koeder an Splits fuer riskante Linien.",
+      "priority": "must_have"
+    }
+  ],
+  "bet_types": [
+    {
+      "id": "bet.top2",
+      "name": "Top-2-Wette",
+      "function": "Wette auf Platzierung in den ersten zwei.",
+      "priority": "must_have"
+    },
+    {
+      "id": "bet.underdog_win",
+      "name": "Aussenseiterwette",
+      "function": "Hohe Quote auf klaren Aussenseiter.",
+      "priority": "must_have"
+    },
+    {
+      "id": "bet.split_checkpoint",
+      "name": "Zwischenzielwette",
+      "function": "Wette auf Fuehrung beim Split.",
+      "priority": "must_have"
+    },
+    {
+      "id": "bet.trigger_event",
+      "name": "Event-Ausloesewette",
+      "function": "Wette darauf, dass Eventtyp im Rennen ausloest.",
+      "priority": "slice_2"
+    }
+  ],
+  "special_races": [
+    {
+      "id": "special.elite_risk_cup",
+      "name": "Elite: Risiko-Cup",
+      "function": "2x Eventrate, erhoehte Rewards.",
+      "priority": "must_have"
+    },
+    {
+      "id": "special.blackout_sprint",
+      "name": "Sonderrennen: Blackout Sprint",
+      "function": "Lampen aus, reduzierte Vorschau.",
+      "priority": "must_have"
+    },
+    {
+      "id": "special.feeder_frenzy",
+      "name": "Sonderrennen: Futterfieber",
+      "function": "Viele Koeder-Interaktionen, hohe Varianz.",
+      "priority": "slice_2"
+    },
+    {
+      "id": "special.terrarium_gauntlet",
+      "name": "Boss: Terrarium-Krone",
+      "function": "Dreiphasiges Bossrennen mit Rule-Swaps.",
+      "priority": "must_have"
+    }
+  ],
+  "meta_systems": [
+    {
+      "id": "meta.escalation_pressure",
+      "name": "Aufseherdruck",
+      "function": "Eskalationsleiste fuer illegale/riskante Entscheidungen.",
+      "priority": "must_have"
+    },
+    {
+      "id": "meta.moisture_cycle",
+      "name": "Feuchte/Trocken-Serie",
+      "function": "Dreierzyklus fuer planbare Klimatrends.",
+      "priority": "must_have"
+    }
+  ],
+  "priorities": {
+    "must_have": [
+      "trackmod.wet_pockets",
+      "trackmod.dust_lanes",
+      "trackmod.lamp_hotspots",
+      "trackmod.bait_checkpoints",
+      "bet.top2",
+      "bet.underdog_win",
+      "bet.split_checkpoint",
+      "special.elite_risk_cup",
+      "special.blackout_sprint",
+      "special.terrarium_gauntlet",
+      "meta.escalation_pressure",
+      "meta.moisture_cycle"
+    ],
+    "slice_2": [
+      "trackmod.toy_tunnels",
+      "bet.trigger_event",
+      "special.feeder_frenzy"
+    ],
+    "later": [
+      "bet.team_stable",
+      "special.second_boss_variant"
+    ]
+  }
+}

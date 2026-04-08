@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "screens": [
+    {
+      "id": "screen.run_end_rewards",
+      "name": "Run-End Reward Screen",
+      "purpose": "Positive Fortschrittsrueckmeldung nach jedem Run.",
+      "ui_components": [
+        "result_header",
+        "tw_total_counter",
+        "reward_breakdown_list",
+        "new_unlocks_strip",
+        "cta_unlock_hub",
+        "cta_next_run"
+      ],
+      "new_assets": [
+        "ui/icon_tw.png",
+        "ui/panel_reward_breakdown.png",
+        "ui/badge_new_unlock.png"
+      ],
+      "sfx": [
+        "sfx/ui/reward_chime.ogg",
+        "sfx/ui/unlock_ping.ogg"
+      ],
+      "vfx": [
+        "vfx/ui/tw_sparkle.tres"
+      ],
+      "priority": "must_have",
+      "production_effort": "medium"
+    },
+    {
+      "id": "screen.meta_unlock_hub",
+      "name": "Unlock/Codex Hub",
+      "purpose": "Wahl und Erklaerung von Meta-Freischaltungen.",
+      "ui_components": [
+        "tab_unlocks",
+        "tab_codex",
+        "tab_stats",
+        "tab_challenges",
+        "unlock_card_grid",
+        "unlock_detail_panel",
+        "reroll_button",
+        "pool_preview_box"
+      ],
+      "new_assets": [
+        "ui/unlock_card_frame.png",
+        "ui/tab_codex_icon.png",
+        "ui/tab_challenge_icon.png"
+      ],
+      "sfx": [
+        "sfx/ui/card_hover.ogg",
+        "sfx/ui/card_confirm.ogg",
+        "sfx/ui/reroll_click.ogg"
+      ],
+      "vfx": [
+        "vfx/ui/card_select_flash.tres",
+        "vfx/ui/tab_switch_glint.tres"
+      ],
+      "priority": "must_have",
+      "production_effort": "high"
+    },
+    {
+      "id": "screen.meta_stats",
+      "name": "Statistikansicht",
+      "purpose": "Langzeitfortschritt und Lernkurve sichtbar machen.",
+      "ui_components": [
+        "stat_tiles",
+        "run_history_list",
+        "archetype_usage_bar"
+      ],
+      "new_assets": [
+        "ui/stat_tile_bg.png"
+      ],
+      "sfx": [
+        "sfx/ui/page_open_soft.ogg"
+      ],
+      "vfx": [],
+      "priority": "must_have",
+      "production_effort": "low"
+    }
+  ],
+  "unlock_category_ui_needs": [
+    {
+      "category": "trait",
+      "icon_count": 2,
+      "panel_states": [
+        "locked",
+        "unlockable",
+        "owned"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "category": "relic",
+      "icon_count": 2,
+      "panel_states": [
+        "locked",
+        "unlockable",
+        "owned"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "category": "track_mod",
+      "icon_count": 2,
+      "panel_states": [
+        "locked",
+        "unlockable",
+        "owned"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "category": "event_pool",
+      "icon_count": 2,
+      "panel_states": [
+        "locked",
+        "unlockable",
+        "owned"
+      ],
+      "priority": "shortly_after"
+    },
+    {
+      "category": "bet_type",
+      "icon_count": 2,
+      "panel_states": [
+        "locked",
+        "unlockable",
+        "owned"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "category": "archetype",
+      "icon_count": 2,
+      "panel_states": [
+        "locked",
+        "unlockable",
+        "owned"
+      ],
+      "priority": "must_have"
+    },
+    {
+      "category": "challenge_mode",
+      "icon_count": 3,
+      "panel_states": [
+        "locked",
+        "unlockable",
+        "owned",
+        "active"
+      ],
+      "priority": "shortly_after"
+    },
+    {
+      "category": "difficulty",
+      "icon_count": 1,
+      "panel_states": [
+        "locked",
+        "unlockable",
+        "owned",
+        "active"
+      ],
+      "priority": "shortly_after"
+    }
+  ]
+}

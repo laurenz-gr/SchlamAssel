@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AsselData" load_steps=4 format=3 uid="uid://assel_schwarm"]
+
+[ext_resource type="Script" path="res://scripts/data/assel_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/traits/pulkgeist.tres" id="2"]
+[ext_resource type="Resource" path="res://data/traits/restefresser.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+assel_name = "ASSEL_SCHWARM_SUSI_NAME"
+sprite_id = "schwarm_susi"
+species_style = "ASSEL_SCHWARM_SUSI_STYLE"
+base_speed = 5.0
+acceleration = 4.9
+stamina = 5.8
+cornering = 4.5
+moisture_affinity = 0.62
+surface_affinity_moss = 0.68
+surface_affinity_bark = 0.52
+surface_affinity_gravel = 0.45
+weight = 0.92
+rarity = 2
+traits = [ExtResource("2"), ExtResource("3")]
+portrait_color = Color(0.58, 0.36, 0.62, 1)
+description = "ASSEL_SCHWARM_SUSI_DESC"

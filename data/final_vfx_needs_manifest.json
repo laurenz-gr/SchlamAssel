@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "vfx.pause_open_close",
+      "name": "Pause-Open/Close VFX",
+      "kategorie": "vfx_ui",
+      "beschreibung": "Subtiler Effekt beim Öffnen/Schließen des Pause-Menüs.",
+      "priorität": "sehr_sinnvoll_kurz_danach|low_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.pause_menu"],
+      "asset-bedarf": ["assets_vfx/ui/vfx_ui_pause_soft_fade_01.png"],
+      "sfx-bedarf": [],
+      "vfx-bedarf": ["vfx.ui.pause_soft_fade"],
+      "localization-bedarf": [],
+      "testbedarf": ["pause_vfx_smoke"]
+    },
+    {
+      "id": "vfx.confirm_dialog_feedback",
+      "name": "Confirm-Dialog Feedback-VFX",
+      "kategorie": "vfx_ui",
+      "beschreibung": "Kurzer Confirm/Cancel-FX zur sicheren Wahrnehmung riskanter Aktionen.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.confirm_dialog"],
+      "asset-bedarf": ["assets_vfx/ui/vfx_ui_confirm_flash_01.png"],
+      "sfx-bedarf": [],
+      "vfx-bedarf": ["vfx.ui.card_reveal_flash"],
+      "localization-bedarf": [],
+      "testbedarf": ["confirm_vfx_present"]
+    },
+    {
+      "id": "vfx.endscreen_entry",
+      "name": "Endscreen-Einstiegs-VFX",
+      "kategorie": "vfx_flow",
+      "beschreibung": "Victory/Defeat Übergänge visuell klar markieren.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "partial",
+      "abhängigkeiten": ["ui.endscreens"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": ["vfx.ui.victory_burst", "vfx.ui.defeat_poof"],
+      "localization-bedarf": [],
+      "testbedarf": ["endscreen_vfx_once"]
+    }
+  ]
+}

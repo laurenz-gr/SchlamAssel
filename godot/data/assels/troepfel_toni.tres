@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AsselData" load_steps=4 format=3 uid="uid://assel_troepfel"]
+
+[ext_resource type="Script" path="res://scripts/data/assel_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/traits/mooslaeufer.tres" id="2"]
+[ext_resource type="Resource" path="res://data/traits/lampenpanik.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+assel_name = "ASSEL_TROEPFEL_TONI_NAME"
+sprite_id = "troepfel_toni"
+species_style = "ASSEL_TROEPFEL_TONI_STYLE"
+base_speed = 5.8
+acceleration = 5.2
+stamina = 5.4
+cornering = 4.8
+moisture_affinity = 0.88
+surface_affinity_moss = 0.78
+surface_affinity_bark = 0.5
+surface_affinity_gravel = 0.42
+weight = 1.0
+rarity = 2
+traits = [ExtResource("2"), ExtResource("3")]
+portrait_color = Color(0.35, 0.5, 0.72, 1)
+description = "ASSEL_TROEPFEL_TONI_DESC"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3 uid="uid://up_trait"]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+upgrade_name = "UPGRADE_EXTRA_TRAIT_SLOT_NAME"
+description = "UPGRADE_EXTRA_TRAIT_SLOT_DESC"
+is_relic = false
+effect_kind = 4
+effect_value = 1.0
+placeholder_color = Color(0.5, 0.55, 0.6, 1)

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "description": "Dominante Strategien und Fruehwarnungen; ergaenzt docs/dominant_strategy_risks.md und docs/balancing_risks.md",
+  "risks": [
+    {
+      "id": "odds_stack_explosion",
+      "pattern": "bookmaker + outsider bonus + temp win mult + high race_risk",
+      "early_signal": "budget jumps late races",
+      "mitigation": "cap product of multipliers or diminishing returns",
+      "priority": "must_have"
+    },
+    {
+      "id": "moisture_stack_dominance",
+      "pattern": "moisture traits + moisture_fit_bonus + fog sprayer + wet streak",
+      "early_signal": "winrate on high humidity >> other builds",
+      "mitigation": "soft_cap moisture contribution; rotate climate",
+      "priority": "must_have"
+    },
+    {
+      "id": "place_roi_too_high",
+      "pattern": "place_prob * place_odds payout loop",
+      "early_signal": "batch place_roi > 1.1",
+      "mitigation": "tune place derivation or payout multiplier",
+      "priority": "must_have"
+    },
+    {
+      "id": "favorite_underperforms_sim",
+      "pattern": "favorite win rate << implied p",
+      "early_signal": "probe favorite win ~20% with flat field feel",
+      "mitigation": "reduce BASE_NOISE slightly or increase fit weight",
+      "priority": "should_have"
+    },
+    {
+      "id": "event_none_streak",
+      "pattern": "low event variety in logs",
+      "early_signal": "event_kinds often empty or none",
+      "mitigation": "tune event_chance race 2/3; weight tables",
+      "priority": "should_have"
+    },
+    {
+      "id": "chaos_elite_without_telegraph",
+      "pattern": "rule_elite_risk + high pressure + no recovery",
+      "early_signal": "high variance quit rate",
+      "mitigation": "single primary rule; recovery offers",
+      "priority": "must_have"
+    }
+  ],
+  "telemetry_thresholds": {
+    "trait_pickrate_max_same_rarity": 0.65,
+    "bet_type_usage_max_when_3plus_options": 0.55,
+    "boss_clear_target_range": [0.35, 0.55]
+  }
+}

@@ -1,0 +1,159 @@
+[gd_scene load_steps=5 format=3 uid="uid://betting"]
+
+[ext_resource type="Script" path="res://scenes/ui/betting_panel.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_odds_panel.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/bet_sieg_btn.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/bet_platz_btn.png" id="4"]
+
+[node name="BettingPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Bg" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Content" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Content/VBox"]
+layout_mode = 2
+text = "UI_BETTING_TITLE"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="FavoritesRow" type="HBoxContainer" parent="Content/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FavLabel" type="Label" parent="Content/VBox/FavoritesRow"]
+layout_mode = 2
+text = "UI_BETTING_ASSELS"
+
+[node name="WinIcon" type="TextureRect" parent="Content/VBox/FavoritesRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlaceIcon" type="TextureRect" parent="Content/VBox/FavoritesRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WinRow" type="HBoxContainer" parent="Content/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BetWinIcon" type="TextureRect" parent="Content/VBox/WinRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Content/VBox/WinRow"]
+layout_mode = 2
+text = "UI_BETTING_WIN_BET"
+
+[node name="OptionButton" type="OptionButton" parent="Content/VBox/WinRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpinBox" type="SpinBox" parent="Content/VBox/WinRow"]
+layout_mode = 2
+min_value = 0.0
+max_value = 999.0
+rounded = true
+
+[node name="PlaceRow" type="HBoxContainer" parent="Content/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BetPlaceIcon" type="TextureRect" parent="Content/VBox/PlaceRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Content/VBox/PlaceRow"]
+layout_mode = 2
+text = "UI_BETTING_PLACE_BET_INITIAL"
+
+[node name="OptionButton" type="OptionButton" parent="Content/VBox/PlaceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpinBox" type="SpinBox" parent="Content/VBox/PlaceRow"]
+layout_mode = 2
+min_value = 0.0
+max_value = 999.0
+rounded = true
+
+[node name="Odds" type="RichTextLabel" parent="Content/VBox"]
+custom_minimum_size = Vector2(0, 152)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="Confirm" type="TextureButton" parent="Content/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ConfirmLabel" type="Label" parent="Content/VBox/Confirm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "UI_BETTING_CONFIRM"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98, 0.98, 0.95, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 17

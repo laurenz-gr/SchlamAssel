@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "suite_name": "manual_playtest_core",
+  "last_updated": "2026-04-06",
+  "cases": [
+    {
+      "id": "MNL-001",
+      "title": "Run-Spannung ueber 3 Rennen",
+      "focus": "fun_factor",
+      "priority": "P0",
+      "steps": "Spiele 3 komplette Runs mit unterschiedlichen Wettstilen.",
+      "pass_criteria": "Entscheidungen fuehlen sich relevant an, kein monotoner Ablauf."
+    },
+    {
+      "id": "MNL-002",
+      "title": "Balance-Fairness Favorit/Aussenseiter",
+      "focus": "balance_feel",
+      "priority": "P0",
+      "steps": "Vergleiche 5 Runs mit Risiko- und Safe-Wetten.",
+      "pass_criteria": "Aussenseiter ist riskant, aber nicht offensichtlich wertlos."
+    },
+    {
+      "id": "MNL-003",
+      "title": "Lesbarkeit unter Druck",
+      "focus": "ux_readability",
+      "priority": "P1",
+      "steps": "Waehle Wetten in begrenzter Zeit in mehreren Tracks.",
+      "pass_criteria": "Wichtige Werte/CTAs sind schnell erfassbar."
+    },
+    {
+      "id": "MNL-004",
+      "title": "Audio-/VFX-Wirkung",
+      "focus": "audiovisual_feedback",
+      "priority": "P1",
+      "steps": "Teste Race-Events mit Standardlautstaerke auf Desktop.",
+      "pass_criteria": "Feedback unterstuetzt Spielverstaendnis, wirkt nicht stoerend."
+    },
+    {
+      "id": "MNL-005",
+      "title": "DE/EN Sprachwirkung live",
+      "focus": "localization_quality",
+      "priority": "P1",
+      "steps": "Wechsle Sprache waehrend Session, pruefe Kernscreens.",
+      "pass_criteria": "Texte sind natuerlich, konsistent und ohne Layoutbruch."
+    }
+  ]
+}

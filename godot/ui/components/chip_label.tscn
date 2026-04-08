@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[node name="ChipLabel" type="PanelContainer"]
+custom_minimum_size = Vector2(32, 24)
+theme_type_variation = &"Chip"
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="Margin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
+text = "…"

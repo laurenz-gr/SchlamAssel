@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "system_id": "meta_progression_v1",
+  "currency": {
+    "id": "currency.terrarium_wissen",
+    "name": "Terrarium-Wissen",
+    "short": "TW",
+    "gain_model": "post_run_formula_v1",
+    "reasoning": "Belohnt Lernen und Beobachtung statt roher Stat-Skalierung."
+  },
+  "onboarding": {
+    "full_base_game_visible_target_runs": {
+      "min": 6,
+      "max": 8
+    },
+    "starting_availability": {
+      "bet_types": [
+        "bet.top2",
+        "bet.underdog_win"
+      ],
+      "auto_unlocks": [
+        "auto.meta_codex_unlock",
+        "auto.reward_breakdown"
+      ]
+    }
+  },
+  "unlock_strategy": {
+    "auto_unlocks_enabled": true,
+    "selectable_unlock_shop": {
+      "options_per_refresh": 3,
+      "free_rerolls_per_session": 1
+    },
+    "pool_guardrails": {
+      "curated_buckets_only": true,
+      "allow_opt_in_toggles": true
+    }
+  },
+  "milestones": [
+    {
+      "id": "milestone.first_finish",
+      "condition": "complete_run_once",
+      "reward_tw": 8
+    },
+    {
+      "id": "milestone.first_win",
+      "condition": "win_run_once",
+      "reward_tw": 10
+    },
+    {
+      "id": "milestone.system_mixer",
+      "condition": "use_3_bet_types_single_run",
+      "reward_tw": 12
+    },
+    {
+      "id": "milestone.event_veteran",
+      "condition": "resolve_20_events_lifetime",
+      "reward_tw": 12
+    }
+  ],
+  "challenge_unlock_policy": {
+    "reward_type": "cosmetic_or_codex_only",
+    "must_not_gate_core_power": true
+  },
+  "difficulty_model": {
+    "default": "difficulty.normal",
+    "unlockable": [
+      "unlock.difficulty_house_rules_plus"
+    ]
+  },
+  "stats_tracked": [
+    "runs_started",
+    "runs_won",
+    "win_rate",
+    "total_tw_earned",
+    "tw_spent",
+    "best_bankroll",
+    "successful_bets_total",
+    "events_resolved_total",
+    "favorite_archetype_id"
+  ],
+  "priorities": {
+    "must_have_next_slice": [
+      "currency.terrarium_wissen",
+      "reward_screen_breakdown",
+      "unlock_shop_basic",
+      "milestone.first_finish",
+      "milestone.first_win",
+      "milestone.system_mixer",
+      "challenge.unlock_rain_clock"
+    ],
+    "shortly_after": [
+      "codex_filters",
+      "challenge_set_v1",
+      "difficulty_house_rules_plus"
+    ],
+    "later_nice_to_have": [
+      "advanced_stats_heatmaps",
+      "seasonal_cosmetics"
+    ]
+  }
+}

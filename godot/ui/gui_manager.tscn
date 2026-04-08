@@ -1,0 +1,221 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="1"]
+[ext_resource type="Script" path="res://ui/gui_manager.gd" id="2"]
+[ext_resource type="Script" path="res://ui/ui_router.gd" id="3"]
+[ext_resource type="Script" path="res://ui/theme_manager.gd" id="4"]
+[ext_resource type="Script" path="res://ui/tooltip_manager.gd" id="5"]
+[ext_resource type="Script" path="res://ui/notification_manager.gd" id="6"]
+[ext_resource type="PackedScene" path="res://ui/components/tooltip_panel.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://ui/screens/title_screen.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://ui/screens/main_menu_screen.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://ui/screens/pre_race_screen.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://ui/screens/race_screen.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://ui/screens/result_screen.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://ui/screens/shop_screen.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://ui/screens/meta_screen.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://ui/screens/settings_screen.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://ui/components/unlock_popup.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://ui/screens/end_run_screen.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://ui/screens/race_offer_select_screen.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://ui/screens/info_screen.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://ui/components/pause_menu_overlay.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://ui/components/confirm_modal.tscn" id="19"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/crowd_bg.png" id="20"]
+[ext_resource type="Script" path="res://ui/motion/ui_transition_manager.gd" id="21"]
+
+[node name="GuiManager" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="ThemeManager" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="UiRouter" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="UiTransitionManager" type="Node" parent="."]
+script = ExtResource("21")
+
+[node name="UiScaleRoot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBackdrop" type="Control" parent="UiScaleRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackgroundTexture" type="TextureRect" parent="UiScaleRoot/MenuBackdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 0
+texture = ExtResource("20")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackdropDim" type="ColorRect" parent="UiScaleRoot/MenuBackdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.12, 0.55)
+
+[node name="ScreenLayer" type="Control" parent="UiScaleRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("8")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("9")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RaceOfferSelectScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("22")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PreRaceScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("10")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RaceScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("11")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("12")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("13")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MetaScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("14")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("15")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InfoScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("23")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndRunScreen" parent="UiScaleRoot/ScreenLayer" instance=ExtResource("17")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OverlayLayer" type="CanvasLayer" parent="UiScaleRoot"]
+
+[node name="UnlockPopup" parent="UiScaleRoot/OverlayLayer" instance=ExtResource("16")]
+visible = false
+
+[node name="PauseMenuOverlay" parent="UiScaleRoot/OverlayLayer" instance=ExtResource("18")]
+visible = false
+
+[node name="ConfirmModal" parent="UiScaleRoot/OverlayLayer" instance=ExtResource("19")]
+visible = false
+
+[node name="TooltipManager" type="CanvasLayer" parent="."]
+script = ExtResource("5")
+
+[node name="TooltipPanel" parent="TooltipManager" instance=ExtResource("7")]
+visible = false
+
+[node name="NotificationManager" type="CanvasLayer" parent="."]
+script = ExtResource("6")
+
+[node name="ToastStack" type="VBoxContainer" parent="NotificationManager"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 240.0
+grow_horizontal = 0
+alignment = 1

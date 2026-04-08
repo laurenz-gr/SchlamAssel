@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "text.pause_keys",
+      "name": "Pause-Menü Schlüssel",
+      "kategorie": "localization",
+      "beschreibung": "Keys für Titel, Aktionen und Hilfetexte des Pause-Menüs.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.pause_menu"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": ["UI_PAUSE_TITLE", "UI_ACTION_RESUME", "UI_ACTION_ABANDON_RUN", "UI_ACTION_RETURN_MENU"],
+      "testbedarf": ["missing_l10n_keys_regression"]
+    },
+    {
+      "id": "text.confirm_keys",
+      "name": "Confirm-Dialog Schlüssel",
+      "kategorie": "localization",
+      "beschreibung": "Keys für generische und kontextbezogene Confirm-Texte.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.confirm_dialog"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": ["UI_CONFIRM_TITLE_*", "UI_CONFIRM_BODY_*", "UI_CONFIRM_ACCEPT", "UI_CONFIRM_CANCEL"],
+      "testbedarf": ["confirm_dialog_l10n_render"]
+    },
+    {
+      "id": "text.endscreen_keys",
+      "name": "Endscreen Schlüssel",
+      "kategorie": "localization",
+      "beschreibung": "Keys für aktive Victory/GameOver-Screens inkl. CTA.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.endscreens"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": ["UI_END_TITLE_VICTORY", "UI_END_TITLE_GAME_OVER", "UI_END_REASON_*", "UI_ACTION_RETRY", "UI_ACTION_MAIN_MENU"],
+      "testbedarf": ["endscreen_l10n_smoke"]
+    },
+    {
+      "id": "text.main_menu_shell_keys",
+      "name": "Main Menu Shell Keys",
+      "kategorie": "localization",
+      "beschreibung": "Zusätzliche Main-Menu-Keys für vollständige Außenhülle.",
+      "priorität": "sehr_sinnvoll_kurz_danach|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.main_menu_completion"],
+      "asset-bedarf": [],
+      "sfx-bedarf": [],
+      "vfx-bedarf": [],
+      "localization-bedarf": ["UI_ACTION_CONTINUE", "UI_ACTION_QUIT", "UI_ACTION_CREDITS", "UI_VERSION_LABEL"],
+      "testbedarf": ["menu_l10n_smoke"]
+    }
+  ]
+}

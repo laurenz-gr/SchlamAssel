@@ -1,0 +1,364 @@
+{
+  "version": "1.0.0",
+  "currency_id": "currency.terrarium_wissen",
+  "auto_unlocks": [
+    {
+      "id": "auto.meta_codex_unlock",
+      "name": "Codex freigeschaltet",
+      "category": "system",
+      "unlock_condition": "after_run_1",
+      "cost_tw": 0,
+      "effect": "Aktiviert Codex-Ansicht fuer Traits, Relikte, Events und Wetten."
+    },
+    {
+      "id": "auto.reward_breakdown",
+      "name": "Reward-Aufschluesselung",
+      "category": "system",
+      "unlock_condition": "after_run_1",
+      "cost_tw": 0,
+      "effect": "Zeigt Terrarium-Wissen aufgeschluesselt nach Quellen."
+    },
+    {
+      "id": "auto.challenge_tab_hint",
+      "name": "Challenge-Reiter Hinweis",
+      "category": "system",
+      "unlock_condition": "milestone.first_win",
+      "cost_tw": 0,
+      "effect": "Macht Challenge-Menue sichtbar, ohne Modi zu erzwingen."
+    },
+    {
+      "id": "auto.pool_preview",
+      "name": "Pool-Vorschau",
+      "category": "comfort",
+      "unlock_condition": "after_run_2",
+      "cost_tw": 0,
+      "effect": "Zeigt vor Kauf, welche Inhalte in Pools hinzukommen."
+    }
+  ],
+  "selectable_unlocks": [
+    {
+      "id": "unlock.trait_mud_rocket",
+      "name": "Schlammstarter",
+      "category": "trait",
+      "unlock_condition": "run_count>=2",
+      "cost_tw": 12,
+      "gameplay_effect": "Neuer Trait mit starkem Startbonus auf nassen Segmenten.",
+      "why_exciting": "Etabliert frueh einen klaren Nass-Build.",
+      "balance_risks": "Dominanter Start in kurzen Rennen.",
+      "production_needs": {
+        "asset": "trait icon",
+        "ui": "unlock card + codex row",
+        "sfx": "unlock ping short",
+        "vfx": "minor card flare",
+        "localization_keys": 2
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.trait_risk_reader",
+      "name": "Quotenleser",
+      "category": "trait",
+      "unlock_condition": "milestone.first_finish",
+      "cost_tw": 14,
+      "gameplay_effect": "Erhoeht Lesbarkeit von Risiko-Wetten bei volatilen Quoten.",
+      "why_exciting": "Belohnt informierte Entscheidungen statt rohen Buff.",
+      "balance_risks": "Koennte in jedem Build Auto-Pick werden.",
+      "production_needs": {
+        "asset": "trait icon",
+        "ui": "odds tooltip line",
+        "sfx": "subtle info tick",
+        "vfx": "none",
+        "localization_keys": 2
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.relic_ledger_clip",
+      "name": "Klemmbrett des Buchmachers",
+      "category": "relic",
+      "unlock_condition": "run_count>=2",
+      "cost_tw": 14,
+      "gameplay_effect": "Gewaehrt 1x pro Run einen Wettangebot-Reroll.",
+      "why_exciting": "Mehr Agency ohne Stat-Schub.",
+      "balance_risks": "High-roll Potenzial bei starken Wettkombis.",
+      "production_needs": {
+        "asset": "relic icon",
+        "ui": "reroll affordance",
+        "sfx": "paper click",
+        "vfx": "small stamp flash",
+        "localization_keys": 2
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.relic_moss_compass",
+      "name": "Mooskompass",
+      "category": "relic",
+      "unlock_condition": "milestone.first_win",
+      "cost_tw": 18,
+      "gameplay_effect": "Zeigt bei zwei Knoten den wahrscheinlichen Eventtyp.",
+      "why_exciting": "Strategische Planung ohne Direktschaden-Bonus.",
+      "balance_risks": "Informationsvorteil kann Unsicherheit zu stark senken.",
+      "production_needs": {
+        "asset": "relic icon",
+        "ui": "node preview marker",
+        "sfx": "compass pulse",
+        "vfx": "soft ring",
+        "localization_keys": 2
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.track_sawdust_loop",
+      "name": "Saegemehl-Loop",
+      "category": "track_mod",
+      "unlock_condition": "run_count>=3",
+      "cost_tw": 16,
+      "gameplay_effect": "Neue trockene Burst-Lane Strecke.",
+      "why_exciting": "Erweitert Buildachsen fuer Tempo-orientierte Asseln.",
+      "balance_risks": "Trocken-Builds koennten Nass-Builds ausstechen.",
+      "production_needs": {
+        "asset": "track thumbnail + tiles",
+        "ui": "track select badge",
+        "sfx": "dry scrape ambience",
+        "vfx": "dust trails",
+        "localization_keys": 2
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.track_glass_bridge",
+      "name": "Glassteg",
+      "category": "track_mod",
+      "unlock_condition": "milestone.system_mixer",
+      "cost_tw": 22,
+      "gameplay_effect": "Engstellen mit Event-trigger Zonen und riskanter Positionierung.",
+      "why_exciting": "Kombiniert Positioning und Eventtiming.",
+      "balance_risks": "Kann zufallsgetrieben und frustig wirken.",
+      "production_needs": {
+        "asset": "track module set",
+        "ui": "hazard warning ribbon",
+        "sfx": "glass crack cue",
+        "vfx": "warning shimmer",
+        "localization_keys": 2
+      },
+      "priority": "shortly_after"
+    },
+    {
+      "id": "unlock.event_pool_bookmaker_nights",
+      "name": "Buchmacher-Nachtschicht",
+      "category": "event_pool",
+      "unlock_condition": "milestone.event_veteran",
+      "cost_tw": 20,
+      "gameplay_effect": "Fuegt kuratiertes Quote/Manipulations-Event-Bucket hinzu.",
+      "why_exciting": "Mehr emergente Entscheidungen mit Wettfokus.",
+      "balance_risks": "Zu hohe Volatilitaet bei unvorbereiteten Builds.",
+      "production_needs": {
+        "asset": "3 event cards",
+        "ui": "bucket toggle row",
+        "sfx": "night market stinger",
+        "vfx": "neon flicker",
+        "localization_keys": 12
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.event_pool_terrarium_hazards",
+      "name": "Terrarium-Stoerfaelle",
+      "category": "event_pool",
+      "unlock_condition": "run_count>=5",
+      "cost_tw": 24,
+      "gameplay_effect": "Neues Hazard-Bucket mit klaren Gegenoptionen.",
+      "why_exciting": "Bringt neue Gegenentscheidungen ins Midgame.",
+      "balance_risks": "Counter fehlt in manchen Builds.",
+      "production_needs": {
+        "asset": "3 hazard event cards",
+        "ui": "hazard icon family",
+        "sfx": "alarm chirp set",
+        "vfx": "hazard overlays",
+        "localization_keys": 12
+      },
+      "priority": "shortly_after"
+    },
+    {
+      "id": "unlock.bet_exacta_duo",
+      "name": "Exakta-Duo-Wette",
+      "category": "bet_type",
+      "unlock_condition": "run_count>=3",
+      "cost_tw": 16,
+      "gameplay_effect": "Wette auf exakte Top-2 Reihenfolge.",
+      "why_exciting": "Hoeherer Skill-Ausdruck fuer Quotenleser.",
+      "balance_risks": "Snowball bei sehr starken Informationsbuilds.",
+      "production_needs": {
+        "asset": "bet icon",
+        "ui": "ticket row template",
+        "sfx": "ticket stamp",
+        "vfx": "brief ticket spark",
+        "localization_keys": 2
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.bet_split_swing",
+      "name": "Split-Swing-Wette",
+      "category": "bet_type",
+      "unlock_condition": "milestone.first_win",
+      "cost_tw": 18,
+      "gameplay_effect": "Wette auf Fuehrungswechsel nach Halbzeit.",
+      "why_exciting": "Interagiert stark mit Midrace-Events.",
+      "balance_risks": "Kann fuer neue Spieler schwer lesbar sein.",
+      "production_needs": {
+        "asset": "bet icon",
+        "ui": "split marker state",
+        "sfx": "halfway ping",
+        "vfx": "split pulse",
+        "localization_keys": 2
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.comfort_event_log_plus",
+      "name": "Stallprotokoll+",
+      "category": "comfort",
+      "unlock_condition": "run_count>=2",
+      "cost_tw": 10,
+      "gameplay_effect": "Persistentes Event-Log in Run und Meta-Hub.",
+      "why_exciting": "Reduziert mentale Last bei komplexeren Runs.",
+      "balance_risks": "Kann UI ueberladen, wenn unstrukturiert.",
+      "production_needs": {
+        "asset": "none",
+        "ui": "new panel + list",
+        "sfx": "panel open soft",
+        "vfx": "none",
+        "localization_keys": 6
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.cosmetic_banner_pack_a",
+      "name": "Stallbanner Set A",
+      "category": "cosmetic",
+      "unlock_condition": "run_count>=4",
+      "cost_tw": 12,
+      "gameplay_effect": "Schaltet sechs Stallbanner ohne Gameplay-Effekt frei.",
+      "why_exciting": "Sichtbarer Fortschritt ohne Balance-Risiko.",
+      "balance_risks": "Kein direktes Gameplay-Risiko.",
+      "production_needs": {
+        "asset": "6 banner sprites",
+        "ui": "cosmetic equip slot",
+        "sfx": "cosmetic equip jingle",
+        "vfx": "confetti micro burst",
+        "localization_keys": 8
+      },
+      "priority": "shortly_after"
+    },
+    {
+      "id": "unlock.archetype_digger",
+      "name": "Archetyp: Wuehler",
+      "category": "archetype",
+      "unlock_condition": "milestone.first_win",
+      "cost_tw": 20,
+      "gameplay_effect": "Neue Startoption mit defensiver Event-Resistenz.",
+      "why_exciting": "Aendert den gesamten Run-Planungsstil.",
+      "balance_risks": "Zu sicher in Kombination mit Info-Relikten.",
+      "production_needs": {
+        "asset": "portrait + archetype card",
+        "ui": "start loadout selector",
+        "sfx": "selection confirm",
+        "vfx": "subtle shell glow",
+        "localization_keys": 4
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.archetype_sprinter",
+      "name": "Archetyp: Flitzer",
+      "category": "archetype",
+      "unlock_condition": "run_count>=6",
+      "cost_tw": 22,
+      "gameplay_effect": "Neue Startoption mit hohem Tempo und Risikoaffinitaet.",
+      "why_exciting": "Bietet aggressiven Gegenpol zum Wuehler.",
+      "balance_risks": "High-roll Build in Kombination mit Startboni.",
+      "production_needs": {
+        "asset": "portrait + archetype card",
+        "ui": "start loadout selector",
+        "sfx": "selection confirm alt",
+        "vfx": "speed trail tiny",
+        "localization_keys": 4
+      },
+      "priority": "shortly_after"
+    },
+    {
+      "id": "unlock.challenge_rain_clock",
+      "name": "Challenge: Regenuhr",
+      "category": "challenge_mode",
+      "unlock_condition": "milestone.first_win",
+      "cost_tw": 30,
+      "gameplay_effect": "Klima wechselt alle 45s; Reward nur Kosmetik/Codex.",
+      "why_exciting": "Sauberer Skilltest ohne Pflichtpower.",
+      "balance_risks": "Stresslevel fuer manche Spieler zu hoch.",
+      "production_needs": {
+        "asset": "mode badge",
+        "ui": "mode timer widget",
+        "sfx": "clock tick cue",
+        "vfx": "weather transition overlay",
+        "localization_keys": 5
+      },
+      "priority": "must_have"
+    },
+    {
+      "id": "unlock.challenge_debt_spiral",
+      "name": "Challenge: Schuldenstrudel",
+      "category": "challenge_mode",
+      "unlock_condition": "milestone.system_mixer",
+      "cost_tw": 34,
+      "gameplay_effect": "Startet mit Wett-Schulden, belohnt sauberes Comeback.",
+      "why_exciting": "Neues Risk/Reward-Profil fuer erfahrene Spieler.",
+      "balance_risks": "Kann zu frustigen Fruehfehlern fuehren.",
+      "production_needs": {
+        "asset": "mode badge",
+        "ui": "debt meter",
+        "sfx": "tense low hit",
+        "vfx": "debt pulse",
+        "localization_keys": 5
+      },
+      "priority": "shortly_after"
+    },
+    {
+      "id": "unlock.challenge_noisy_crowd",
+      "name": "Challenge: Bruellende Menge",
+      "category": "challenge_mode",
+      "unlock_condition": "run_count>=8",
+      "cost_tw": 32,
+      "gameplay_effect": "Mehr Crowd-Events, kuerzere Wettfenster.",
+      "why_exciting": "Hoher Fokus- und Tempo-Anspruch.",
+      "balance_risks": "Lesbarkeit und Accessibility koennen leiden.",
+      "production_needs": {
+        "asset": "mode badge",
+        "ui": "time warning states",
+        "sfx": "crowd layer loop",
+        "vfx": "screen edge pulse",
+        "localization_keys": 5
+      },
+      "priority": "shortly_after"
+    },
+    {
+      "id": "unlock.difficulty_house_rules_plus",
+      "name": "Schwierigkeit: Hausregeln+",
+      "category": "difficulty",
+      "unlock_condition": "challenge_wins>=1",
+      "cost_tw": 40,
+      "gameplay_effect": "Strengere Quoten und weniger Safety-Events als Difficulty-Stufe.",
+      "why_exciting": "Bietet Langzeit-Ziel fuer High-Skill Runs.",
+      "balance_risks": "Darf nicht zur verpflichtenden Farmstufe werden.",
+      "production_needs": {
+        "asset": "difficulty crest",
+        "ui": "difficulty toggle + warning copy",
+        "sfx": "hard mode confirm",
+        "vfx": "none",
+        "localization_keys": 6
+      },
+      "priority": "shortly_after"
+    }
+  ]
+}

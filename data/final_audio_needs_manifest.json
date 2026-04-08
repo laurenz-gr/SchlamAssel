@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "audio.menu_interaction_completion",
+      "name": "Menü-Interaktionsaudio vervollständigen",
+      "kategorie": "audio_ui",
+      "beschreibung": "Hover/Click/Confirm in Title/MainMenu/Settings/Pause durchgängig ansteuern.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "partial",
+      "abhängigkeiten": ["ui.main_menu_completion", "ui.pause_menu"],
+      "asset-bedarf": [],
+      "sfx-bedarf": ["ui.button.hover", "ui.button.click", "ui.confirm", "ui.cancel"],
+      "vfx-bedarf": [],
+      "localization-bedarf": [],
+      "testbedarf": ["ui_feedback_smoke"]
+    },
+    {
+      "id": "audio.confirm_warning_error",
+      "name": "Confirm/Warning/Error Audio",
+      "kategorie": "audio_system",
+      "beschreibung": "Bestätigen/Abbrechen/Warnen in allen riskanten Flows.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "missing",
+      "abhängigkeiten": ["ui.confirm_dialog"],
+      "asset-bedarf": [],
+      "sfx-bedarf": ["ui.confirm", "ui.cancel", "ui.error"],
+      "vfx-bedarf": [],
+      "localization-bedarf": [],
+      "testbedarf": ["confirm_audio_route_test"]
+    },
+    {
+      "id": "audio.endscreen_stings",
+      "name": "Endscreen-Stings",
+      "kategorie": "audio_flow",
+      "beschreibung": "Victory/Defeat-Audio konsistent im aktiven Flow auslösen.",
+      "priorität": "muss_vor_next_playtest|high_impact_low_cost",
+      "status": "partial",
+      "abhängigkeiten": ["ui.endscreens"],
+      "asset-bedarf": [],
+      "sfx-bedarf": ["sting.victory.short", "sting.defeat.short", "run.victory.popup", "run.defeat.popup"],
+      "vfx-bedarf": [],
+      "localization-bedarf": [],
+      "testbedarf": ["endscreen_audio_once"]
+    }
+  ]
+}

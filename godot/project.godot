@@ -1,0 +1,44 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Assel Renn Roguelike"
+config/description="Vertical Slice: Roguelike-Management um Asselrennen."
+config/version="2026.04.08-alpha"
+run/main_scene="res://ui/gui_manager.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/managers/game_state.gd"
+RunState="*res://scripts/managers/run_state.gd"
+AudioManager="*res://scripts/managers/audio_manager.gd"
+VfxManager="*res://scripts/managers/vfx_manager.gd"
+RacePresentation="*res://scripts/managers/race_presentation.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[gui]
+
+theme/custom="res://ui/theme/main_theme.tres"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/de.po", "res://localization/en.po")
