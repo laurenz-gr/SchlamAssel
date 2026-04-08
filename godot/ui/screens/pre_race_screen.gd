@@ -87,7 +87,7 @@ func _ready() -> void:
 	present_from_state()
 
 
-func _on_details_toggled(pressed: bool) -> void:
+func _on_details_toggled(_pressed: bool) -> void:
 	_apply_details_visibility()
 
 

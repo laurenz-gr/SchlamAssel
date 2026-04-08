@@ -207,7 +207,7 @@ func _selected_offer_cost() -> int:
 	return maxi(0, int(_offer_costs[_selected_offer_index]))
 
 
-func _on_offer_slot_chosen(index: int, _payload: Dictionary) -> void:
+func _on_offer_slot_chosen(_payload: Dictionary, index: int) -> void:
 	if index < 0 or index >= _offers.size():
 		return
 	_selected_offer_index = index

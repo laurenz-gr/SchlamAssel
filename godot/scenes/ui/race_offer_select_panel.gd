@@ -2,8 +2,6 @@ extends Control
 class_name RaceOfferSelectPanel
 
 signal race_offer_confirmed(offer_dict: Dictionary)
-signal help_requested(title_key: String, body_key: String, screen_pos: Vector2)
-signal help_cleared()
 
 var _presented: Array = []
 var _confirm_gate_revision: int = 0

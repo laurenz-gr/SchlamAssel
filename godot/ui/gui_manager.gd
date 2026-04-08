@@ -510,10 +510,10 @@ func _resolve_extra_bet_for_ui(order: Array[int]) -> Dictionary:
 
 
 func _format_result_summary_bb(
-	order: Array[int],
+	_order: Array[int],
 	assels: Array[AsselData],
-	player_rank: int,
-	payout: int,
+	_player_rank: int,
+	_payout: int,
 	win_hit: bool,
 	place_hit: bool,
 	place_slots: int

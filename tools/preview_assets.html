@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>SchlamAssel - Asset Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; color: #eee; font-family: monospace; padding: 24px; }
+  h1 { text-align: center; margin-bottom: 8px; color: #f4c430; font-size: 1.6rem; }
+  h2 { color: #93db8f; margin: 24px 0 12px; font-size: 1.1rem; border-bottom: 1px solid #333; padding-bottom: 4px; }
+  .section { margin-bottom: 32px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .card {
+    background: #2a2a3e;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .card .label { font-size: 0.75rem; color: #aaa; margin-bottom: 6px; }
+  .card .size { font-size: 0.65rem; color: #666; margin-top: 4px; }
+  .sprite { image-rendering: pixelated; image-rendering: crisp-edges; display: block; margin: 0 auto; }
+  .bg-sprite { width: 256px; height: 256px; }
+  .tile-sprite { width: 128px; height: 128px; }
+  .assel-sprite { width: 120px; height: 120px; }
+  .icon-sprite { width: 80px; height: 80px; }
+  .effect-sprite { width: 64px; height: 64px; }
+  .panel-sprite { width: 192px; height: 192px; }
+  .btn-sprite { width: 96px; height: 96px; }
+  .relic-sprite { width: 96px; height: 96px; }
+  .sheet-sprite { width: 192px; height: 288px; }
+  .tile-tiled { background-size: 128px 128px; background-repeat: repeat; image-rendering: pixelated; }
+  .race-preview {
+    background: #111; border: 2px solid #444; border-radius: 8px;
+    position: relative; width: 100%; max-width: 920px; height: 320px;
+    overflow: hidden; margin: 16px auto;
+  }
+  .race-preview .backdrop {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: 256px 256px; background-repeat: repeat;
+    image-rendering: pixelated; opacity: 0.4;
+  }
+  .race-preview .trackbed {
+    position: absolute; top: 60px; left: 0; width: 100%; height: 200px;
+    background-size: 128px 128px; background-repeat: repeat; image-rendering: pixelated;
+  }
+  .race-preview .lane {
+    position: absolute; left: 0; width: 100%; height: 2px;
+    background: repeating-linear-gradient(90deg, #555 0 8px, transparent 8px 16px);
+  }
+  .race-preview .racer {
+    position: absolute; image-rendering: pixelated; width: 72px; height: 72px;
+  }
+  .track-select { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+  .track-select button {
+    background: #3a3a4e; color: #eee; border: 1px solid #555; border-radius: 4px;
+    padding: 6px 12px; cursor: pointer; font-family: monospace; font-size: 0.8rem;
+  }
+  .track-select button.active { background: #4a7c59; border-color: #5a8c69; }
+  .track-select button:hover { background: #4a4a5e; }
+  .assel-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .assel-card { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .assel-frames { display: flex; gap: 8px; }
+  .frame-label { font-size: 0.6rem; color: #666; }
+  nav { text-align: center; margin-bottom: 16px; }
+  nav a { color: #93db8f; margin: 0 8px; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<h1>SchlamAssel - Komplette Asset-Vorschau</h1>
+<nav>
+  <a href="#race">Race-Screen</a>
+  <a href="#asseln">Asseln</a>
+  <a href="#sheets">Sprite Sheets</a>
+  <a href="#backgrounds">Hintergründe</a>
+  <a href="#tracks">Tracks</a>
+  <a href="#traits">Traits</a>
+  <a href="#events">Race Events</a>
+  <a href="#panels">UI Panels</a>
+  <a href="#buttons">Buttons &amp; Relics</a>
+  <a href="#effects">Effekte</a>
+</nav>
+
+<!-- RACE SCREEN SIM -->
+<div class="section" id="race">
+  <h2>Race-Screen Simulation</h2>
+  <div class="track-select">
+    <button class="active" onclick="setTrack('moss_oval_tile')">Moos</button>
+    <button onclick="setTrack('cork_spiral_tile')">Kork</button>
+    <button onclick="setTrack('gravel_channel_tile')">Kies</button>
+    <button onclick="setTrack('cardboard_sprint_tile')">Pappe</button>
+    <button onclick="setTrack('lamp_track_tile')">Lampe</button>
+  </div>
+  <div class="race-preview">
+    <div class="backdrop" id="backdrop" style="background-image: url('../assets/backgrounds/terrarium_wall.png')"></div>
+    <div class="trackbed" id="trackbed" style="background-image: url('../assets/tracks/moss_oval_tile.png')"></div>
+    <div class="lane" style="top: 102px"></div>
+    <div class="lane" style="top: 144px"></div>
+    <div class="lane" style="top: 186px"></div>
+    <div class="lane" style="top: 228px"></div>
+    <img class="racer" src="../assets/assels/moosblitz_idle.png" style="top:70px; left:120px;">
+    <img class="racer" src="../assets/assels/kork_karl_move_1.png" style="top:112px; left:200px;">
+    <img class="racer" src="../assets/assels/kies_kaethe_idle.png" style="top:154px; left:80px;">
+    <img class="racer" src="../assets/assels/schwarm_susi_move_2.png" style="top:196px; left:260px;">
+    <img class="racer" src="../assets/assels/troepfel_toni_idle.png" style="top:238px; left:150px;">
+  </div>
+</div>
+
+<!-- ASSELN -->
+<div class="section" id="asseln">
+  <h2>Asseln (24x24, 3 Frames: idle / move_1 / move_2)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Moosblitz</div>
+      <div class="assel-frames">
+        <div><img src="../assets/assels/moosblitz_idle.png" class="sprite assel-sprite"><div class="frame-label">idle</div></div>
+        <div><img src="../assets/assels/moosblitz_move_1.png" class="sprite assel-sprite"><div class="frame-label">move_1</div></div>
+        <div><img src="../assets/assels/moosblitz_move_2.png" class="sprite assel-sprite"><div class="frame-label">move_2</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Kork Karl</div>
+      <div class="assel-frames">
+        <div><img src="../assets/assels/kork_karl_idle.png" class="sprite assel-sprite"><div class="frame-label">idle</div></div>
+        <div><img src="../assets/assels/kork_karl_move_1.png" class="sprite assel-sprite"><div class="frame-label">move_1</div></div>
+        <div><img src="../assets/assels/kork_karl_move_2.png" class="sprite assel-sprite"><div class="frame-label">move_2</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Kies Käthe</div>
+      <div class="assel-frames">
+        <div><img src="../assets/assels/kies_kaethe_idle.png" class="sprite assel-sprite"><div class="frame-label">idle</div></div>
+        <div><img src="../assets/assels/kies_kaethe_move_1.png" class="sprite assel-sprite"><div class="frame-label">move_1</div></div>
+        <div><img src="../assets/assels/kies_kaethe_move_2.png" class="sprite assel-sprite"><div class="frame-label">move_2</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Kugelmax</div>
+      <div class="assel-frames">
+        <div><img src="../assets/assels/kugelmax_idle.png" class="sprite assel-sprite"><div class="frame-label">idle</div></div>
+        <div><img src="../assets/assels/kugelmax_move_1.png" class="sprite assel-sprite"><div class="frame-label">move_1</div></div>
+        <div><img src="../assets/assels/kugelmax_move_2.png" class="sprite assel-sprite"><div class="frame-label">move_2</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Schwarm Susi</div>
+      <div class="assel-frames">
+        <div><img src="../assets/assels/schwarm_susi_idle.png" class="sprite assel-sprite"><div class="frame-label">idle</div></div>
+        <div><img src="../assets/assels/schwarm_susi_move_1.png" class="sprite assel-sprite"><div class="frame-label">move_1</div></div>
+        <div><img src="../assets/assels/schwarm_susi_move_2.png" class="sprite assel-sprite"><div class="frame-label">move_2</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Tröpfel Toni</div>
+      <div class="assel-frames">
+        <div><img src="../assets/assels/troepfel_toni_idle.png" class="sprite assel-sprite"><div class="frame-label">idle</div></div>
+        <div><img src="../assets/assels/troepfel_toni_move_1.png" class="sprite assel-sprite"><div class="frame-label">move_1</div></div>
+        <div><img src="../assets/assels/troepfel_toni_move_2.png" class="sprite assel-sprite"><div class="frame-label">move_2</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPRITE SHEETS -->
+<div class="section" id="sheets">
+  <h2>Master Sprite Sheets (4x6 Grid, 24px Cells)</h2>
+  <div class="grid">
+    <div class="card"><div class="label">Moosblitz</div><img src="../assets/assels/moosblitz_master_sheet.png" class="sprite sheet-sprite"></div>
+    <div class="card"><div class="label">Kork Karl</div><img src="../assets/assels/kork_karl_master_sheet.png" class="sprite sheet-sprite"></div>
+    <div class="card"><div class="label">Kies Käthe</div><img src="../assets/assels/kies_kaethe_master_sheet.png" class="sprite sheet-sprite"></div>
+    <div class="card"><div class="label">Kugelmax</div><img src="../assets/assels/kugelmax_master_sheet.png" class="sprite sheet-sprite"></div>
+    <div class="card"><div class="label">Schwarm Susi</div><img src="../assets/assels/schwarm_susi_master_sheet.png" class="sprite sheet-sprite"></div>
+    <div class="card"><div class="label">Tröpfel Toni</div><img src="../assets/assels/troepfel_toni_master_sheet.png" class="sprite sheet-sprite"></div>
+  </div>
+</div>
+
+<!-- BACKGROUNDS -->
+<div class="section" id="backgrounds">
+  <h2>Hintergründe (64x64, kachelbar)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">terrarium_wall.png</div>
+      <img src="../assets/backgrounds/terrarium_wall.png" class="sprite bg-sprite">
+      <div class="size">64x64 &rarr; 4x zoom</div>
+    </div>
+    <div class="card">
+      <div class="label">terrarium_wall (gekachelt)</div>
+      <div class="tile-tiled" style="width:384px;height:256px;background-image:url('../assets/backgrounds/terrarium_wall.png');background-size:256px 256px;"></div>
+    </div>
+    <div class="card">
+      <div class="label">crowd_bg.png</div>
+      <img src="../assets/backgrounds/crowd_bg.png" class="sprite bg-sprite">
+      <div class="size">64x64 &rarr; 4x zoom</div>
+    </div>
+    <div class="card">
+      <div class="label">crowd_bg (gekachelt)</div>
+      <div class="tile-tiled" style="width:384px;height:256px;background-image:url('../assets/backgrounds/crowd_bg.png');background-size:256px 256px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRACKS -->
+<div class="section" id="tracks">
+  <h2>Track-Tiles (32x32, kachelbar)</h2>
+  <div class="grid">
+    <div class="card"><div class="label">Moos</div><img src="../assets/tracks/moss_oval_tile.png" class="sprite tile-sprite"><div class="size">32x32</div></div>
+    <div class="card"><div class="label">Moos (gekachelt)</div><div class="tile-tiled" style="width:256px;height:128px;background-image:url('../assets/tracks/moss_oval_tile.png')"></div></div>
+    <div class="card"><div class="label">Kork</div><img src="../assets/tracks/cork_spiral_tile.png" class="sprite tile-sprite"><div class="size">32x32</div></div>
+    <div class="card"><div class="label">Kork (gekachelt)</div><div class="tile-tiled" style="width:256px;height:128px;background-image:url('../assets/tracks/cork_spiral_tile.png')"></div></div>
+    <div class="card"><div class="label">Kies</div><img src="../assets/tracks/gravel_channel_tile.png" class="sprite tile-sprite"><div class="size">32x32</div></div>
+    <div class="card"><div class="label">Kies (gekachelt)</div><div class="tile-tiled" style="width:256px;height:128px;background-image:url('../assets/tracks/gravel_channel_tile.png')"></div></div>
+    <div class="card"><div class="label">Pappe</div><img src="../assets/tracks/cardboard_sprint_tile.png" class="sprite tile-sprite"><div class="size">32x32</div></div>
+    <div class="card"><div class="label">Pappe (gekachelt)</div><div class="tile-tiled" style="width:256px;height:128px;background-image:url('../assets/tracks/cardboard_sprint_tile.png')"></div></div>
+    <div class="card"><div class="label">Lampe</div><img src="../assets/tracks/lamp_track_tile.png" class="sprite tile-sprite"><div class="size">32x32</div></div>
+    <div class="card"><div class="label">Lampe (gekachelt)</div><div class="tile-tiled" style="width:256px;height:128px;background-image:url('../assets/tracks/lamp_track_tile.png')"></div></div>
+  </div>
+</div>
+
+<!-- TRAITS -->
+<div class="section" id="traits">
+  <h2>Trait-Icons (16x16)</h2>
+  <div class="grid">
+    <div class="card"><div class="label">Moosläufer</div><img src="../assets/traits/mooslaeufer.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Einroller</div><img src="../assets/traits/einroller.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Tunnelblick</div><img src="../assets/traits/tunnelblick.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Pulkgeist</div><img src="../assets/traits/pulkgeist.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Lampenpanik</div><img src="../assets/traits/lampenpanik.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Restefresser</div><img src="../assets/traits/restefresser.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Sprintreflex</div><img src="../assets/traits/sprintreflex.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Feuchtigkeitsfan</div><img src="../assets/traits/feuchtigkeitsfan.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Korkpanzer</div><img src="../assets/traits/korkpanzer.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Stressresistenz</div><img src="../assets/traits/stressresistenz.png" class="sprite icon-sprite"></div>
+  </div>
+</div>
+
+<!-- RACE EVENTS -->
+<div class="section" id="events">
+  <h2>Race-Event Icons (16x16)</h2>
+  <div class="grid">
+    <div class="card"><div class="label">Wasser (DROP)</div><img src="../assets/race/event_water.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Lampe (HEAT)</div><img src="../assets/race/event_lamp_beam.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Kies (GRAVEL)</div><img src="../assets/race/event_gravel.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Krümel (FOOD)</div><img src="../assets/race/event_crumbs.png" class="sprite icon-sprite"></div>
+    <div class="card"><div class="label">Vogelschatten (PACK)</div><img src="../assets/race/event_bird_shadow.png" class="sprite icon-sprite"></div>
+  </div>
+</div>
+
+<!-- UI PANELS -->
+<div class="section" id="panels">
+  <h2>UI Panels (128x128)</h2>
+  <div class="grid">
+    <div class="card"><div class="label">Stall Panel</div><img src="../assets/ui/ui_stall_panel.png" class="sprite panel-sprite"></div>
+    <div class="card"><div class="label">Odds Panel</div><img src="../assets/ui/ui_odds_panel.png" class="sprite panel-sprite"></div>
+    <div class="card"><div class="label">Upgrade Card (Moos)</div><img src="../assets/ui/upgrade_card_bg_0.png" class="sprite panel-sprite"></div>
+    <div class="card"><div class="label">Upgrade Card (Feucht)</div><img src="../assets/ui/upgrade_card_bg_1.png" class="sprite panel-sprite"></div>
+    <div class="card"><div class="label">Upgrade Card (Pappe)</div><img src="../assets/ui/upgrade_card_bg_2.png" class="sprite panel-sprite"></div>
+    <div class="card"><div class="label">Upgrade Card (Kork)</div><img src="../assets/ui/upgrade_card_bg_3.png" class="sprite panel-sprite"></div>
+    <div class="card"><div class="label">Upgrade Card (Kies)</div><img src="../assets/ui/upgrade_card_bg_4.png" class="sprite panel-sprite"></div>
+    <div class="card"><div class="label">Upgrade Card (Blau)</div><img src="../assets/ui/upgrade_card_bg_5.png" class="sprite panel-sprite"></div>
+  </div>
+</div>
+
+<!-- BUTTONS & RELICS -->
+<div class="section" id="buttons">
+  <h2>Buttons (32x32) &amp; Relics (32x32)</h2>
+  <div class="grid">
+    <div class="card"><div class="label">Sieg-Wette</div><img src="../assets/ui/bet_sieg_btn.png" class="sprite btn-sprite"></div>
+    <div class="card"><div class="label">Platz-Wette</div><img src="../assets/ui/bet_platz_btn.png" class="sprite btn-sprite"></div>
+    <div class="card"><div class="label">Aussteiger</div><img src="../assets/ui/bet_aussteiger_btn.png" class="sprite btn-sprite"></div>
+    <div class="card"><div class="label">Moosbusch</div><img src="../assets/ui/relic_moss_bush.png" class="sprite btn-sprite"></div>
+    <div class="card"><div class="label">Nebelsprüher</div><img src="../assets/ui/relic_mist_sprayer.png" class="sprite btn-sprite"></div>
+    <div class="card"><div class="label">Glückskiesel</div><img src="../assets/ui/relic_lucky_pebble.png" class="sprite btn-sprite"></div>
+  </div>
+</div>
+
+<!-- EFFECTS -->
+<div class="section" id="effects">
+  <h2>Effekte (8x8)</h2>
+  <div class="grid">
+    <div class="card"><div class="label">Wasser-Spray</div><img src="../assets/effects/water_spray.png" class="sprite effect-sprite"></div>
+    <div class="card"><div class="label">Speed Boost</div><img src="../assets/effects/speed_boost.png" class="sprite effect-sprite"></div>
+    <div class="card"><div class="label">Kollision</div><img src="../assets/effects/collision.png" class="sprite effect-sprite"></div>
+    <div class="card"><div class="label">Feuerwerk</div><img src="../assets/effects/victory_firework.png" class="sprite effect-sprite"></div>
+  </div>
+</div>
+
+<script>
+function setTrack(tile) {
+  document.getElementById('trackbed').style.backgroundImage = `url('../assets/tracks/${tile}.png')`;
+  document.querySelectorAll('.track-select button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
