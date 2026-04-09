@@ -56,15 +56,18 @@ func set_highlight_only(selected_idx: int) -> void:
 			var i: int = int(card.call("get_assel_index"))
 			if i < 0 or i >= _assels.size():
 				continue
-			var wp: float = _win_probs[i] if i < _win_probs.size() else 0.15
-			card.present({
-				"index": i,
-				"assel": _assels[i],
-				"selected": i == selected_idx,
-				"track": _track,
-				"run": _run,
-				"win_prob": wp,
-			})
+			if card.has_method("set_selected_only"):
+				card.call("set_selected_only", i == selected_idx)
+			else:
+				var wp: float = _win_probs[i] if i < _win_probs.size() else 0.15
+				card.present({
+					"index": i,
+					"assel": _assels[i],
+					"selected": i == selected_idx,
+					"track": _track,
+					"run": _run,
+					"win_prob": wp,
+				})
 
 
 func _on_card_pick(idx: int) -> void:

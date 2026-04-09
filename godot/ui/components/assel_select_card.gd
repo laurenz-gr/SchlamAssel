@@ -46,6 +46,15 @@ func present(data: Dictionary) -> void:
 	_portrait.texture = GameAssetPaths.load_texture(idle_path)
 	_badge.visible = selected
 	_badge.text = tr("UI_PRE_RACE_YOUR_PICK")
+	_apply_selected_visuals(selected)
+
+
+func set_selected_only(selected: bool) -> void:
+	_badge.visible = selected
+	_apply_selected_visuals(selected)
+
+
+func _apply_selected_visuals(selected: bool) -> void:
 	var sb := get_theme_stylebox("panel") as StyleBoxFlat
 	if sb == null:
 		sb = StyleBoxFlat.new()

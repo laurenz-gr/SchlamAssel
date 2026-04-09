@@ -12,6 +12,7 @@ signal continue_requested
 @onready var _summary_rt: RichTextLabel = $SafeArea/Layout/ResultScroll/ScrollInner/ExplainRows/SummaryText
 @onready var _why_title: Label = $SafeArea/Layout/ResultScroll/ScrollInner/ExplainRows/WhyTitle
 @onready var _why_rt: RichTextLabel = $SafeArea/Layout/ResultScroll/ScrollInner/ExplainRows/WhyText
+@onready var _explain_rows: VBoxContainer = $SafeArea/Layout/ResultScroll/ScrollInner/ExplainRows
 @onready var _footer: UiFooterActionBar = $SafeArea/Layout/Footer/ActionFooter
 @onready var _footer_row: Control = $SafeArea/Layout/Footer
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 	_apply_result_scroll()
 	_summary_title.text = tr("UI_RESULT_SECTION_WHAT")
 	_why_title.text = tr("UI_RESULT_SECTION_WHY")
+	_explain_rows.visible = false
 	_footer.present({"primary_key": "UI_ACTION_CONTINUE", "secondary_hidden": true, "primary_disabled": false})
 	_footer.primary_pressed.connect(func(_payload: Dictionary): continue_requested.emit())
 	present_payload({
@@ -35,11 +37,8 @@ func _ready() -> void:
 
 
 func _apply_result_scroll() -> void:
-	var h := get_viewport_rect().size.y
 	if _result_scroll:
-		_result_scroll.vertical_scroll_mode = (
-			ScrollContainer.SCROLL_MODE_SHOW_ALWAYS if h < 640 else ScrollContainer.SCROLL_MODE_AUTO
-		)
+		_result_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 
 
 func present_payload(payload: Dictionary) -> void:
@@ -80,6 +79,7 @@ func present_payload(payload: Dictionary) -> void:
 	_summary_one.visible = not one.is_empty()
 	_summary_rt.text = summary_bb
 	_why_rt.text = why_bb
+	_explain_rows.visible = false
 
 
 ## Nach Screen-Transition (UiTransitionManager.transition_finished → result).

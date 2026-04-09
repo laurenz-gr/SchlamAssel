@@ -31,6 +31,9 @@ var _active_players: Dictionary = {}
 var _last_variant_by_id: Dictionary = {}
 var _missing_stream_warned: Dictionary = {}
 var _manifest_source_path: String = ""
+var _music_duck_active: bool = false
+var _music_duck_restore_db: float = 0.0
+var _music_duck_request_token: int = 0
 
 
 func _ready() -> void:
@@ -92,7 +95,8 @@ func play_event(event_id: String, options: Dictionary = {}) -> AudioStreamPlayer
 	var player := AudioStreamPlayer.new()
 	player.stream = _prepare_stream_for_playback(stream, is_loop)
 	player.bus = str(options.get("bus", _resolve_bus(entry)))
-	player.volume_db = float(options.get("volume_db", 0.0))
+	var mix_gain_db := float(entry.get("mix_gain_db", 0.0))
+	player.volume_db = mix_gain_db + float(options.get("volume_db", 0.0))
 	var pitch_min := float(options.get("pitch_min", 1.0))
 	var pitch_max := float(options.get("pitch_max", 1.0))
 	if pitch_max < pitch_min:
@@ -116,6 +120,7 @@ func play_event(event_id: String, options: Dictionary = {}) -> AudioStreamPlayer
 			_release_player(player)
 		)
 	player.play(float(options.get("from_position", 0.0)))
+	_maybe_request_music_duck(entry, options, is_loop)
 	audio_played.emit(event_id, selected_filename)
 	return player
 
@@ -284,6 +289,42 @@ func _load_manifest_dict() -> Dictionary:
 			_manifest_source_path = p
 			return parsed as Dictionary
 	return {}
+
+
+func _maybe_request_music_duck(entry: Dictionary, options: Dictionary, is_loop: bool) -> void:
+	if is_loop:
+		return
+	var duck_db := float(options.get("duck_music_db", entry.get("duck_music_db", 0.0)))
+	var duck_ms := int(options.get("duck_ms", entry.get("duck_ms", 0)))
+	if duck_ms <= 0 and str(entry.get("category", "")) == "stings":
+		duck_ms = 650
+	if is_zero_approx(duck_db) and str(entry.get("category", "")) == "stings":
+		duck_db = -4.0
+	if duck_db >= 0.0 or duck_ms <= 0:
+		return
+	_request_music_duck(duck_db, duck_ms)
+
+
+func _request_music_duck(depth_db: float, hold_ms: int) -> void:
+	var music_bus_idx := AudioServer.get_bus_index("Music")
+	if music_bus_idx < 0:
+		return
+	if not _music_duck_active:
+		_music_duck_restore_db = AudioServer.get_bus_volume_db(music_bus_idx)
+		_music_duck_active = true
+	var target_db := _music_duck_restore_db + depth_db
+	if target_db < AudioServer.get_bus_volume_db(music_bus_idx):
+		AudioServer.set_bus_volume_db(music_bus_idx, target_db)
+	_music_duck_request_token += 1
+	var token := _music_duck_request_token
+	var wait_s := maxi(0.05, float(hold_ms) / 1000.0)
+	var timer := get_tree().create_timer(wait_s)
+	timer.timeout.connect(func() -> void:
+		if token != _music_duck_request_token:
+			return
+		AudioServer.set_bus_volume_db(music_bus_idx, _music_duck_restore_db)
+		_music_duck_active = false
+	)
 
 
 func _manifest_candidates() -> Array[String]:

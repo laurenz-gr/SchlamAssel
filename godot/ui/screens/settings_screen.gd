@@ -16,7 +16,7 @@ signal closed
 @onready var _ui_scale_slider: HSlider = $SafeArea/Layout/SettingsPanel/Margin/Form/UiScaleRow/UiScaleSlider
 @onready var _reduced_motion_label: Label = $SafeArea/Layout/SettingsPanel/Margin/Form/ReducedMotionRow/ReducedMotionLabel
 @onready var _reduced_motion_check: CheckBox = $SafeArea/Layout/SettingsPanel/Margin/Form/ReducedMotionRow/ReducedMotionCheck
-@onready var _close_button: Button = $SafeArea/Layout/Footer/FooterActionBar/Margin/Layout/SecondaryButton
+@onready var _footer: UiFooterActionBar = $SafeArea/Layout/Footer/FooterActionBar
 @onready var _footer_row: Control = $SafeArea/Layout/Footer
 
 var _entry_tween: Tween
@@ -35,8 +35,8 @@ func _ready() -> void:
 	_ui_scale_slider.value_changed.connect(_on_ui_scale_slider_changed)
 	_reduced_motion_check.toggled.connect(_on_reduced_motion_toggled)
 	_reduced_motion_check.tooltip_text = tr("UI_TOOLTIP_REDUCED_MOTION")
-	_close_button.text = tr("UI_ACTION_BACK")
-	_close_button.pressed.connect(func(): closed.emit())
+	_footer.present({"primary_key": "UI_ACTION_BACK", "secondary_hidden": true, "primary_disabled": false})
+	_footer.primary_pressed.connect(func(_payload: Dictionary): closed.emit())
 	present_from_state()
 
 

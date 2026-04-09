@@ -9,6 +9,24 @@ var _loops_started: bool = false
 var _mid_event_audio_global_cooldown_until_ms: int = 0
 var _mid_event_audio_by_kind_until_ms: Dictionary = {}
 
+const _MID_EVENT_TRACKMOD_SFX: Dictionary = {
+	"drop": "sfx_trackmod_wet_pockets_01",
+	"heat": "sfx_trackmod_lamp_hotspots_01",
+	"gravel": "sfx_trackmod_dust_lanes_01",
+	"food": "sfx_trackmod_bait_checkpoints_01",
+	"pack": "sfx_trackmod_toy_tunnels_01",
+	"draft": "sfx_trackmod_toy_tunnels_01",
+}
+
+const _MID_EVENT_TRAIT_SFX: Dictionary = {
+	"drop": "sfx_trait_moisture_feeder_01",
+	"heat": "sfx_trait_heat_dodger_01",
+	"gravel": "sfx_trait_pack_tunneler_01",
+	"food": "sfx_trait_bait_sniper_01",
+	"pack": "sfx_trait_pack_tunneler_01",
+	"draft": "sfx_trait_dry_sprinter_01",
+}
+
 
 func _ready() -> void:
 	_reload_vfx_manifest()
@@ -101,20 +119,25 @@ func _play_mid_event_audio(kind: String) -> void:
 	_mid_event_audio_by_kind_until_ms[kind] = now + 900
 	match kind:
 		"drop":
-			AudioManager.play_event("race.moisture.splash", {"volume_db": -7.0})
+			_play_if_exists("race.moisture.splash", {"volume_db": -7.0})
 		"heat":
-			if AudioManager.has_event("race.assel.stress"):
-				AudioManager.play_event("race.assel.stress", {"volume_db": -8.0})
+			_play_if_exists("race.assel.stress", {"volume_db": -8.0})
 		"gravel":
-			AudioManager.play_event("race.assel.collision", {"volume_db": -7.0})
+			_play_if_exists("race.assel.collision", {"volume_db": -7.0})
 		"food":
-			AudioManager.play_event("race.crumb.pickup", {"volume_db": -8.0})
+			_play_if_exists("race.crumb.pickup", {"volume_db": -8.0})
 		"pack":
-			AudioManager.play_event("race.assel.stumble", {"volume_db": -8.0})
+			_play_if_exists("race.assel.stumble", {"volume_db": -8.0})
 		"draft":
-			AudioManager.play_event("race.crowd.cheer.small", {"volume_db": -10.0})
+			_play_if_exists("race.crowd.cheer.small", {"volume_db": -10.0})
 		_:
 			pass
+	var trackmod_sfx := str(_MID_EVENT_TRACKMOD_SFX.get(kind, ""))
+	if not trackmod_sfx.is_empty():
+		_play_if_exists(trackmod_sfx, {"volume_db": -4.5})
+	var trait_sfx := str(_MID_EVENT_TRAIT_SFX.get(kind, ""))
+	if not trait_sfx.is_empty():
+		_play_if_exists(trait_sfx, {"volume_db": -5.0})
 
 
 func _spawn_mid_event_vfx_fallback(kind: String, race_canvas: CanvasItem) -> void:
@@ -167,9 +190,19 @@ func _is_notable_rank_change(previous_rank: int, new_rank: int) -> bool:
 
 
 func on_result_sting(player_won: bool) -> void:
+	if RunState.current_race_index >= RunState.RACES_PER_RUN - 1:
+		_play_if_exists("sting_special_terrarium_gauntlet_01", {"volume_db": -3.5})
+		if player_won:
+			_play_if_exists("sfx_special_terrarium_gauntlet_01", {"volume_db": -4.0})
+		return
 	if player_won:
-		if AudioManager.has_event("race.sting.win"):
-			AudioManager.play_event("race.sting.win", {"volume_db": -2.0})
+		_play_if_exists("race.sting.win", {"volume_db": -2.0})
+		_play_if_exists("sfx_bet_underdog_win_01", {"volume_db": -5.0})
 	else:
-		if AudioManager.has_event("race.sting.lose"):
-			AudioManager.play_event("race.sting.lose", {"volume_db": -2.0})
+		_play_if_exists("race.sting.lose", {"volume_db": -2.0})
+		_play_if_exists("sting_meta_escalation_pressure_01", {"volume_db": -6.0})
+
+
+func _play_if_exists(event_id: String, options: Dictionary = {}) -> void:
+	if AudioManager.has_event(event_id):
+		AudioManager.play_event(event_id, options)

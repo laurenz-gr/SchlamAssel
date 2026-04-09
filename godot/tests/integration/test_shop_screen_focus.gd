@@ -22,7 +22,7 @@ func test_shop_grabs_focus_for_selected_offer_slot() -> void:
 	assert_eq(screen.get("_selected_offer_index"), 0)
 	assert_true(slots[0].has_focus())
 
-	screen.call("_on_offer_slot_chosen", 1, {})
+	screen.call("_on_offer_slot_chosen", {}, 1)
 	await get_tree().process_frame
 
 	assert_eq(screen.get("_selected_offer_index"), 1)
@@ -39,4 +39,3 @@ func test_shop_does_not_commit_purchase_without_valid_selection() -> void:
 	screen.call("_emit_purchase_if_ready")
 
 	assert_false(screen.get("_purchase_committing"))
-

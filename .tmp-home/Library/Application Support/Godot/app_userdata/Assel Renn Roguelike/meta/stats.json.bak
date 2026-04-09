@@ -1,25 +1,25 @@
 {
 	"last_run_reward_breakdown": {
-		"base": 6.0,
-		"bet_component": 2.0,
-		"event_component": 1.0,
+		"base": 0.0,
+		"bet_component": 0.0,
+		"event_component": 0.0,
 		"minimum_floor_applied": false,
-		"placement_bonus": 5.0,
-		"race_component": 3.0,
-		"streak_breaker_bonus": 2.0,
-		"total_tw": 19.0
+		"placement_bonus": 0.0,
+		"race_component": 0.0,
+		"streak_breaker_bonus": 0.0,
+		"total_tw": 0.0
 	},
 	"schema_version": 1,
 	"stats": {
-		"best_budget": 45.0,
+		"best_budget": 0.0,
 		"challenge_wins": 0.0,
-		"events_seen": 3.0,
-		"runs_total": 1.0,
-		"runs_won": 1.0,
-		"successful_bets_total": 2.0,
-		"total_profit": 27.0,
-		"total_tw_earned": 37.0,
-		"tw_spent": 20.0
+		"events_seen": 0.0,
+		"runs_total": 0.0,
+		"runs_won": 0.0,
+		"successful_bets_total": 0.0,
+		"total_profit": 0.0,
+		"total_tw_earned": 0.0,
+		"tw_spent": 0.0
 	},
-	"updated_at_utc": "2026-04-08 10:16:23"
+	"updated_at_utc": "2026-04-09 09:26:52"
 }

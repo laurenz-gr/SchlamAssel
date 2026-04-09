@@ -15,6 +15,13 @@ const ASSEL_PATHS: Array[String] = [
 	"res://data/assels/troepfel_toni.tres",
 ]
 
+const _PRE_EVENT_SFX_BY_ID: Dictionary = {
+	"event_bookmaker_inspection": "sfx_event_bookmaker_inspection_01",
+	"event_power_outage": "sfx_event_power_outage_01",
+	"event_humidity_burst": "sfx_event_humidity_burst_01",
+	"event_sponsor_dare": "sfx_event_sponsor_dare_01",
+}
+
 var _assels: Array[AsselData] = []
 var _track: TrackData
 var _win_probs: PackedFloat32Array = PackedFloat32Array()
@@ -73,8 +80,8 @@ func _ready() -> void:
 	_exacta_check.toggled.connect(_on_exacta_toggled)
 	_split_check.toggled.connect(_on_split_toggled)
 	_start.pressed.connect(_on_start_pressed)
-	_details_toggle.text = tr("UI_PRE_RACE_DETAILS_MORE")
-	_details_toggle.toggled.connect(_on_details_toggled)
+	_details_toggle.visible = false
+	_details_label.visible = false
 	_roster.assel_selected.connect(_on_roster_selected)
 	_win_pick.item_selected.connect(_on_bet_target_changed)
 	_place_pick.item_selected.connect(_on_bet_target_changed)
@@ -92,19 +99,43 @@ func _on_details_toggled(_pressed: bool) -> void:
 
 
 func _apply_details_visibility() -> void:
-	_details_label.visible = _details_toggle.visible and _details_toggle.button_pressed
+	_details_label.visible = false
 
 
 func _wire_pre_race_focus() -> void:
-	pass
+	var controls: Array[Control] = []
+	if _roster != null and _roster.visible:
+		controls.append(_roster)
+	if _win_pick != null and _win_pick.visible:
+		controls.append(_win_pick)
+	if _win_stake != null and _win_stake.visible:
+		controls.append(_win_stake)
+	if _place_pick != null and _place_pick.visible:
+		controls.append(_place_pick)
+	if _place_stake != null and _place_stake.visible:
+		controls.append(_place_stake)
+	if _exacta_check != null and _exacta_check.visible:
+		controls.append(_exacta_check)
+	if _exacta_second != null and _exacta_second.visible:
+		controls.append(_exacta_second)
+	if _split_check != null and _split_check.visible:
+		controls.append(_split_check)
+	if _start != null and _start.visible:
+		controls.append(_start)
+	for i in controls.size():
+		var c := controls[i]
+		c.focus_mode = Control.FOCUS_ALL
+		c.focus_neighbor_top = NodePath("") if i <= 0 else c.get_path_to(controls[i - 1])
+		c.focus_neighbor_bottom = NodePath("") if i >= controls.size() - 1 else c.get_path_to(controls[i + 1])
+	if _win_pick != null and _win_pick.visible:
+		_win_pick.grab_focus()
+	elif not controls.is_empty():
+		controls[0].grab_focus()
 
 
 func _apply_viewport_layout() -> void:
-	var h := get_viewport_rect().size.y
 	if _body_scroll:
-		_body_scroll.vertical_scroll_mode = (
-			ScrollContainer.SCROLL_MODE_SHOW_ALWAYS if h < 520 else ScrollContainer.SCROLL_MODE_AUTO
-		)
+		_body_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 
 
 func refresh_run_header_only() -> void:
@@ -139,7 +170,6 @@ func present_from_state() -> void:
 	RunState.selected_track = _track
 	RunState.reset_race_temporary_modifiers()
 	var ev_title := ""
-	var ev_desc := ""
 	if _track != null:
 		var pre_event := RunEventSystem.pick_pre_race_event(
 			_track,
@@ -150,8 +180,8 @@ func present_from_state() -> void:
 		RunState.last_pre_race_event_id = str(pre_event.get("id", ""))
 		var pre_reasons := RunEventSystem.apply_pre_race_event(pre_event, RunState)
 		RunState.last_event_reason_lines = pre_reasons
-		ev_title = tr(str(pre_event.get("title_key", "")))
-		ev_desc = tr(str(pre_event.get("desc_key", "")))
+		_play_pre_event_audio(RunState.last_pre_race_event_id)
+		ev_title = _compact_event_title(tr(str(pre_event.get("title_key", ""))))
 	else:
 		RunState.last_event_reason_lines.clear()
 
@@ -160,7 +190,7 @@ func present_from_state() -> void:
 	if stipend_added > 0:
 		strip_parts.append(tr("UI_BROKE_STIPEND_LINE") % stipend_added)
 	if not ev_title.is_empty():
-		strip_parts.append(tr("UI_PRE_RACE_EVENT_STRIP") % [ev_title, ev_desc])
+		strip_parts.append(ev_title)
 	if strip_parts.is_empty():
 		_pre_event_strip.visible = false
 		_pre_event_strip.text = ""
@@ -169,6 +199,7 @@ func present_from_state() -> void:
 		_pre_event_strip.text = "\n".join(strip_parts)
 
 	refresh_run_header_only()
+	_loadout_row.visible = false
 
 	_participants_label.text = tr("UI_PRE_RACE_PARTICIPANTS_ROSTER")
 
@@ -201,10 +232,16 @@ func present_from_state() -> void:
 	_refresh_selected_panels(idx)
 
 	_start.disabled = RunState.budget <= 0 or not _bets_are_valid()
-	_details_toggle.visible = true
+	_details_toggle.visible = false
 	_apply_details_visibility()
 	_wire_pre_race_focus()
 	_refresh_loadout_strip()
+
+
+func _play_pre_event_audio(event_id: String) -> void:
+	var sfx_id := str(_PRE_EVENT_SFX_BY_ID.get(event_id, ""))
+	if not sfx_id.is_empty() and AudioManager.has_event(sfx_id):
+		AudioManager.play_event(sfx_id, {"volume_db": -12.0})
 
 
 func _refresh_loadout_strip() -> void:
@@ -250,9 +287,7 @@ func _on_roster_selected(idx: int) -> void:
 	_sync_bet_picks_after_roster_change(_roster_idx_before_select, clamped)
 	_roster.set_highlight_only(clamped)
 	if AudioManager.has_event("ui.card.flip"):
-		AudioManager.play_event("ui.card.flip", {"volume_db": -6.0})
-	if AudioManager.has_event("bet.odds.reveal"):
-		AudioManager.play_event("bet.odds.reveal", {"volume_db": -8.0})
+		AudioManager.play_event("ui.card.flip", {"volume_db": -13.0})
 	_refresh_extra_bets_ui(clamped)
 	_refresh_selected_panels(clamped)
 	_normalize_bet_stakes()
@@ -418,8 +453,8 @@ func _refresh_selected_panels(idx: int) -> void:
 	var selected_assel: AsselData = _assels[idx]
 	var win_p: float = _win_probs[idx] if idx < _win_probs.size() else 0.18
 	if _hero_line:
-		_hero_line.text = OddsCalculator.pre_race_hero_line_text(selected_assel, _track, RunState, idx, win_p)
-	_details_label.text = OddsCalculator.pre_race_details_short_bb(selected_assel, _track, RunState, idx, win_p)
+		_hero_line.text = selected_assel.localized_name()
+	_details_label.text = ""
 	_details_label.tooltip_text = ""
 
 	if selected_assel.traits.size() > 0 and selected_assel.traits[0] is TraitData:
@@ -431,6 +466,15 @@ func _refresh_selected_panels(idx: int) -> void:
 		_trait_chip.tooltip_text = tr("UI_TOOLTIP_PRE_RACE_NO_TRAIT")
 
 	_refresh_bet_odds_panel()
+
+
+func _compact_event_title(value: String) -> String:
+	var text := value.strip_edges()
+	if text.begins_with("Vor dem Rennen:"):
+		text = text.trim_prefix("Vor dem Rennen:").strip_edges()
+	if text.begins_with("Pre-race:"):
+		text = text.trim_prefix("Pre-race:").strip_edges()
+	return text
 
 
 func _on_start_pressed() -> void:

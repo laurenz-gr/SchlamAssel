@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-04-08T21:34:28.379163+00:00",
+  "scope": "production",
+  "incoming_root": "incoming_real_audio",
+  "incoming_wavs": 0,
+  "imported": 0,
+  "skipped": 0,
+  "reports": {
+    "qa_before_json": "data/audio_quality_report_before.json",
+    "qa_after_json": "data/audio_quality_report_after.json",
+    "diff_json": "data/audio_quality_diff_report.json",
+    "diff_md": "data/audio_quality_diff_report.md"
+  },
+  "imported_files": [],
+  "skipped_files": []
+}

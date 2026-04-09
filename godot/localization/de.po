@@ -555,19 +555,19 @@ msgid "EVENT_ANNOUNCE_DRAFT"
 msgstr "Windschattenphase - enges Feld, Tempo zieht an!"
 
 msgid "EVENT_PRE_STABLE_TONIC_TITLE"
-msgstr "Vor dem Rennen: Stall-Tonic"
+msgstr "Stall-Tonic"
 
 msgid "EVENT_PRE_STABLE_TONIC_DESC"
 msgstr "Leichter Speed-/Kurvenbonus für deine Assel im nächsten Rennen."
 
 msgid "EVENT_PRE_ODDS_DRIFT_TITLE"
-msgstr "Vor dem Rennen: Quoten-Drift"
+msgstr "Quoten-Drift"
 
 msgid "EVENT_PRE_ODDS_DRIFT_DESC"
 msgstr "Wettmarkt driftet: leicht bessere Quoten, dafür mehr Varianz."
 
 msgid "EVENT_PRE_CROWDED_TRACK_TITLE"
-msgstr "Vor dem Rennen: Überfüllte Bahn"
+msgstr "Überfüllte Bahn"
 
 msgid "EVENT_PRE_CROWDED_TRACK_DESC"
 msgstr "Mehr Mid-Race-Events, dafür Bonusmünzen auf Auszahlungen."
@@ -1003,7 +1003,7 @@ msgid "UI_RACE_STATUS_RUNNING"
 msgstr "Rennen läuft"
 
 msgid "UI_RACE_LOG_EMPTY"
-msgstr "Noch keine Renn-Events."
+msgstr ""
 
 msgid "UI_RACE_EVENT_WIN"
 msgstr "Starkes Finish."
@@ -1180,7 +1180,7 @@ msgid "UI_RACE_STATUS_LIVE"
 msgstr "Live · Platz %d"
 
 msgid "UI_RACE_EVENT_KIND"
-msgstr "Event: %s"
+msgstr "%s"
 
 msgid "UI_RACE_SETUP_FAILED"
 msgstr "Rennsetup fehlgeschlagen."
@@ -1324,7 +1324,7 @@ msgid "UI_RACE_OFFER_SELECT_TITLE"
 msgstr "Welches Rennen als Nächstes?"
 
 msgid "UI_RACE_OFFER_SELECT_HINT"
-msgstr "Andere Strecken, Preisgelder und Kniffe — such dir das Meeting aus."
+msgstr "Meeting wählen."
 
 msgid "UI_RACE_OFFER_CONFIRM"
 msgstr "Dieses Rennen fahren"
@@ -1660,7 +1660,7 @@ msgid "RACE_TAG_HUMID_MILD"
 msgstr "Ausgewogene Feuchte"
 
 msgid "UI_PRE_RACE_PARTICIPANTS_ROSTER"
-msgstr "Startaufstellung — Assel antippen"
+msgstr "Startaufstellung"
 
 msgid "UI_PRE_RACE_BET_HEADER"
 msgstr "Deine Wetten"
@@ -1768,7 +1768,7 @@ msgid "RUN_CHIP_STABLE"
 msgstr "Stall-Bonus"
 
 msgid "RUN_CHIP_EVENT_TAIL"
-msgstr "Event-Nachwehen"
+msgstr "Nachlauf"
 
 msgid "UI_RACE_LANE_PANEL_PLACEHOLDER"
 msgstr "Hier landet später Lane-Chrome (Polish)."
@@ -1849,7 +1849,7 @@ msgid "EVENT_REASON_POST_TERRANIUM_CATCHUP"
 msgstr "Ventil-Nachzahlung: %d Münzen, dafür +1 Budget-Bonus im nächsten Rennen."
 
 msgid "UI_PRE_RACE_EVENT_STRIP"
-msgstr "Vor dem Start: %s — %s"
+msgstr "%s"
 
 msgid "UI_PRE_RACE_EXTRA_BETS_HEADER"
 msgstr "Zusatzwetten (Meta)"

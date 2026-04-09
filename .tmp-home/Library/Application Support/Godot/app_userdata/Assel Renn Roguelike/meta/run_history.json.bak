@@ -1,15 +1,5 @@
 {
-	"runs": [
-		{
-			"budget_end": 45.0,
-			"events_seen": 3.0,
-			"reason": "shop_meta_test",
-			"run_no": 1.0,
-			"timestamp": "2026-04-08 12:16:23",
-			"tw_earned": 19.0,
-			"won": true
-		}
-	],
+	"runs": [],
 	"schema_version": 1,
-	"updated_at_utc": "2026-04-08 10:16:23"
+	"updated_at_utc": "2026-04-09 09:26:52"
 }

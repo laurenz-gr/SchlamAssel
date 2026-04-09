@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="UiFontRoles" load_steps=4 format=3 uid="uid://ui_font_roles_schlamassel"]
+[gd_resource type="Resource" script_class="UiFontRoles" format=3 uid="uid://cuxkokpadf57d"]
 
-[ext_resource type="Script" path="res://ui/theme/font_roles.gd" id="1_font_roles"]
+[ext_resource type="Script" uid="uid://c3mqsauwlusd8" path="res://ui/theme/font_roles.gd" id="1_font_roles"]
 [ext_resource type="FontFile" uid="uid://nefqrjlcyy5x" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_ui_font"]
 
 [sub_resource type="SystemFont" id="3_reading"]

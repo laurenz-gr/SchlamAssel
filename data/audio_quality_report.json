@@ -1,0 +1,2778 @@
+{
+  "summary": {
+    "generated_at": "2026-04-08T23:26:57.112708+00:00",
+    "scope": "production",
+    "entries": 118,
+    "analyzed_files": 118,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 28,
+    "lufs_note": "LUFS ist hier eine RMS-basierte Näherung (ungated), kein EBU-R128-Meter."
+  },
+  "results": [
+    {
+      "id": "sfx_trait_moisture_feeder_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_moisture_feeder_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_moisture_feeder_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -5.795,
+        "rms_dbfs": -15.895,
+        "lufs_estimate": -16.595,
+        "zero_cross_rate": 2819.048,
+        "crest_db": 10.1,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_moisture_feeder_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_moisture_feeder_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_moisture_feeder_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -6.264,
+        "rms_dbfs": -15.948,
+        "lufs_estimate": -16.648,
+        "zero_cross_rate": 2200.0,
+        "crest_db": 9.684,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_dry_sprinter_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_dry_sprinter_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_dry_sprinter_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -3.741,
+        "rms_dbfs": -18.065,
+        "lufs_estimate": -18.765,
+        "zero_cross_rate": 8859.211,
+        "crest_db": 14.324,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_dry_sprinter_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_dry_sprinter_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_dry_sprinter_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -5.159,
+        "rms_dbfs": -18.11,
+        "lufs_estimate": -18.81,
+        "zero_cross_rate": 8378.947,
+        "crest_db": 12.952,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_pack_tunneler_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_pack_tunneler_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_pack_tunneler_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -5.483,
+        "rms_dbfs": -14.627,
+        "lufs_estimate": -15.327,
+        "zero_cross_rate": 1596.053,
+        "crest_db": 9.144,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_pack_tunneler_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_pack_tunneler_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_pack_tunneler_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -5.389,
+        "rms_dbfs": -14.623,
+        "lufs_estimate": -15.323,
+        "zero_cross_rate": 1665.789,
+        "crest_db": 9.234,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_heat_dodger_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_heat_dodger_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_heat_dodger_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -5.469,
+        "rms_dbfs": -14.587,
+        "lufs_estimate": -15.287,
+        "zero_cross_rate": 1754.762,
+        "crest_db": 9.118,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_heat_dodger_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_heat_dodger_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_heat_dodger_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -6.431,
+        "rms_dbfs": -14.918,
+        "lufs_estimate": -15.618,
+        "zero_cross_rate": 750.0,
+        "crest_db": 8.487,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_chaos_junkie_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_chaos_junkie_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_chaos_junkie_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -4.661,
+        "rms_dbfs": -16.323,
+        "lufs_estimate": -17.023,
+        "zero_cross_rate": 18060.526,
+        "crest_db": 11.662,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_chaos_junkie_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_chaos_junkie_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_chaos_junkie_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -2.959,
+        "rms_dbfs": -14.87,
+        "lufs_estimate": -15.57,
+        "zero_cross_rate": 18481.579,
+        "crest_db": 11.911,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_late_bloomer_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_late_bloomer_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_late_bloomer_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -6.427,
+        "rms_dbfs": -14.908,
+        "lufs_estimate": -15.608,
+        "zero_cross_rate": 750.0,
+        "crest_db": 8.481,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_late_bloomer_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_late_bloomer_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_late_bloomer_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -5.606,
+        "rms_dbfs": -14.547,
+        "lufs_estimate": -15.247,
+        "zero_cross_rate": 1747.619,
+        "crest_db": 8.941,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_gate_burster_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_gate_burster_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_gate_burster_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -6.273,
+        "rms_dbfs": -14.733,
+        "lufs_estimate": -15.433,
+        "zero_cross_rate": 1159.524,
+        "crest_db": 8.461,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_gate_burster_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_gate_burster_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_gate_burster_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -6.554,
+        "rms_dbfs": -14.901,
+        "lufs_estimate": -15.601,
+        "zero_cross_rate": 707.143,
+        "crest_db": 8.347,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_mold_scout_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_mold_scout_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_mold_scout_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -6.942,
+        "rms_dbfs": -16.192,
+        "lufs_estimate": -16.892,
+        "zero_cross_rate": 1668.421,
+        "crest_db": 9.25,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_mold_scout_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_mold_scout_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_mold_scout_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -4.468,
+        "rms_dbfs": -16.018,
+        "lufs_estimate": -16.718,
+        "zero_cross_rate": 2935.526,
+        "crest_db": 11.55,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_betting_muse_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_betting_muse_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_betting_muse_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -2.361,
+        "rms_dbfs": -9.546,
+        "lufs_estimate": -10.246,
+        "zero_cross_rate": 1976.316,
+        "crest_db": 7.184,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.2 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_trait_betting_muse_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_betting_muse_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_betting_muse_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -2.419,
+        "rms_dbfs": -9.71,
+        "lufs_estimate": -10.41,
+        "zero_cross_rate": 1786.842,
+        "crest_db": 7.291,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.4 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_trait_underdog_aura_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_underdog_aura_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_underdog_aura_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -5.375,
+        "rms_dbfs": -15.107,
+        "lufs_estimate": -15.807,
+        "zero_cross_rate": 1376.316,
+        "crest_db": 9.732,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_underdog_aura_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_underdog_aura_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_underdog_aura_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -4.433,
+        "rms_dbfs": -15.013,
+        "lufs_estimate": -15.713,
+        "zero_cross_rate": 1928.947,
+        "crest_db": 10.58,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_terrarium_native_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_terrarium_native_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_terrarium_native_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -6.289,
+        "rms_dbfs": -14.861,
+        "lufs_estimate": -15.561,
+        "zero_cross_rate": 821.053,
+        "crest_db": 8.572,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_terrarium_native_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_terrarium_native_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_terrarium_native_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.76,
+        "peak_dbfs": -5.048,
+        "rms_dbfs": -14.663,
+        "lufs_estimate": -15.363,
+        "zero_cross_rate": 1484.211,
+        "crest_db": 9.615,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_bait_sniper_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_bait_sniper_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_bait_sniper_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -5.614,
+        "rms_dbfs": -18.767,
+        "lufs_estimate": -19.467,
+        "zero_cross_rate": 4402.381,
+        "crest_db": 13.153,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trait_bait_sniper_01",
+      "category": "sfx_race",
+      "filename": "sfx_trait_bait_sniper_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_trait_bait_sniper_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -4.506,
+        "rms_dbfs": -18.388,
+        "lufs_estimate": -19.088,
+        "zero_cross_rate": 6657.143,
+        "crest_db": 13.882,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_relic_condensation_jar_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_condensation_jar_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_condensation_jar_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -6.491,
+        "rms_dbfs": -15.692,
+        "lufs_estimate": -16.392,
+        "zero_cross_rate": 1450.0,
+        "crest_db": 9.201,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_relic_condensation_jar_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_condensation_jar_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_condensation_jar_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -5.754,
+        "rms_dbfs": -15.658,
+        "lufs_estimate": -16.358,
+        "zero_cross_rate": 1759.524,
+        "crest_db": 9.903,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_relic_bookmaker_ledger_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_bookmaker_ledger_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_bookmaker_ledger_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -4.7,
+        "rms_dbfs": -17.647,
+        "lufs_estimate": -18.347,
+        "zero_cross_rate": 8344.898,
+        "crest_db": 12.947,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_relic_bookmaker_ledger_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_bookmaker_ledger_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_bookmaker_ledger_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -4.299,
+        "rms_dbfs": -17.792,
+        "lufs_estimate": -18.492,
+        "zero_cross_rate": 7234.694,
+        "crest_db": 13.494,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_relic_illegal_heat_coil_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_illegal_heat_coil_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_illegal_heat_coil_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -3.207,
+        "rms_dbfs": -15.013,
+        "lufs_estimate": -15.713,
+        "zero_cross_rate": 17625.51,
+        "crest_db": 11.806,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_relic_illegal_heat_coil_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_illegal_heat_coil_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_illegal_heat_coil_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -4.982,
+        "rms_dbfs": -18.156,
+        "lufs_estimate": -18.856,
+        "zero_cross_rate": 16969.388,
+        "crest_db": 13.174,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_relic_terrarium_map_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_terrarium_map_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_terrarium_map_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.134,
+        "rms_dbfs": -9.382,
+        "lufs_estimate": -10.082,
+        "zero_cross_rate": 1944.898,
+        "crest_db": 7.248,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.1 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_terrarium_map_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_terrarium_map_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_terrarium_map_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.23,
+        "rms_dbfs": -9.469,
+        "lufs_estimate": -10.169,
+        "zero_cross_rate": 1772.449,
+        "crest_db": 7.24,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.2 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_bait_forceps_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_bait_forceps_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_bait_forceps_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -1.808,
+        "rms_dbfs": -9.333,
+        "lufs_estimate": -10.033,
+        "zero_cross_rate": 2075.51,
+        "crest_db": 7.526,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.0 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_bait_forceps_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_bait_forceps_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_bait_forceps_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.242,
+        "rms_dbfs": -9.709,
+        "lufs_estimate": -10.409,
+        "zero_cross_rate": 1623.469,
+        "crest_db": 7.467,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.4 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_signal_lamp_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_signal_lamp_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_signal_lamp_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.113,
+        "rms_dbfs": -9.418,
+        "lufs_estimate": -10.118,
+        "zero_cross_rate": 1868.367,
+        "crest_db": 7.305,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.1 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_signal_lamp_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_signal_lamp_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_signal_lamp_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.167,
+        "rms_dbfs": -9.555,
+        "lufs_estimate": -10.255,
+        "zero_cross_rate": 1685.714,
+        "crest_db": 7.388,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.3 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_split_brain_coach_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_split_brain_coach_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_split_brain_coach_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.168,
+        "rms_dbfs": -9.555,
+        "lufs_estimate": -10.255,
+        "zero_cross_rate": 1685.714,
+        "crest_db": 7.388,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.3 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_split_brain_coach_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_split_brain_coach_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_split_brain_coach_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.119,
+        "rms_dbfs": -9.456,
+        "lufs_estimate": -10.156,
+        "zero_cross_rate": 1794.898,
+        "crest_db": 7.337,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.2 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_odds_magnet_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_odds_magnet_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_odds_magnet_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.039,
+        "rms_dbfs": -9.335,
+        "lufs_estimate": -10.035,
+        "zero_cross_rate": 2071.429,
+        "crest_db": 7.296,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.0 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_odds_magnet_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_odds_magnet_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_odds_magnet_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -2.171,
+        "rms_dbfs": -9.484,
+        "lufs_estimate": -10.184,
+        "zero_cross_rate": 1744.898,
+        "crest_db": 7.313,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.2 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_safebox_larva_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_safebox_larva_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_safebox_larva_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -1.681,
+        "rms_dbfs": -9.3,
+        "lufs_estimate": -10.0,
+        "zero_cross_rate": 2210.204,
+        "crest_db": 7.619,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.0 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_relic_safebox_larva_01",
+      "category": "sfx_ui",
+      "filename": "sfx_relic_safebox_larva_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_relic_safebox_larva_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -1.451,
+        "rms_dbfs": -9.282,
+        "lufs_estimate": -9.982,
+        "zero_cross_rate": 2275.51,
+        "crest_db": 7.831,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.0 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_event_bookmaker_inspection_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_bookmaker_inspection_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_bookmaker_inspection_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -6.891,
+        "rms_dbfs": -19.618,
+        "lufs_estimate": -20.318,
+        "zero_cross_rate": 13921.429,
+        "crest_db": 12.727,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_bookmaker_inspection_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_bookmaker_inspection_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_bookmaker_inspection_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -6.492,
+        "rms_dbfs": -18.634,
+        "lufs_estimate": -19.334,
+        "zero_cross_rate": 13965.306,
+        "crest_db": 12.142,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_bookmaker_inspection_01",
+      "category": "stings",
+      "filename": "sting_event_bookmaker_inspection_01.wav",
+      "path": "godot/assets_audio/stings/sting_event_bookmaker_inspection_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.725,
+        "rms_dbfs": -13.374,
+        "lufs_estimate": -14.074,
+        "zero_cross_rate": 1144.545,
+        "crest_db": 8.649,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_bookmaker_inspection_01",
+      "category": "stings",
+      "filename": "sting_event_bookmaker_inspection_02.wav",
+      "path": "godot/assets_audio/stings/sting_event_bookmaker_inspection_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.593,
+        "rms_dbfs": -13.703,
+        "lufs_estimate": -14.403,
+        "zero_cross_rate": 620.455,
+        "crest_db": 8.11,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_power_outage_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_power_outage_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_power_outage_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -1.619,
+        "rms_dbfs": -8.941,
+        "lufs_estimate": -9.641,
+        "zero_cross_rate": 1391.837,
+        "crest_db": 7.322,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-9.6 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_event_power_outage_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_power_outage_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_power_outage_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -1.176,
+        "rms_dbfs": -8.816,
+        "lufs_estimate": -9.516,
+        "zero_cross_rate": 1697.959,
+        "crest_db": 7.64,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-9.5 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sting_event_power_outage_01",
+      "category": "stings",
+      "filename": "sting_event_power_outage_01.wav",
+      "path": "godot/assets_audio/stings/sting_event_power_outage_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -7.067,
+        "rms_dbfs": -20.736,
+        "lufs_estimate": -21.436,
+        "zero_cross_rate": 13081.364,
+        "crest_db": 13.67,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_power_outage_01",
+      "category": "stings",
+      "filename": "sting_event_power_outage_02.wav",
+      "path": "godot/assets_audio/stings/sting_event_power_outage_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -7.308,
+        "rms_dbfs": -20.061,
+        "lufs_estimate": -20.761,
+        "zero_cross_rate": 13444.091,
+        "crest_db": 12.753,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_feeder_spill_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_feeder_spill_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_feeder_spill_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -8.43,
+        "rms_dbfs": -20.417,
+        "lufs_estimate": -21.117,
+        "zero_cross_rate": 13604.082,
+        "crest_db": 11.987,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_feeder_spill_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_feeder_spill_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_feeder_spill_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -6.686,
+        "rms_dbfs": -19.764,
+        "lufs_estimate": -20.464,
+        "zero_cross_rate": 13763.265,
+        "crest_db": 13.078,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_feeder_spill_01",
+      "category": "stings",
+      "filename": "sting_event_feeder_spill_01.wav",
+      "path": "godot/assets_audio/stings/sting_event_feeder_spill_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.55,
+        "peak_dbfs": -4.758,
+        "rms_dbfs": -15.638,
+        "lufs_estimate": -16.338,
+        "zero_cross_rate": 17225.455,
+        "crest_db": 10.879,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_feeder_spill_01",
+      "category": "stings",
+      "filename": "sting_event_feeder_spill_02.wav",
+      "path": "godot/assets_audio/stings/sting_event_feeder_spill_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.55,
+        "peak_dbfs": -7.169,
+        "rms_dbfs": -18.479,
+        "lufs_estimate": -19.179,
+        "zero_cross_rate": 16260.0,
+        "crest_db": 11.31,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_humidity_burst_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_humidity_burst_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_humidity_burst_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -6.534,
+        "rms_dbfs": -20.775,
+        "lufs_estimate": -21.475,
+        "zero_cross_rate": 13652.381,
+        "crest_db": 14.242,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_humidity_burst_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_humidity_burst_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_humidity_burst_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -7.921,
+        "rms_dbfs": -20.125,
+        "lufs_estimate": -20.825,
+        "zero_cross_rate": 13754.762,
+        "crest_db": 12.205,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_humidity_burst_01",
+      "category": "stings",
+      "filename": "sting_event_humidity_burst_01.wav",
+      "path": "godot/assets_audio/stings/sting_event_humidity_burst_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.55,
+        "peak_dbfs": -4.663,
+        "rms_dbfs": -17.408,
+        "lufs_estimate": -18.108,
+        "zero_cross_rate": 7721.818,
+        "crest_db": 12.745,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_humidity_burst_01",
+      "category": "stings",
+      "filename": "sting_event_humidity_burst_02.wav",
+      "path": "godot/assets_audio/stings/sting_event_humidity_burst_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.55,
+        "peak_dbfs": -5.364,
+        "rms_dbfs": -17.276,
+        "lufs_estimate": -17.976,
+        "zero_cross_rate": 8527.273,
+        "crest_db": 11.911,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_rival_sabotage_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_rival_sabotage_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_rival_sabotage_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -6.469,
+        "rms_dbfs": -18.511,
+        "lufs_estimate": -19.211,
+        "zero_cross_rate": 15663.265,
+        "crest_db": 12.042,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_rival_sabotage_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_rival_sabotage_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_rival_sabotage_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -4.755,
+        "rms_dbfs": -16.073,
+        "lufs_estimate": -16.773,
+        "zero_cross_rate": 16401.02,
+        "crest_db": 11.318,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_rival_sabotage_01",
+      "category": "stings",
+      "filename": "sting_event_rival_sabotage_01.wav",
+      "path": "godot/assets_audio/stings/sting_event_rival_sabotage_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.55,
+        "peak_dbfs": -6.664,
+        "rms_dbfs": -18.455,
+        "lufs_estimate": -19.155,
+        "zero_cross_rate": 16394.545,
+        "crest_db": 11.792,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_rival_sabotage_01",
+      "category": "stings",
+      "filename": "sting_event_rival_sabotage_02.wav",
+      "path": "godot/assets_audio/stings/sting_event_rival_sabotage_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.55,
+        "peak_dbfs": -6.642,
+        "rms_dbfs": -17.866,
+        "lufs_estimate": -18.566,
+        "zero_cross_rate": 16601.818,
+        "crest_db": 11.223,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_sponsor_dare_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_sponsor_dare_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_sponsor_dare_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -6.74,
+        "rms_dbfs": -18.177,
+        "lufs_estimate": -18.877,
+        "zero_cross_rate": 14224.49,
+        "crest_db": 11.438,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_sponsor_dare_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_sponsor_dare_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_sponsor_dare_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -8.026,
+        "rms_dbfs": -20.15,
+        "lufs_estimate": -20.85,
+        "zero_cross_rate": 13654.082,
+        "crest_db": 12.124,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_sponsor_dare_01",
+      "category": "stings",
+      "filename": "sting_event_sponsor_dare_01.wav",
+      "path": "godot/assets_audio/stings/sting_event_sponsor_dare_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.266,
+        "rms_dbfs": -13.495,
+        "lufs_estimate": -14.195,
+        "zero_cross_rate": 781.364,
+        "crest_db": 8.229,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_sponsor_dare_01",
+      "category": "stings",
+      "filename": "sting_event_sponsor_dare_02.wav",
+      "path": "godot/assets_audio/stings/sting_event_sponsor_dare_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.151,
+        "rms_dbfs": -13.428,
+        "lufs_estimate": -14.128,
+        "zero_cross_rate": 930.909,
+        "crest_db": 8.276,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_illegal_mod_deal_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_illegal_mod_deal_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_illegal_mod_deal_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -5.231,
+        "rms_dbfs": -16.329,
+        "lufs_estimate": -17.029,
+        "zero_cross_rate": 18189.796,
+        "crest_db": 11.098,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_illegal_mod_deal_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_illegal_mod_deal_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_illegal_mod_deal_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -5.284,
+        "rms_dbfs": -16.371,
+        "lufs_estimate": -17.071,
+        "zero_cross_rate": 18179.592,
+        "crest_db": 11.087,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_illegal_mod_deal_01",
+      "category": "stings",
+      "filename": "sting_event_illegal_mod_deal_01.wav",
+      "path": "godot/assets_audio/stings/sting_event_illegal_mod_deal_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.661,
+        "rms_dbfs": -17.275,
+        "lufs_estimate": -17.975,
+        "zero_cross_rate": 16762.727,
+        "crest_db": 11.614,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_illegal_mod_deal_01",
+      "category": "stings",
+      "filename": "sting_event_illegal_mod_deal_02.wav",
+      "path": "godot/assets_audio/stings/sting_event_illegal_mod_deal_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.932,
+        "rms_dbfs": -16.966,
+        "lufs_estimate": -17.666,
+        "zero_cross_rate": 16782.727,
+        "crest_db": 12.035,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_fan_riot_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_fan_riot_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_fan_riot_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -5.029,
+        "rms_dbfs": -17.606,
+        "lufs_estimate": -18.306,
+        "zero_cross_rate": 14328.571,
+        "crest_db": 12.577,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_event_fan_riot_01",
+      "category": "sfx_race",
+      "filename": "sfx_event_fan_riot_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_event_fan_riot_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.98,
+        "peak_dbfs": -7.387,
+        "rms_dbfs": -19.393,
+        "lufs_estimate": -20.093,
+        "zero_cross_rate": 13734.694,
+        "crest_db": 12.006,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_fan_riot_01",
+      "category": "stings",
+      "filename": "sting_event_fan_riot_01.wav",
+      "path": "godot/assets_audio/stings/sting_event_fan_riot_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.301,
+        "rms_dbfs": -16.516,
+        "lufs_estimate": -17.216,
+        "zero_cross_rate": 16990.0,
+        "crest_db": 12.215,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_event_fan_riot_01",
+      "category": "stings",
+      "filename": "sting_event_fan_riot_02.wav",
+      "path": "godot/assets_audio/stings/sting_event_fan_riot_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -6.809,
+        "rms_dbfs": -18.13,
+        "lufs_estimate": -18.83,
+        "zero_cross_rate": 16497.727,
+        "crest_db": 11.321,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trackmod_wet_pockets_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_wet_pockets_01.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_wet_pockets_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.1,
+        "peak_dbfs": -6.115,
+        "rms_dbfs": -16.278,
+        "lufs_estimate": -16.978,
+        "zero_cross_rate": 2628.182,
+        "crest_db": 10.162,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trackmod_wet_pockets_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_wet_pockets_02.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_wet_pockets_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.1,
+        "peak_dbfs": -6.989,
+        "rms_dbfs": -16.477,
+        "lufs_estimate": -17.177,
+        "zero_cross_rate": 1625.455,
+        "crest_db": 9.488,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trackmod_dust_lanes_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_dust_lanes_01.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_dust_lanes_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.1,
+        "peak_dbfs": -4.456,
+        "rms_dbfs": -18.844,
+        "lufs_estimate": -19.544,
+        "zero_cross_rate": 9336.364,
+        "crest_db": 14.388,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trackmod_dust_lanes_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_dust_lanes_02.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_dust_lanes_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.1,
+        "peak_dbfs": -5.135,
+        "rms_dbfs": -19.034,
+        "lufs_estimate": -19.734,
+        "zero_cross_rate": 7749.091,
+        "crest_db": 13.898,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trackmod_lamp_hotspots_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_lamp_hotspots_01.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_lamp_hotspots_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.1,
+        "peak_dbfs": -5.341,
+        "rms_dbfs": -15.782,
+        "lufs_estimate": -16.482,
+        "zero_cross_rate": 1393.636,
+        "crest_db": 10.441,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trackmod_lamp_hotspots_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_lamp_hotspots_02.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_lamp_hotspots_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.1,
+        "peak_dbfs": -3.61,
+        "rms_dbfs": -15.562,
+        "lufs_estimate": -16.262,
+        "zero_cross_rate": 2222.727,
+        "crest_db": 11.951,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trackmod_bait_checkpoints_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_bait_checkpoints_01.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_bait_checkpoints_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.1,
+        "peak_dbfs": -2.762,
+        "rms_dbfs": -10.005,
+        "lufs_estimate": -10.705,
+        "zero_cross_rate": 1712.727,
+        "crest_db": 7.243,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.7 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_trackmod_bait_checkpoints_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_bait_checkpoints_02.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_bait_checkpoints_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.1,
+        "peak_dbfs": -3.018,
+        "rms_dbfs": -10.503,
+        "lufs_estimate": -11.203,
+        "zero_cross_rate": 1491.818,
+        "crest_db": 7.485,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-11.2 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_trackmod_toy_tunnels_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_toy_tunnels_01.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_toy_tunnels_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -5.885,
+        "rms_dbfs": -15.747,
+        "lufs_estimate": -16.447,
+        "zero_cross_rate": 1128.571,
+        "crest_db": 9.862,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_trackmod_toy_tunnels_01",
+      "category": "sfx_ambience",
+      "filename": "sfx_trackmod_toy_tunnels_02.wav",
+      "path": "godot/assets_audio/sfx/ambience/sfx_trackmod_toy_tunnels_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -6.068,
+        "rms_dbfs": -15.831,
+        "lufs_estimate": -16.531,
+        "zero_cross_rate": 995.238,
+        "crest_db": 9.762,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_bet_top2_01",
+      "category": "sfx_ui",
+      "filename": "sfx_bet_top2_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_bet_top2_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.62,
+        "peak_dbfs": -2.368,
+        "rms_dbfs": -9.343,
+        "lufs_estimate": -10.043,
+        "zero_cross_rate": 1524.194,
+        "crest_db": 6.975,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.0 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_bet_top2_01",
+      "category": "sfx_ui",
+      "filename": "sfx_bet_top2_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_bet_top2_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.62,
+        "peak_dbfs": -2.213,
+        "rms_dbfs": -9.081,
+        "lufs_estimate": -9.781,
+        "zero_cross_rate": 1722.581,
+        "crest_db": 6.869,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-9.8 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_bet_underdog_win_01",
+      "category": "sfx_ui",
+      "filename": "sfx_bet_underdog_win_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_bet_underdog_win_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -2.303,
+        "rms_dbfs": -9.371,
+        "lufs_estimate": -10.071,
+        "zero_cross_rate": 1871.429,
+        "crest_db": 7.068,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.1 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_bet_underdog_win_01",
+      "category": "sfx_ui",
+      "filename": "sfx_bet_underdog_win_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_bet_underdog_win_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.42,
+        "peak_dbfs": -2.223,
+        "rms_dbfs": -9.291,
+        "lufs_estimate": -9.991,
+        "zero_cross_rate": 1978.571,
+        "crest_db": 7.068,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.0 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_bet_split_checkpoint_01",
+      "category": "sfx_ui",
+      "filename": "sfx_bet_split_checkpoint_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_bet_split_checkpoint_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.62,
+        "peak_dbfs": -2.414,
+        "rms_dbfs": -9.557,
+        "lufs_estimate": -10.257,
+        "zero_cross_rate": 1817.742,
+        "crest_db": 7.143,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.3 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_bet_split_checkpoint_01",
+      "category": "sfx_ui",
+      "filename": "sfx_bet_split_checkpoint_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_bet_split_checkpoint_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.62,
+        "peak_dbfs": -2.447,
+        "rms_dbfs": -9.581,
+        "lufs_estimate": -10.281,
+        "zero_cross_rate": 1808.065,
+        "crest_db": 7.135,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.3 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_bet_trigger_event_01",
+      "category": "sfx_ui",
+      "filename": "sfx_bet_trigger_event_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_bet_trigger_event_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.62,
+        "peak_dbfs": -2.199,
+        "rms_dbfs": -9.269,
+        "lufs_estimate": -9.969,
+        "zero_cross_rate": 2182.258,
+        "crest_db": 7.07,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.0 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_bet_trigger_event_01",
+      "category": "sfx_ui",
+      "filename": "sfx_bet_trigger_event_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_bet_trigger_event_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 0.62,
+        "peak_dbfs": -2.334,
+        "rms_dbfs": -9.333,
+        "lufs_estimate": -10.033,
+        "zero_cross_rate": 2032.258,
+        "crest_db": 6.999,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-10.0 > -12.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_special_elite_risk_cup_01",
+      "category": "sfx_race",
+      "filename": "sfx_special_elite_risk_cup_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_special_elite_risk_cup_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.4,
+        "peak_dbfs": -5.755,
+        "rms_dbfs": -18.63,
+        "lufs_estimate": -19.33,
+        "zero_cross_rate": 12848.78,
+        "crest_db": 12.875,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_special_elite_risk_cup_01",
+      "category": "sfx_race",
+      "filename": "sfx_special_elite_risk_cup_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_special_elite_risk_cup_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.4,
+        "peak_dbfs": -7.149,
+        "rms_dbfs": -20.465,
+        "lufs_estimate": -21.165,
+        "zero_cross_rate": 11155.181,
+        "crest_db": 13.316,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_special_elite_risk_cup_01",
+      "category": "stings",
+      "filename": "sting_special_elite_risk_cup_01.wav",
+      "path": "godot/assets_audio/stings/sting_special_elite_risk_cup_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.705,
+        "rms_dbfs": -13.48,
+        "lufs_estimate": -14.18,
+        "zero_cross_rate": 1210.0,
+        "crest_db": 8.775,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_special_elite_risk_cup_01",
+      "category": "stings",
+      "filename": "sting_special_elite_risk_cup_02.wav",
+      "path": "godot/assets_audio/stings/sting_special_elite_risk_cup_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.517,
+        "rms_dbfs": -13.447,
+        "lufs_estimate": -14.147,
+        "zero_cross_rate": 1447.273,
+        "crest_db": 8.93,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_special_blackout_sprint_01",
+      "category": "sfx_race",
+      "filename": "sfx_special_blackout_sprint_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_special_blackout_sprint_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.4,
+        "peak_dbfs": -5.714,
+        "rms_dbfs": -18.115,
+        "lufs_estimate": -18.815,
+        "zero_cross_rate": 13660.936,
+        "crest_db": 12.4,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_special_blackout_sprint_01",
+      "category": "sfx_race",
+      "filename": "sfx_special_blackout_sprint_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_special_blackout_sprint_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.4,
+        "peak_dbfs": -5.766,
+        "rms_dbfs": -18.758,
+        "lufs_estimate": -19.458,
+        "zero_cross_rate": 13265.929,
+        "crest_db": 12.992,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_special_blackout_sprint_01",
+      "category": "stings",
+      "filename": "sting_special_blackout_sprint_01.wav",
+      "path": "godot/assets_audio/stings/sting_special_blackout_sprint_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.431,
+        "rms_dbfs": -17.833,
+        "lufs_estimate": -18.533,
+        "zero_cross_rate": 16693.182,
+        "crest_db": 12.401,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_special_blackout_sprint_01",
+      "category": "stings",
+      "filename": "sting_special_blackout_sprint_02.wav",
+      "path": "godot/assets_audio/stings/sting_special_blackout_sprint_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.359,
+        "rms_dbfs": -16.452,
+        "lufs_estimate": -17.152,
+        "zero_cross_rate": 17123.636,
+        "crest_db": 12.092,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_special_feeder_frenzy_01",
+      "category": "sfx_race",
+      "filename": "sfx_special_feeder_frenzy_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_special_feeder_frenzy_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.4,
+        "peak_dbfs": -6.587,
+        "rms_dbfs": -19.413,
+        "lufs_estimate": -20.113,
+        "zero_cross_rate": 13014.497,
+        "crest_db": 12.827,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_special_feeder_frenzy_01",
+      "category": "sfx_race",
+      "filename": "sfx_special_feeder_frenzy_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_special_feeder_frenzy_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.4,
+        "peak_dbfs": -5.325,
+        "rms_dbfs": -18.224,
+        "lufs_estimate": -18.924,
+        "zero_cross_rate": 13247.357,
+        "crest_db": 12.899,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_special_feeder_frenzy_01",
+      "category": "stings",
+      "filename": "sting_special_feeder_frenzy_01.wav",
+      "path": "godot/assets_audio/stings/sting_special_feeder_frenzy_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.748,
+        "rms_dbfs": -13.383,
+        "lufs_estimate": -14.083,
+        "zero_cross_rate": 1090.909,
+        "crest_db": 8.635,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_special_feeder_frenzy_01",
+      "category": "stings",
+      "filename": "sting_special_feeder_frenzy_02.wav",
+      "path": "godot/assets_audio/stings/sting_special_feeder_frenzy_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.448,
+        "rms_dbfs": -13.601,
+        "lufs_estimate": -14.301,
+        "zero_cross_rate": 671.818,
+        "crest_db": 8.153,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_special_terrarium_gauntlet_01",
+      "category": "sfx_race",
+      "filename": "sfx_special_terrarium_gauntlet_01.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_special_terrarium_gauntlet_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.4,
+        "peak_dbfs": -6.569,
+        "rms_dbfs": -20.143,
+        "lufs_estimate": -20.843,
+        "zero_cross_rate": 11460.9,
+        "crest_db": 13.574,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_special_terrarium_gauntlet_01",
+      "category": "sfx_race",
+      "filename": "sfx_special_terrarium_gauntlet_02.wav",
+      "path": "godot/assets_audio/sfx/race/sfx_special_terrarium_gauntlet_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.4,
+        "peak_dbfs": -5.779,
+        "rms_dbfs": -19.036,
+        "lufs_estimate": -19.736,
+        "zero_cross_rate": 12638.062,
+        "crest_db": 13.258,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_special_terrarium_gauntlet_01",
+      "category": "stings",
+      "filename": "sting_special_terrarium_gauntlet_01.wav",
+      "path": "godot/assets_audio/stings/sting_special_terrarium_gauntlet_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.899,
+        "rms_dbfs": -13.54,
+        "lufs_estimate": -14.24,
+        "zero_cross_rate": 972.727,
+        "crest_db": 8.642,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_special_terrarium_gauntlet_01",
+      "category": "stings",
+      "filename": "sting_special_terrarium_gauntlet_02.wav",
+      "path": "godot/assets_audio/stings/sting_special_terrarium_gauntlet_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.209,
+        "rms_dbfs": -13.561,
+        "lufs_estimate": -14.261,
+        "zero_cross_rate": 908.182,
+        "crest_db": 8.352,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "music_special_terrarium_gauntlet_loop",
+      "category": "music",
+      "filename": "music_special_terrarium_gauntlet_loop.wav",
+      "path": "godot/assets_audio/music/music_special_terrarium_gauntlet_loop.wav",
+      "loop_expected": true,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 30.0,
+        "peak_dbfs": -4.209,
+        "rms_dbfs": -11.631,
+        "lufs_estimate": -12.331,
+        "zero_cross_rate": 770.567,
+        "crest_db": 7.421,
+        "seam_cut_jump": 3.1e-05,
+        "seam_slope_jump": 0.0
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-12.3 > -14.0)."
+        }
+      ]
+    },
+    {
+      "id": "music_special_terrarium_gauntlet_loop",
+      "category": "music",
+      "filename": "music_special_terrarium_gauntlet_loop_alt.wav",
+      "path": "godot/assets_audio/music/music_special_terrarium_gauntlet_loop_alt.wav",
+      "loop_expected": true,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 30.0,
+        "peak_dbfs": -4.905,
+        "rms_dbfs": -11.86,
+        "lufs_estimate": -12.56,
+        "zero_cross_rate": 661.133,
+        "crest_db": 6.955,
+        "seam_cut_jump": 3.1e-05,
+        "seam_slope_jump": 0.0
+      },
+      "flags": [
+        {
+          "severity": "info",
+          "code": "lufs_high",
+          "message": "LUFS-Proxy über Ziel (-12.6 > -14.0)."
+        }
+      ]
+    },
+    {
+      "id": "sfx_meta_escalation_pressure_01",
+      "category": "sfx_ui",
+      "filename": "sfx_meta_escalation_pressure_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_meta_escalation_pressure_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.25,
+        "peak_dbfs": -5.766,
+        "rms_dbfs": -13.831,
+        "lufs_estimate": -14.531,
+        "zero_cross_rate": 591.2,
+        "crest_db": 8.065,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_meta_escalation_pressure_01",
+      "category": "sfx_ui",
+      "filename": "sfx_meta_escalation_pressure_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_meta_escalation_pressure_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.25,
+        "peak_dbfs": -4.49,
+        "rms_dbfs": -13.521,
+        "lufs_estimate": -14.221,
+        "zero_cross_rate": 1239.2,
+        "crest_db": 9.031,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_meta_escalation_pressure_01",
+      "category": "stings",
+      "filename": "sting_meta_escalation_pressure_01.wav",
+      "path": "godot/assets_audio/stings/sting_meta_escalation_pressure_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.622,
+        "rms_dbfs": -13.67,
+        "lufs_estimate": -14.37,
+        "zero_cross_rate": 635.909,
+        "crest_db": 8.048,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_meta_escalation_pressure_01",
+      "category": "stings",
+      "filename": "sting_meta_escalation_pressure_02.wav",
+      "path": "godot/assets_audio/stings/sting_meta_escalation_pressure_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.198,
+        "rms_dbfs": -13.489,
+        "lufs_estimate": -14.189,
+        "zero_cross_rate": 788.182,
+        "crest_db": 8.291,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_meta_moisture_cycle_01",
+      "category": "sfx_ui",
+      "filename": "sfx_meta_moisture_cycle_01.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_meta_moisture_cycle_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.25,
+        "peak_dbfs": -4.853,
+        "rms_dbfs": -15.393,
+        "lufs_estimate": -16.093,
+        "zero_cross_rate": 2284.8,
+        "crest_db": 10.54,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sfx_meta_moisture_cycle_01",
+      "category": "sfx_ui",
+      "filename": "sfx_meta_moisture_cycle_02.wav",
+      "path": "godot/assets_audio/sfx/ui/sfx_meta_moisture_cycle_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 1.25,
+        "peak_dbfs": -5.724,
+        "rms_dbfs": -15.462,
+        "lufs_estimate": -16.162,
+        "zero_cross_rate": 2055.2,
+        "crest_db": 9.739,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_meta_moisture_cycle_01",
+      "category": "stings",
+      "filename": "sting_meta_moisture_cycle_01.wav",
+      "path": "godot/assets_audio/stings/sting_meta_moisture_cycle_01.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -4.883,
+        "rms_dbfs": -15.272,
+        "lufs_estimate": -15.972,
+        "zero_cross_rate": 2061.364,
+        "crest_db": 10.389,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    },
+    {
+      "id": "sting_meta_moisture_cycle_01",
+      "category": "stings",
+      "filename": "sting_meta_moisture_cycle_02.wav",
+      "path": "godot/assets_audio/stings/sting_meta_moisture_cycle_02.wav",
+      "loop_expected": false,
+      "exists": true,
+      "metrics": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_s": 2.2,
+        "peak_dbfs": -5.026,
+        "rms_dbfs": -15.239,
+        "lufs_estimate": -15.939,
+        "zero_cross_rate": 2410.909,
+        "crest_db": 10.213,
+        "seam_cut_jump": null,
+        "seam_slope_jump": null
+      },
+      "flags": []
+    }
+  ]
+}

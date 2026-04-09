@@ -4,10 +4,13 @@ class_name UiShopScreen
 signal purchase_requested(item_id: String, cost: int)
 signal skip_requested()
 
+const _SHOP_SELECT_EVENT_ID := "ui.button.click"
+
 var _offers: Array[UpgradeData] = []
 var _offer_costs: Array[int] = []
 var _selected_offer_index: int = 0
 var _purchase_committing: bool = false
+var _last_preview_sound_index: int = -1
 
 @onready var _header: Control = $SafeArea/Layout/HeaderBar
 @onready var _loadout_flow: HFlowContainer = $SafeArea/Layout/LoadoutRow/LoadoutFlow
@@ -38,6 +41,7 @@ func _ready() -> void:
 
 func present_from_state() -> void:
 	_purchase_committing = false
+	_last_preview_sound_index = -1
 	if _entry_tween != null and _entry_tween.is_valid():
 		_entry_tween.kill()
 		_entry_tween = null
@@ -116,7 +120,8 @@ func _on_reroll_pressed() -> void:
 	if RunState.shop_offer_rerolls_remaining <= 0:
 		return
 	RunState.shop_offer_rerolls_remaining -= 1
-	AudioManager.play_event("shop.upgrade.choose")
+	if AudioManager.has_event(_SHOP_SELECT_EVENT_ID):
+		AudioManager.play_event(_SHOP_SELECT_EVENT_ID, {"volume_db": -14.0})
 	present_from_state()
 
 
@@ -207,11 +212,17 @@ func _selected_offer_cost() -> int:
 	return maxi(0, int(_offer_costs[_selected_offer_index]))
 
 
-func _on_offer_slot_chosen(_payload: Dictionary, index: int) -> void:
+func _on_offer_slot_chosen(arg1: Variant, arg2: Variant = null) -> void:
+	var index := -1
+	if arg1 is int:
+		index = int(arg1)
+	elif arg2 is int:
+		index = int(arg2)
 	if index < 0 or index >= _offers.size():
 		return
 	_selected_offer_index = index
 	_sync_card_selection()
+	_play_offer_preview_audio(index)
 	var slots: Array[Control] = [_relic_card, _reward_card, _offer_card3]
 	if index < slots.size() and slots[index] != null:
 		slots[index].grab_focus()
@@ -270,4 +281,22 @@ func _emit_purchase_if_ready() -> void:
 		return
 	_purchase_committing = true
 	_apply_footer_state()
+	_play_offer_confirm_audio(selected)
 	purchase_requested.emit(selected.resource_path, selected_cost)
+
+
+func _play_offer_preview_audio(index: int) -> void:
+	if index < 0 or index >= _offers.size():
+		return
+	if index == _last_preview_sound_index:
+		return
+	_last_preview_sound_index = index
+	if AudioManager.has_event(_SHOP_SELECT_EVENT_ID):
+		AudioManager.play_event(_SHOP_SELECT_EVENT_ID, {"volume_db": -14.0})
+
+
+func _play_offer_confirm_audio(offer: UpgradeData) -> void:
+	if offer == null:
+		return
+	if AudioManager.has_event("shop.upgrade.choose"):
+		AudioManager.play_event("shop.upgrade.choose", {"volume_db": -10.0})

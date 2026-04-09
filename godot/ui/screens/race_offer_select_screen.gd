@@ -10,6 +10,7 @@ var _entry_tween: Tween
 
 
 func _ready() -> void:
+	_flatten_panel_margins_for_embedded_layout()
 	if _panel.has_signal("race_offer_confirmed"):
 		_panel.connect(
 			"race_offer_confirmed",
@@ -43,3 +44,13 @@ func play_entry_motion() -> void:
 		UiMotion.MS_NORMAL,
 		0
 	)
+
+
+func _flatten_panel_margins_for_embedded_layout() -> void:
+	var margin := _panel.get_node_or_null("Margin")
+	if margin is MarginContainer:
+		var mc := margin as MarginContainer
+		mc.add_theme_constant_override("margin_left", 0)
+		mc.add_theme_constant_override("margin_top", 0)
+		mc.add_theme_constant_override("margin_right", 0)
+		mc.add_theme_constant_override("margin_bottom", 0)

@@ -38,6 +38,7 @@ var _last_emitted_player_rank: int = -1
 var _pan_smooth: float = 0.0
 var _event_flash_tween: Tween
 var _event_callout_tween: Tween
+var _event_callout_styles: Dictionary = {}
 
 
 func _ready() -> void:
@@ -279,6 +280,9 @@ func _reset_event_callout() -> void:
 	_event_callout.visible = false
 	_event_callout.modulate = Color(1, 1, 1, 0)
 	_event_callout.scale = Vector2.ONE
+	if is_instance_valid(_event_callout_label):
+		_event_callout_label.visible = false
+		_event_callout_label.text = ""
 
 
 func _show_event_callout(kind: String) -> void:
@@ -287,7 +291,8 @@ func _show_event_callout(kind: String) -> void:
 	var tex := GameAssetPaths.load_texture(GameAssetPaths.race_event_overlay_path(kind))
 	_event_callout_icon.texture = tex
 	_event_callout_icon.visible = tex != null
-	_event_callout_label.text = _event_callout_label_for(kind)
+	_event_callout_label.text = ""
+	_event_callout_label.visible = false
 	_apply_event_callout_style(kind)
 	_position_event_callout(kind)
 	if _event_callout_tween != null and _event_callout_tween.is_valid():
@@ -343,6 +348,15 @@ func _event_trigger_label(kind: String) -> String:
 
 
 func _apply_event_callout_style(kind: String) -> void:
+	var style := _cached_event_callout_style(kind)
+	_event_callout.add_theme_stylebox_override("panel", style)
+	_event_callout_label.modulate = _event_callout_fg_color(kind)
+
+
+func _cached_event_callout_style(kind: String) -> StyleBoxFlat:
+	var cached: Variant = _event_callout_styles.get(kind, null)
+	if cached is StyleBoxFlat:
+		return cached as StyleBoxFlat
 	var style := StyleBoxFlat.new()
 	style.bg_color = _event_callout_bg_color(kind)
 	style.border_color = Color(0.96, 0.98, 1.0, 0.18)
@@ -352,8 +366,8 @@ func _apply_event_callout_style(kind: String) -> void:
 	style.content_margin_right = 2
 	style.content_margin_top = 1
 	style.content_margin_bottom = 1
-	_event_callout.add_theme_stylebox_override("panel", style)
-	_event_callout_label.modulate = _event_callout_fg_color(kind)
+	_event_callout_styles[kind] = style
+	return style
 
 
 func _event_callout_bg_color(kind: String) -> Color:

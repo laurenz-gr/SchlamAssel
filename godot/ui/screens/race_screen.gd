@@ -44,6 +44,7 @@ var _countdown_race_scene: CanvasItem
 func _ready() -> void:
 	if _legend_title:
 		_legend_title.text = tr("UI_RACE_LEGEND_TITLE")
+	_event_feed.visible = false
 	_footer.call("present", {
 		"primary_key": "UI_ACTION_SIM_RUNNING",
 		"secondary_key": "UI_ACTION_BACK",
@@ -241,20 +242,12 @@ func _bbcode_escape(value: String) -> String:
 func _on_race_announcement(text: String) -> void:
 	if _is_mid_event_announcement_text(text):
 		return
-	_append_styled_line(text, LOG_COLOR_ANNOUNCE)
-	_render_log_entries()
-	_flash_event_feed_on_new_line()
 	race_log_line.emit(text)
 
 
 func _on_race_event_kind(kind: String) -> void:
 	RacePresentation.on_mid_event(kind, _race_scene as CanvasItem)
-	var label := _event_kind_label(kind)
-	var line := tr("UI_RACE_EVENT_KIND") % label
-	_append_styled_line(line, _event_kind_color(kind))
-	_render_log_entries()
 	race_event_kind.emit(kind)
-	race_log_line.emit(line)
 
 
 func _is_mid_event_announcement_text(text: String) -> bool:

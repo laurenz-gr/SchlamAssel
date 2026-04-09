@@ -17,13 +17,16 @@ var _confirm_gate_open: bool = false
 func _ready() -> void:
 	_title.text = tr("UI_RACE_OFFER_SELECT_TITLE")
 	_hint.text = tr("UI_RACE_OFFER_SELECT_HINT")
+	_hint.visible = false
 	_confirm.text = tr("UI_RACE_OFFER_CONFIRM")
 	_confirm.tooltip_text = tr("TOOLTIP_RACE_OFFER_CONFIRM")
 	_confirm.pressed.connect(confirm_selection)
 	_list.tooltip_text = tr("TOOLTIP_RACE_OFFER_LIST")
 	_list.item_selected.connect(_on_select)
 	_list.item_activated.connect(_on_activate)
-	_selected_preview.text = tr("UI_RACE_OFFER_SELECT_HINT")
+	_selected_preview.bbcode_enabled = false
+	_selected_preview.custom_minimum_size = Vector2(0, 42)
+	_selected_preview.text = ""
 
 
 func _format_offer_line(n: Dictionary) -> String:
@@ -109,7 +112,7 @@ func _offer_at(idx: int) -> Dictionary:
 func _on_select(_idx: int) -> void:
 	var offer := _offer_at(_idx)
 	if offer.is_empty():
-		_selected_preview.text = tr("UI_RACE_OFFER_SELECT_HINT")
+		_selected_preview.text = ""
 		return
 	_selected_preview.text = _format_offer_preview(offer)
 
@@ -144,9 +147,4 @@ func _format_offer_preview(offer: Dictionary) -> String:
 		if tres is TrackData:
 			tname = (tres as TrackData).localized_name()
 	var risk := _localized_risk(str(offer.get("risk", "balanced")))
-	var ntype := _localized_type(str(offer.get("type", "race")))
-	var reward_hint := str(offer.get("reward_hint", "")).strip_edges()
-	var details := "[b]%s[/b]\n%s · %s" % [tname, risk, ntype]
-	if not reward_hint.is_empty():
-		details += "\n%s" % reward_hint
-	return details
+	return "%s · %s" % [tname, risk]

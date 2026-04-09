@@ -39,6 +39,12 @@ const ASSEL_PATHS: Array[String] = [
 	"res://data/assels/troepfel_toni.tres",
 ]
 
+const _POST_EVENT_SFX_BY_ID: Dictionary = {
+	"event_feeder_spill": "sfx_event_feeder_spill_01",
+	"event_rival_sabotage": "sfx_event_rival_sabotage_01",
+	"event_illegal_mod_deal": "sfx_event_illegal_mod_deal_01",
+}
+
 @onready var _theme_manager: Node = $ThemeManager
 @onready var _router: Node = $UiRouter
 @onready var _transition_manager: UiTransitionManager = $UiTransitionManager
@@ -250,15 +256,13 @@ func _sync_screen_music(screen_id: StringName) -> void:
 				AudioManager.play_event("music.title.loop", {"volume_db": -8.0})
 		UI_SCREENS.race_offer_select, UI_SCREENS.pre_race:
 			if AudioManager.has_event("music.ambient.terrarium.loop"):
-				AudioManager.play_event("music.ambient.terrarium.loop", {"volume_db": -16.0})
-			if AudioManager.has_event("ambience.heat_lamp.buzz"):
-				AudioManager.play_event("ambience.heat_lamp.buzz", {"volume_db": -18.0})
+				AudioManager.play_event("music.ambient.terrarium.loop", {"volume_db": -12.0})
 		UI_SCREENS.race:
-			var event_id := (
-				"music.race.tense.loop"
-				if RunState.current_race_index >= RunState.RACES_PER_RUN - 1
-				else "music.race.loop"
-			)
+			var event_id := "music.race.loop"
+			if RunState.current_race_index >= RunState.RACES_PER_RUN - 1:
+				event_id = "music.race.tense.loop"
+			if RunState.special_rule_flags.has("rule_boss_phases") and AudioManager.has_event("music_special_terrarium_gauntlet_loop"):
+				event_id = "music_special_terrarium_gauntlet_loop"
 			if AudioManager.has_event(event_id):
 				AudioManager.play_event(event_id, {"volume_db": -10.0})
 		UI_SCREENS.shop:
@@ -338,15 +342,11 @@ func _on_new_run() -> void:
 
 
 func _start_new_run_flow() -> void:
-	_go_to_screen(UI_SCREENS.race_offer_select, func() -> void:
-		RunState.start_new_run()
-		_mid_event_kinds.clear()
-		_run_successful_bets_total = 0
-		_run_bet_types_used.clear()
-		_race_offer_select.call("present")
-		RunState.save_resume_snapshot("race_offer_select")
-		_notification_manager.call("push_info", "UI_NOTIFICATION_RUN_STARTED")
-	)
+	RunState.start_new_run()
+	_mid_event_kinds.clear()
+	_run_successful_bets_total = 0
+	_run_bet_types_used.clear()
+	_go_to_race_offer_select(true, true)
 
 
 func _on_race_offer_confirmed(_offer: Dictionary) -> void:
@@ -375,14 +375,7 @@ func _on_pre_race_start(_payload: Dictionary) -> void:
 			_:
 				pass
 	_mid_event_kinds.clear()
-	var intro_lines := PackedStringArray()
-	intro_lines.append(tr("UI_RACE_EVENT_INTRO") % [RunState.selected_track.localized_name()])
-	for line in RunState.last_event_reason_lines:
-		var s := str(line).strip_edges()
-		if not s.is_empty():
-			intro_lines.append(s)
-	intro_lines.append(tr("UI_RACE_EVENT_STAKES") % [RunState.win_bet_stake, RunState.place_bet_stake])
-	RunState.last_race_event_log = intro_lines
+	RunState.last_race_event_log = PackedStringArray()
 	var race_seed: int = RunState.rng.randi()
 	RunState.active_race_seed = race_seed
 	RunState.save_resume_snapshot("race")
@@ -419,6 +412,7 @@ func _on_race_completed(order: Array[int]) -> void:
 			var ps := str(line).strip_edges()
 			if not ps.is_empty():
 				RunState.last_race_event_log.append(ps)
+		_play_post_event_audio(RunState.last_post_race_event_id)
 	_last_race_won = player_rank == 1
 	RacePresentation.on_result_sting(_last_race_won)
 	var assels := _load_assels()
@@ -623,10 +617,8 @@ func _on_shop_purchase(item_path: String, cost: int) -> void:
 			AudioManager.play_event("ui.error", {"volume_db": -7.0})
 		return
 	RunState.budget -= buy_cost
-	if AudioManager.has_event("sting.reward.reveal"):
-		AudioManager.play_event("sting.reward.reveal", {"volume_db": -6.0})
-	if AudioManager.has_event("shop.relic.obtain"):
-		AudioManager.play_event("shop.relic.obtain", {"volume_db": -5.0})
+	if AudioManager.has_event("shop.upgrade.choose"):
+		AudioManager.play_event("shop.upgrade.choose", {"volume_db": -11.0})
 	if ResourceLoader.exists(item_path):
 		var loaded: Resource = load(item_path)
 		if loaded is UpgradeData:
@@ -635,10 +627,7 @@ func _on_shop_purchase(item_path: String, cost: int) -> void:
 	if RunState.is_run_finished():
 		_finalize_run_to_meta()
 		return
-	_go_to_screen(UI_SCREENS.race_offer_select, func() -> void:
-		_race_offer_select.call("present")
-		RunState.save_resume_snapshot("race_offer_select")
-	)
+	_go_to_race_offer_select()
 
 
 func _on_shop_skip() -> void:
@@ -648,10 +637,7 @@ func _on_shop_skip() -> void:
 	if RunState.is_run_finished():
 		_finalize_run_to_meta()
 		return
-	_go_to_screen(UI_SCREENS.race_offer_select, func() -> void:
-		_race_offer_select.call("present")
-		RunState.save_resume_snapshot("race_offer_select")
-	)
+	_go_to_race_offer_select()
 
 
 func _finalize_run_to_meta() -> void:
@@ -697,6 +683,10 @@ func _on_meta_unlock_purchased(unlock_name: String) -> void:
 	_notification_manager.call("push_success", "UI_META_PURCHASE_SUCCESS", [unlock_name])
 	if AudioManager.has_event("meta.unlock.purchased"):
 		AudioManager.play_event("meta.unlock.purchased", {"volume_db": -4.0})
+	if AudioManager.has_event("sfx_meta_moisture_cycle_01"):
+		AudioManager.play_event("sfx_meta_moisture_cycle_01", {"volume_db": -5.0})
+	if AudioManager.has_event("sting_meta_moisture_cycle_01"):
+		AudioManager.play_event("sting_meta_moisture_cycle_01", {"volume_db": -6.0})
 
 
 func _on_open_settings() -> void:
@@ -708,6 +698,12 @@ func _on_open_settings() -> void:
 	_go_to_screen(UI_SCREENS.settings, func() -> void:
 		_settings.call("present_from_state")
 	)
+
+
+func _play_post_event_audio(event_id: String) -> void:
+	var sfx_id := str(_POST_EVENT_SFX_BY_ID.get(event_id, ""))
+	if not sfx_id.is_empty() and AudioManager.has_event(sfx_id):
+		AudioManager.play_event(sfx_id, {"volume_db": -11.0})
 
 
 func _on_open_info() -> void:
@@ -742,9 +738,7 @@ func _resume_active_run() -> void:
 		return
 	match phase:
 		"race_offer_select":
-			_go_to_screen(UI_SCREENS.race_offer_select, func() -> void:
-				_race_offer_select.call("present")
-			)
+			_go_to_race_offer_select(false, false)
 		"pre_race":
 			_go_to_screen(UI_SCREENS.pre_race, func() -> void:
 				_pre_race.call("present_from_state")
@@ -787,6 +781,16 @@ func _resume_active_run() -> void:
 		_:
 			RunState.clear_resume_snapshot()
 			_notification_manager.call("push_warning", "UI_NOTIFICATION_RESUME_UNAVAILABLE")
+
+
+func _go_to_race_offer_select(save_snapshot: bool = true, notify_run_started: bool = false) -> void:
+	_go_to_screen(UI_SCREENS.race_offer_select, func() -> void:
+		_race_offer_select.call("present")
+		if save_snapshot:
+			RunState.save_resume_snapshot("race_offer_select")
+		if notify_run_started:
+			_notification_manager.call("push_info", "UI_NOTIFICATION_RUN_STARTED")
+	)
 
 
 func _on_settings_language_changed(locale: String) -> void:

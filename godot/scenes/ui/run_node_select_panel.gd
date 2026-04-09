@@ -17,9 +17,21 @@ func _ready() -> void:
 	_confirm.text = tr("UI_RUN_NODE_CONFIRM")
 	_confirm.tooltip_text = ""
 	_confirm.pressed.connect(confirm_selection)
+	_confirm.mouse_entered.connect(func() -> void:
+		_emit_help("UI_RUN_NODE_SELECT_TITLE", "UI_RUN_NODE_SELECT_HINT")
+	)
+	_confirm.mouse_exited.connect(func() -> void:
+		help_cleared.emit()
+	)
 	_list.tooltip_text = ""
 	_list.item_selected.connect(_on_select)
 	_list.item_activated.connect(_on_activate)
+	_list.mouse_entered.connect(func() -> void:
+		_emit_help("UI_RUN_NODE_SELECT_TITLE", "UI_RUN_NODE_SELECT_HINT")
+	)
+	_list.mouse_exited.connect(func() -> void:
+		help_cleared.emit()
+	)
 
 
 func _format_node_list_line(risk: String, ntype: String) -> String:
@@ -73,7 +85,7 @@ func _node_at(idx: int) -> Dictionary:
 
 
 func _on_select(_idx: int) -> void:
-	pass
+	_emit_help("UI_RUN_NODE_SELECT_TITLE", "UI_RUN_NODE_SELECT_HINT")
 
 
 func _on_activate(idx: int) -> void:
@@ -92,3 +104,7 @@ func _confirm_index(idx: int) -> void:
 	if node.is_empty():
 		return
 	node_confirmed.emit(node.duplicate(true))
+
+
+func _emit_help(title_key: String, body_key: String) -> void:
+	help_requested.emit(title_key, body_key, get_global_mouse_position())

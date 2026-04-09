@@ -1,0 +1,607 @@
+{
+  "version": "2.0.0",
+  "created_at": "2026-04-08",
+  "project": "schlamassel",
+  "philosophy": {
+    "scale": "klein und nah, terrarium-organisch",
+    "ui_style": "stilisiert-retro, aber nicht synthetisch-kalt",
+    "variation_principle": "mindestens 2 Variationen pro Asset fuer Wiederholungsresistenz"
+  },
+  "counts": {
+    "total_assets": 59,
+    "must_have": 43,
+    "slice_2": 16
+  },
+  "assets": [
+    {
+      "id": "sfx_trait_moisture_feeder_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Feuchtes Schlürfen/Saugen, kurzer nasser Slurp mit Blubbern.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_dry_sprinter_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Trockenes schnelles Rascheln, sandiges Schaben über Karton.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_pack_tunneler_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Dumpfes Bohren/Graben, erdiger gedämpfter Crunch.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_heat_dodger_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Flinkes Mini-Whoosh, sehr kurz und hoch gepitcht.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_chaos_junkie_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Chaotisches Klirren/Scheppern wie Kiesel auf Glas.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_late_bloomer_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Aufsteigendes Shimmer, leise startend, kurz überraschend laut.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_gate_burster_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Kurzes Krachen/Brechen, holziges Knacken mit Punch.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_mold_scout_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Weiches organisches Schnüffeln, feuchte moosige Textur.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_betting_muse_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Glücks-Glöckchen, 2-3 aufsteigende helle Metalltöne.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_underdog_aura_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Dramatisches Mini-Crescendo, heroisch aber klein.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_terrarium_native_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Erdiges warmes Rumpeln mit subtilem Blätterrascheln.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trait_bait_sniper_01",
+      "group": "traits",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Präziser trockener Schnapp, knackig und zielsicher.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_condensation_jar_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Glas-Kondenswasser, kühler Tropfen mit kurzem Echo.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_bookmaker_ledger_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Papierrascheln + Federkratzen, trocken und geheimnisvoll.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_illegal_heat_coil_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Elektrisches Summen + Knistern, warm und leicht bedrohlich.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_terrarium_map_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Papierentfalten + Entdeckungs-Chime.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_bait_forceps_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Metallisches Klick-Klack einer Pinzette.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_signal_lamp_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Schalter-Klick + warmes Lampen-Aufglühen.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_split_brain_coach_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Doppelter Gedanken-Ping in zwei Tonhöhen.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_odds_magnet_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Magnetisches Wumm + metallisches Einsammelklirren.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_relic_safebox_larva_01",
+      "group": "relics",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Tresor-Klickfolge + winziges organisches Piepsen.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_event_bookmaker_inspection_01",
+      "group": "events",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Autoritäres 3x Klopfen auf Holz.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_event_bookmaker_inspection_01",
+      "group": "events",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Tiefe Streicher-Spannung, dann abrupte Stille.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_event_power_outage_01",
+      "group": "events",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Absteigendes elektrisches Summen + Schalter-Klack.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_event_power_outage_01",
+      "group": "events",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Bass-Drop ins Nichts, unheimliche Tropf-Stille.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_event_feeder_spill_01",
+      "group": "events",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Umkippen + Rieseln von Futter/Krümeln.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_event_feeder_spill_01",
+      "group": "events",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Hektisches kurzes Motiv, positives Chaos.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_event_humidity_burst_01",
+      "group": "events",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Druckvoller Sprühstoß wie Pflanzensprüher.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_event_humidity_burst_01",
+      "group": "events",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Aufsteigendes wässriges Glissando, befreiend.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_event_rival_sabotage_01",
+      "group": "events",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Heimliches Kratzen/Schaben im Dunkeln.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_event_rival_sabotage_01",
+      "group": "events",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Kurzer dissonanter Verratsbogen.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_event_sponsor_dare_01",
+      "group": "events",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Pompöser Mini-Tusch, werblich übertrieben.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_event_sponsor_dare_01",
+      "group": "events",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Kitschiges aufsteigendes Sponsor-Jingle.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_event_illegal_mod_deal_01",
+      "group": "events",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Flüstern + Münzklirren, Schwarzmarktgefühl.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_event_illegal_mod_deal_01",
+      "group": "events",
+      "kind": "sting",
+      "priority": "slice_2",
+      "duration_target": "1.5-3.0s",
+      "description": "Noir-Jazz-Fragment, verschlagen.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_event_fan_riot_01",
+      "group": "events",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Mikro-Aufruhr, stampfend/kreischend.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_event_fan_riot_01",
+      "group": "events",
+      "kind": "sting",
+      "priority": "slice_2",
+      "duration_target": "1.5-3.0s",
+      "description": "Eskalierendes Percussion-Motiv mit Humor.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trackmod_wet_pockets_01",
+      "group": "trackmods",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Nasse Pfützen-Textur mit Plätschern/Gluckern.",
+      "runtime_category": "sfx_ambience",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trackmod_dust_lanes_01",
+      "group": "trackmods",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Staubig-trockenes Sandrascheln.",
+      "runtime_category": "sfx_ambience",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trackmod_lamp_hotspots_01",
+      "group": "trackmods",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Intensives Hitze-Surren mit leichtem Knistern.",
+      "runtime_category": "sfx_ambience",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trackmod_bait_checkpoints_01",
+      "group": "trackmods",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Verlockendes Pling + organisches Duft-Wehen.",
+      "runtime_category": "sfx_ambience",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_trackmod_toy_tunnels_01",
+      "group": "trackmods",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Hohles Tunnel-Whoosh mit Hall.",
+      "runtime_category": "sfx_ambience",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_bet_top2_01",
+      "group": "bets",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Doppel-Klingeln, schneller aufsteigender Doppelschlag.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_bet_underdog_win_01",
+      "group": "bets",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Überraschungsjubel + kurzer Münzschauer.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_bet_split_checkpoint_01",
+      "group": "bets",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Klarer Halbzeit-Glockenschlag.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_bet_trigger_event_01",
+      "group": "bets",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Mechanisches Rattern + Hebel-Klack.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_special_elite_risk_cup_01",
+      "group": "specials",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Elitäre Mini-Fanfare mit Prestige.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_special_elite_risk_cup_01",
+      "group": "specials",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Majestätisches 3-Ton-Motiv mit Pauke.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_special_blackout_sprint_01",
+      "group": "specials",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Licht-aus-Moment mit dumpfem Bass.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_special_blackout_sprint_01",
+      "group": "specials",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Pulsierender Dunkel-Beat, klaustrophobisch.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_special_feeder_frenzy_01",
+      "group": "specials",
+      "kind": "sfx",
+      "priority": "slice_2",
+      "duration_target": "0.3-1.2s",
+      "description": "Fress-Chaos mit Schmatzen/Rascheln.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_special_feeder_frenzy_01",
+      "group": "specials",
+      "kind": "sting",
+      "priority": "slice_2",
+      "duration_target": "1.5-3.0s",
+      "description": "Schnelles staccato-Motiv, slapstickig.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_special_terrarium_gauntlet_01",
+      "group": "specials",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Episches Mini-Horn als Endgame-Signal.",
+      "runtime_category": "sfx_race",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_special_terrarium_gauntlet_01",
+      "group": "specials",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Vollstes 3s-Motiv mit Streicher+Perc.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "music_special_terrarium_gauntlet_loop",
+      "group": "specials",
+      "kind": "music",
+      "priority": "must_have",
+      "duration_target": "~30.0s loop",
+      "description": "Eigener epischer Race-Loop (~30s), druckvoll und treibend.",
+      "runtime_category": "music",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_meta_escalation_pressure_01",
+      "group": "meta",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Druckanstieg mit Tick-Uhr und Noise-Swell.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_meta_escalation_pressure_01",
+      "group": "meta",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Dramatisches Streicher-Tremolo, abruptes Ende.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    },
+    {
+      "id": "sfx_meta_moisture_cycle_01",
+      "group": "meta",
+      "kind": "sfx",
+      "priority": "must_have",
+      "duration_target": "0.3-1.2s",
+      "description": "Sanfter Wasser-Zyklus, beschleunigend und beruhigend.",
+      "runtime_category": "sfx_ui",
+      "variants_target": 2
+    },
+    {
+      "id": "sting_meta_moisture_cycle_01",
+      "group": "meta",
+      "kind": "sting",
+      "priority": "must_have",
+      "duration_target": "1.5-3.0s",
+      "description": "Beruhigendes zyklisches Motiv, natürlich.",
+      "runtime_category": "stings",
+      "variants_target": 2
+    }
+  ]
+}

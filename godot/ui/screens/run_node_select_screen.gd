@@ -10,6 +10,7 @@ var _entry_tween: Tween
 
 
 func _ready() -> void:
+	_flatten_panel_margins_for_embedded_layout()
 	_panel.node_confirmed.connect(_on_panel_node_confirmed)
 
 
@@ -41,3 +42,13 @@ func play_entry_motion() -> void:
 
 func _on_panel_node_confirmed(node: Dictionary) -> void:
 	node_confirmed.emit(node.duplicate(true))
+
+
+func _flatten_panel_margins_for_embedded_layout() -> void:
+	var margin := _panel.get_node_or_null("Margin")
+	if margin is MarginContainer:
+		var mc := margin as MarginContainer
+		mc.add_theme_constant_override("margin_left", 0)
+		mc.add_theme_constant_override("margin_top", 0)
+		mc.add_theme_constant_override("margin_right", 0)
+		mc.add_theme_constant_override("margin_bottom", 0)
