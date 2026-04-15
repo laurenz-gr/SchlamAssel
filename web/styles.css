@@ -181,9 +181,50 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .good { color: #6ee7b7; }
 .bad { color: #fca5a5; }
 
+/* Quoten-Tabelle: auf schmalen Screens horizontal scrollbar statt Layout-Bruch */
+.odds-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.odds-table {
+  width: 100%;
+  min-width: 26rem;
+  border-collapse: collapse;
+}
+.odds-table th,
+.odds-table td {
+  padding: 6px 10px 6px 0;
+  vertical-align: top;
+}
+.odds-table thead th {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.onboarding-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+.onboarding-list {
+  margin: 0 0 12px;
+  padding-left: 1.15em;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
 @media (max-width: 720px) {
   #app { padding: 14px; }
   body { font-size: 16px; }
   .runner { width: 128px; font-size: 9px; }
   .runner-sprite { width: 22px; height: 22px; }
+  .odds-table { min-width: 22rem; font-size: 10px; }
+  .odds-table th,
+  .odds-table td { padding: 5px 8px 5px 0; }
+  .onboarding-list { font-size: 10px; }
 }

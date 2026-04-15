@@ -55,6 +55,25 @@ const TRACKS = [
 /** Startbudget pro Run — gleicher Wert in `resetRun` und für Run-Ende-Vergleich. */
 const START_BUDGET = 12;
 
+/** Einmaliges Kurz-Onboarding im Hauptmenü (localStorage). */
+const ONBOARDING_STORAGE_KEY = "schlamassel_web_onboarding_v1";
+
+function hasSeenOnboarding() {
+  try {
+    return localStorage.getItem(ONBOARDING_STORAGE_KEY) === "1";
+  } catch {
+    return true;
+  }
+}
+
+function setOnboardingSeen() {
+  try {
+    localStorage.setItem(ONBOARDING_STORAGE_KEY, "1");
+  } catch {
+    /* Private Mode o. Ä. — kein Repeat-Zwang */
+  }
+}
+
 const UPGRADES = [
   {
     id: "line",
@@ -226,6 +245,21 @@ function renderHeader(title) {
 function renderMainMenu() {
   markScreen("menu");
   renderHeader("SchlamAssel Browser");
+  const onboardingCard =
+    hasSeenOnboarding() ?
+      ""
+    : card(`
+    <h3 class="onboarding-title">Kurz & klar</h3>
+    <ul class="onboarding-list">
+      <li>Budget deckelt deine Sieg- und Platz-Einsätze.</li>
+      <li>Assel wählen, Quoten lesen, Einsätze setzen, dann „Rennen starten“.</li>
+      <li>Nach dem Rennen folgen Ergebnis und Shop — ${state.racesTotal} Rennen pro Run.</li>
+    </ul>
+    <div class="controls">
+      <button type="button" id="onboardingDismiss" class="primary">Verstanden</button>
+    </div>
+  `);
+  app.innerHTML += onboardingCard;
   app.innerHTML += card(`
     <p>Nächstes Rennen als direkter Slot. Kein Node-Path, kein Wizard.</p>
     <div class="controls">
@@ -233,6 +267,13 @@ function renderMainMenu() {
       <button id="seedBtn" class="secondary">Neue Seed</button>
     </div>
   `);
+  const dismissBtn = document.getElementById("onboardingDismiss");
+  if (dismissBtn) {
+    dismissBtn.onclick = () => {
+      setOnboardingSeen();
+      renderMainMenu();
+    };
+  }
   document.getElementById("startRun").onclick = () => {
     resetRun();
     renderPreRace();
@@ -303,10 +344,12 @@ function renderPreRace() {
     .join("");
 
   app.innerHTML += card(`
-    <table style="width:100%; border-collapse:collapse">
-      <thead><tr><th align="left">Assel</th><th align="left">Trait</th><th align="left">Sieg</th><th align="left">Platz</th><th></th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
+    <div class="odds-table-wrap">
+      <table class="odds-table">
+        <thead><tr><th align="left">Assel</th><th align="left">Trait</th><th align="left">Sieg</th><th align="left">Platz</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
   `);
 
   app.innerHTML += card(`
