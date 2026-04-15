@@ -52,6 +52,9 @@ const TRACKS = [
   { id: "kies", name: "Kiesrinne", moisture: 0.26, heat: 0.61, turns: 5, eventRate: 0.33 }
 ];
 
+/** Startbudget pro Run — gleicher Wert in `resetRun` und für Run-Ende-Vergleich. */
+const START_BUDGET = 12;
+
 const UPGRADES = [
   {
     id: "line",
@@ -78,7 +81,7 @@ const state = {
   rng: new Rng(20260409),
   raceIndex: 0,
   racesTotal: 3,
-  budget: 12,
+  budget: START_BUDGET,
   playerId: "moosblitz",
   participants: PARTICIPANTS_BASE.map((p) => ({ ...p })),
   selectedTrack: null,
@@ -242,7 +245,7 @@ function renderMainMenu() {
 
 function resetRun() {
   state.raceIndex = 0;
-  state.budget = 12;
+  state.budget = START_BUDGET;
   state.playerId = PARTICIPANTS_BASE[0].id;
   state.participants = PARTICIPANTS_BASE.map((p) => ({ ...p }));
   state.result = null;
@@ -387,6 +390,7 @@ function renderPreRace() {
   refreshStakeFeedback();
 
   document.getElementById("toMenu").onclick = renderMainMenu;
+  // Erweiterungspunkt: optional 0/0-Einsatz abfangen (Hinweis oder Sperre) — nicht Teil von Phase B.
   document.getElementById("raceStart").onclick = () => {
     clampBetsToBudget();
     syncStakeInputsFromState();
@@ -402,6 +406,7 @@ function renderPreRace() {
 }
 
 /** Sieg- und Platz-Einsatz so begrenzen, dass Summe ≤ Budget und jeder Wert ≤ Budget. */
+// Erweiterungspunkt: hier oder bei Stake-Input Ganzzahl erzwingen (z. B. Math.floor) — nicht Teil von Phase B.
 function clampBetsToBudget() {
   const b = state.budget;
   let w = Math.max(0, Math.min(state.bets.winStake, b));
@@ -421,6 +426,7 @@ function clampBetsToBudget() {
 
 function prepareRaceSimulation() {
   const strengths = state.strengthSnapshot;
+  // Erweiterungspunkt: bei fehlendem Snapshot UI-Fallback statt throw, falls je ein zweiter Aufrufpfad entsteht.
   if (!strengths || strengths.length === 0) {
     throw new Error("prepareRaceSimulation: strengthSnapshot fehlt — renderPreRace muss zuerst laufen.");
   }
@@ -708,12 +714,29 @@ function advanceRace() {
 function renderRunEnd() {
   markScreen("run_end");
   renderHeader("Run beendet");
-  const won = state.budget > 0;
+  const delta = state.budget - START_BUDGET;
   const timingLines = latestTimingByScreen();
+  const showTimingDebug = new URLSearchParams(window.location.search).has("debug");
+  let headline;
+  if (state.budget <= 0) {
+    headline = "Bankrott";
+  } else if (delta > 0) {
+    headline = "Plus gegenüber Start";
+  } else if (delta < 0) {
+    headline = "Minus gegenüber Start";
+  } else {
+    headline = "Unverändert zum Start";
+  }
+  const deltaLabel = delta === 0 ? "±0" : delta > 0 ? `+${delta}` : String(delta);
+  const deltaClass = delta > 0 ? "good" : delta < 0 ? "bad" : "muted";
+  const timingBlock =
+    showTimingDebug &&
+    `<p class="muted">Screen-Timing: ${timingLines.length > 0 ? timingLines.join(" | ") : "noch keine Daten"}</p>`;
   app.innerHTML += card(`
-    <h2>${won ? "Stabil im Plus" : "Bankrott"}</h2>
-    <p>Budget: ${state.budget}</p>
-    <p class="muted">Screen-Timing: ${timingLines.length > 0 ? timingLines.join(" | ") : "noch keine Daten"}</p>
+    <h2>${headline}</h2>
+    <p>Endbudget: <strong>${state.budget}</strong> · Startbudget: ${START_BUDGET}</p>
+    <p>Veränderung zum Start: <span class="${deltaClass}">${deltaLabel}</span></p>
+    ${timingBlock || ""}
     <p class="muted">Danke fürs Testen der Browserversion.</p>
     <div class="controls">
       <button id="restart" class="primary">Neuen Run</button>
