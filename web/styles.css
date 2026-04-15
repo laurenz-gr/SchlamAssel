@@ -1,0 +1,189 @@
+:root {
+  --bg: #2b2f35;
+  --panel: #101827;
+  --panel-2: #1f2937;
+  --text: #edf2f7;
+  --muted: #9ca3af;
+  --accent: #34d399;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --line: #334155;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/assets/fonts/PressStart2P-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    linear-gradient(rgba(14, 22, 32, 0.84), rgba(14, 22, 32, 0.84)),
+    url("/assets/backgrounds/crowd_bg.png") center/cover no-repeat fixed,
+    radial-gradient(circle at 20% 10%, #3a3f46, var(--bg));
+  color: var(--text);
+  font: 500 18px/1.35 "Press Start 2P", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: #0f172a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #dbeafe;
+}
+
+.card {
+  background: linear-gradient(135deg, #0f172a, #111827 60%, #0f1a2f);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.col { flex: 1 1 280px; }
+
+button, select, input {
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #052e16;
+  border-color: #059669;
+  font-weight: 700;
+}
+
+button.secondary { background: #1d4f7a; border-color: #2b6c9e; }
+button.warn { background: var(--warn); color: #1f1300; border-color: #d97706; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+
+.log {
+  min-height: 72px;
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 10px;
+  color: #cbd5e1;
+}
+
+.track {
+  position: relative;
+  height: 220px;
+  background-color: #111827;
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lane {
+  position: relative;
+  height: 25%;
+  border-bottom: 1px solid #1e293b;
+}
+.lane:last-child { border-bottom: 0; }
+
+.runner {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(-50%);
+  width: 168px;
+  font-size: 11px;
+  color: #e5e7eb;
+  transition: left 0.14s linear;
+  white-space: nowrap;
+}
+
+.runner-sprite {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.finish {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  width: 2px;
+  height: 100%;
+  background: #facc15;
+}
+
+.events {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.event-chip {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-chip img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.muted { color: var(--muted); }
+.stake-budget { margin-top: 6px; font-size: 12px; line-height: 1.4; }
+.good { color: #6ee7b7; }
+.bad { color: #fca5a5; }
+
+@media (max-width: 720px) {
+  #app { padding: 14px; }
+  body { font-size: 16px; }
+  .runner { width: 128px; font-size: 9px; }
+  .runner-sprite { width: 22px; height: 22px; }
+}
