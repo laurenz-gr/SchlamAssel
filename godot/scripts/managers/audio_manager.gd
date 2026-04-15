@@ -80,6 +80,8 @@ func play_event(event_id: String, options: Dictionary = {}) -> AudioStreamPlayer
 	if is_loop and _active_loops.has(event_id):
 		var existing := _active_loops[event_id] as AudioStreamPlayer
 		if is_instance_valid(existing):
+			var mix_existing := float(entry.get("mix_gain_db", 0.0))
+			existing.volume_db = mix_existing + float(options.get("volume_db", 0.0))
 			if not existing.playing:
 				existing.play()
 			return existing
@@ -97,13 +99,36 @@ func play_event(event_id: String, options: Dictionary = {}) -> AudioStreamPlayer
 	player.bus = str(options.get("bus", _resolve_bus(entry)))
 	var mix_gain_db := float(entry.get("mix_gain_db", 0.0))
 	player.volume_db = mix_gain_db + float(options.get("volume_db", 0.0))
-	var pitch_min := float(options.get("pitch_min", 1.0))
-	var pitch_max := float(options.get("pitch_max", 1.0))
+	var category := str(entry.get("category", ""))
+	var pitch_min := float(options.get("pitch_min", entry.get("pitch_min", 1.0)))
+	var pitch_max := float(options.get("pitch_max", entry.get("pitch_max", 1.0)))
+	if not is_loop and not options.has("pitch_min") and not options.has("pitch_max") and not entry.has("pitch_min") and not entry.has("pitch_max"):
+		match category:
+			"sfx_ui":
+				pitch_min = 0.97
+				pitch_max = 1.03
+			"sfx_race":
+				pitch_min = 0.995
+				pitch_max = 1.005
+			"sfx_ambience":
+				pitch_min = 0.98
+				pitch_max = 1.02
+	var volume_jitter_db := float(options.get("volume_jitter_db", entry.get("volume_jitter_db", 0.0)))
+	if not is_loop and not options.has("volume_jitter_db") and not entry.has("volume_jitter_db"):
+		match category:
+			"sfx_ui":
+				volume_jitter_db = 0.8
+			"sfx_race":
+				volume_jitter_db = 0.25
+			_:
+				volume_jitter_db = 0.0
 	if pitch_max < pitch_min:
 		var swap := pitch_min
 		pitch_min = pitch_max
 		pitch_max = swap
 	player.pitch_scale = _rng.randf_range(pitch_min, pitch_max)
+	if volume_jitter_db > 0.0:
+		player.volume_db += _rng.randf_range(-volume_jitter_db, volume_jitter_db)
 	add_child(player)
 	_register_player(event_id, player, is_loop)
 	if is_loop:
@@ -259,12 +284,16 @@ func _load_stream(entry: Dictionary, filename: String) -> AudioStream:
 func _prepare_stream_for_playback(stream: AudioStream, is_loop: bool) -> AudioStream:
 	if stream == null or not is_loop:
 		return stream
-	# Defensive: Stream-Importe können Looping verlieren; erzwingt WAV-Loop für saubere Dauerschleifen.
+	# Defensive: Stream-Importe können Looping verlieren; erzwingt Loop für Dauerschleifen.
 	if stream is AudioStreamWAV:
 		var wav := (stream as AudioStreamWAV).duplicate(true) as AudioStreamWAV
 		if wav.loop_mode == AudioStreamWAV.LOOP_DISABLED:
 			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		return wav
+	if stream is AudioStreamMP3:
+		var mp3 := (stream as AudioStreamMP3).duplicate(true) as AudioStreamMP3
+		mp3.loop = true
+		return mp3
 	return stream
 
 
@@ -278,8 +307,6 @@ func _resolve_audio_path(entry: Dictionary, filename: String) -> String:
 
 func _load_manifest_dict() -> Dictionary:
 	for p in _manifest_candidates():
-		if not FileAccess.file_exists(p):
-			continue
 		var f := FileAccess.open(p, FileAccess.READ)
 		if f == null:
 			continue
@@ -329,7 +356,10 @@ func _request_music_duck(depth_db: float, hold_ms: int) -> void:
 
 func _manifest_candidates() -> Array[String]:
 	var paths: Array[String] = []
+	# Lokale Kopie im Godot-Projekt (optional).
 	paths.append("res://data/audio_manifest.json")
+	# Standard-Layout: Manifest liegt im Repo-Root unter data/ (wie GameState-Meta-Manifeste).
+	paths.append("res://../data/audio_manifest.json")
 	var project_root := ProjectSettings.globalize_path("res://")
 	var repo_root := project_root.path_join("..").simplify_path()
 	paths.append(repo_root.path_join("data/audio_manifest.json"))

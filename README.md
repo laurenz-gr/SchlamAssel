@@ -28,6 +28,29 @@ Balancing-Probe aus dem Repo-Root:
 ./scripts/probe-godot-balance.sh --runs=120 --seed=20260405
 ```
 
+## Browserversion (localhost)
+
+Die Browserversion liegt unter `web/` und läuft ohne Build-Schritt.
+
+Option A: erst ins Projektverzeichnis wechseln, dann starten:
+
+```bash
+cd /Users/laurenzgruneberg/SchlamAssel
+npm run web
+```
+
+Option B: von überall starten (ohne `cd`):
+
+```bash
+npm --prefix /Users/laurenzgruneberg/SchlamAssel run web
+```
+
+Dann im Browser öffnen:
+
+`http://localhost:4173`
+
+Beenden mit `Ctrl+C`.
+
 ## TypeScript-CLI (Legacy-Prototyp)
 
 ### Voraussetzungen
@@ -65,4 +88,3 @@ SEED=123 npm run demo
 ```bash
 npm test
 ```
-

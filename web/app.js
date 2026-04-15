@@ -94,7 +94,7 @@ const UPGRADES = [
     id: "bank",
     title: "Sponsor-Deckel",
     text: "+2 Budget",
-    price: 4,
+    price: 3,
     apply: (s) => (s.budget += 2)
   },
   {
@@ -348,7 +348,7 @@ function renderPreRace() {
     .map((r) => {
       const win = state.odds.win.get(r.id);
       const place = state.odds.place.get(r.id);
-      const me = r.id === state.playerId ? "<span class='good'>Dein Pick</span>" : "";
+      const me = r.id === state.playerId ? "<span class='good'>Dein Tipp</span>" : "";
       return `<tr><td>${r.name}</td><td>${r.trait}</td><td>${formatOdds(win)}</td><td>${formatOdds(place)}</td><td>${me}</td></tr>`;
     })
     .join("");
@@ -596,7 +596,7 @@ function renderRace() {
   const trackEventRate = state.selectedTrack?.eventRate ?? 0.3;
   const baseEventMs = Math.max(1100, 2400 - trackEventRate * 1800);
   let nextEventAt = state.raceSim.startedAt + baseEventMs;
-  const MAX_EVENTS_PER_FRAME = 1;
+  const MAX_EVENTS_PER_FRAME = 2;
 
   const tick = (now) => {
     if (raceToken !== state.activeRaceToken) return;
@@ -671,7 +671,7 @@ function renderResult() {
   const winnerName = state.participants.find((p) => p.id === r.winner)?.name || "?";
   const fk = r.finishKind === "time" ? "time" : "goal";
   const outcomeMain = fk === "goal" ? "Ziel erreicht" : "Zeit abgelaufen";
-  const outcomeSub = fk === "time" ? "Wertung nach aktuellem Stand" : "";
+  const outcomeSub = fk === "time" ? "Stand zählt" : "";
 
   renderHeader("Ergebnis");
 
@@ -697,7 +697,7 @@ function renderResult() {
       <div class="col">
         <h3>Wetten</h3>
         <div class="result-facts">
-          <div><span class="muted">Pick</span> ${pName}</div>
+          <div><span class="muted">Tipp</span> ${pName}</div>
           <div><span class="muted">Sieg</span> ${r.winHit ? "✓" : "—"}</div>
           <div><span class="muted">Platz</span> ${r.placeHit ? "✓" : "—"}</div>
         </div>

@@ -31,25 +31,6 @@ layout_mode = 2
 layout_mode = 2
 [node name="StatRow" parent="SafeArea/Layout/ProgressRows" instance=ExtResource("3")]
 layout_mode = 2
-[node name="TwRow" parent="SafeArea/Layout/ProgressRows" instance=ExtResource("3")]
-layout_mode = 2
-[node name="UnlockHistory" parent="SafeArea/Layout" instance=ExtResource("4")]
-layout_mode = 2
-[node name="ChallengePanel" type="VBoxContainer" parent="SafeArea/Layout"]
-layout_mode = 2
-visible = false
-theme_override_constants/separation = 6
-[node name="ChallengeTitle" type="Label" parent="SafeArea/Layout/ChallengePanel"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "UI_META_CHALLENGES_TITLE"
-[node name="ChallengeHint" type="Label" parent="SafeArea/Layout/ChallengePanel"]
-layout_mode = 2
-autowrap_mode = 2
-text = "UI_META_CHALLENGES_HINT"
-[node name="ChallengeRows" type="VBoxContainer" parent="SafeArea/Layout/ChallengePanel"]
-layout_mode = 2
-theme_override_constants/separation = 4
 [node name="UnlockShop" type="PanelContainer" parent="SafeArea/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -113,6 +94,23 @@ layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
 text = ""
+[node name="ChallengePanel" type="VBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 6
+[node name="ChallengeTitle" type="Label" parent="SafeArea/Layout/ChallengePanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "UI_META_CHALLENGES_TITLE"
+[node name="ChallengeHint" type="Label" parent="SafeArea/Layout/ChallengePanel"]
+layout_mode = 2
+autowrap_mode = 2
+text = "UI_META_CHALLENGES_HINT"
+[node name="ChallengeRows" type="VBoxContainer" parent="SafeArea/Layout/ChallengePanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+[node name="UnlockHistory" parent="SafeArea/Layout" instance=ExtResource("4")]
+layout_mode = 2
 [node name="Footer" type="HBoxContainer" parent="SafeArea/Layout"]
 layout_mode = 2
 [node name="FooterActionBar" parent="SafeArea/Layout/Footer" instance=ExtResource("5")]

@@ -64,7 +64,7 @@ func _ready() -> void:
 	_telemetry.start_run()
 	_run_successful_bets_total = 0
 	_run_bet_types_used.clear()
-	AudioManager.stop_event("music.title.loop")
+	AudioManager.stop_event("music.soundtrack.loop")
 	_gui.setup_layers(
 		{
 			&"node_select": _nodes,
@@ -309,7 +309,8 @@ func _on_bets(win_idx: int, win_stake: int, place_idx: int, place_stake: int, ex
 	var names := PackedStringArray()
 	for a in _assels:
 		names.append(a.localized_name())
-	_race_overlay.call("begin_race", names, RunState.player_assel_index)
+	var turn_n := _track.turn_count if _track != null else -1
+	_race_overlay.call("begin_race", names, RunState.player_assel_index, turn_n)
 	var race_seed := 0
 	if GameState.use_fixed_seed and GameState.master_seed != 0:
 		race_seed = int(GameState.master_seed) + RunState.current_race_index * 977
@@ -785,20 +786,27 @@ func _localized_unlock_label(raw_unlock: String) -> String:
 
 
 func _sync_music_for_phase(p: Phase) -> void:
-	AudioManager.stop_events(
-		[
-			"music.title.loop",
-			"music.ambient.terrarium.loop",
-			"music.race.loop",
-			"music.race.tense.loop",
-			"music.shop.loop"
-		]
-	)
+	const ST := "music.soundtrack.loop"
+	const SHOP_M := "music.shop.loop"
+	if p != Phase.SHOP and AudioManager.has_event(SHOP_M):
+		AudioManager.stop_event(SHOP_M)
 	match p:
 		Phase.RACING:
-			var event_id := "music.race.tense.loop" if RunState.current_race_index >= RunState.RACES_PER_RUN - 1 else "music.race.loop"
-			AudioManager.play_event(event_id, {"volume_db": -9.0})
-		Phase.SHOP, Phase.STABLE:
-			AudioManager.play_event("music.shop.loop", {"volume_db": -11.0})
+			var db := -9.0
+			if RunState.special_rule_flags.has("rule_boss_phases"):
+				db = -15.0
+			if AudioManager.has_event(ST):
+				AudioManager.play_event(ST, {"volume_db": db})
+		Phase.SHOP:
+			if AudioManager.has_event("music.shop.loop"):
+				if AudioManager.has_event(ST):
+					AudioManager.stop_event(ST)
+				AudioManager.play_event("music.shop.loop", {"volume_db": -10.0})
+			elif AudioManager.has_event(ST):
+				AudioManager.stop_event(ST)
+		Phase.STABLE:
+			if AudioManager.has_event(ST):
+				AudioManager.play_event(ST, {"volume_db": -16.0})
 		_:
-			AudioManager.play_event("music.ambient.terrarium.loop", {"volume_db": -16.0})
+			if AudioManager.has_event(ST):
+				AudioManager.play_event(ST, {"volume_db": -16.0})

@@ -37,7 +37,7 @@ static func track_tile_path(surface: TrackData.SurfaceType) -> String:
 
 
 static func race_backdrop_path() -> String:
-	return "res://assets/backgrounds/terrarium_wall.png"
+	return "res://assets/backgrounds/terrarium_race_backdrop.png"
 
 
 ## Kurzes Event-Overlay im Race-Viewport (`race_scene.gd`), unabhängig vom VfxManager.

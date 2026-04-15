@@ -478,10 +478,9 @@ static func track_humidity_tag_key(t: TrackData) -> String:
 
 
 static func track_preview_secondary_line(t: TrackData) -> String:
-	return TranslationServer.translate("TRACK_PREVIEW_STATS_QUAL") % [
+	return TranslationServer.translate("TRACK_PREVIEW_STATS_WEATHER") % [
 		int(round(t.humidity * 100.0)),
 		int(round(t.temperature * 100.0)),
-		t.turn_count,
 	]
 
 

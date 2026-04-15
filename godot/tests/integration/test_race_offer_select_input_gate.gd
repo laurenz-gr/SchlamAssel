@@ -25,16 +25,16 @@ func test_race_offer_confirm_is_gated_for_initial_input_window() -> void:
 	panel.call("present", [_sample_offer()])
 	await get_tree().process_frame
 
-	var list := panel.get_node("Margin/VBox/List") as ItemList
+	var first_btn := panel.get_node("Margin/VBox/OfferScroll/OfferRows").get_child(0) as Button
 	var confirm := panel.get_node("Margin/VBox/Confirm") as Button
 	assert_true(confirm.disabled)
-	assert_true(list.has_focus())
+	assert_true(first_btn.has_focus())
 
-	panel.call("_on_activate", 0)
+	panel.call("confirm_selection")
 	assert_false(_offer_confirmed_emitted)
 
 	await get_tree().create_timer(0.2).timeout
 	assert_false(confirm.disabled)
 
-	panel.call("_on_activate", 0)
+	panel.call("confirm_selection")
 	assert_true(_offer_confirmed_emitted)

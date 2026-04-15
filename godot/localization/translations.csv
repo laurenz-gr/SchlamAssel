@@ -181,6 +181,7 @@ RELIC_CORK_TRAINING_DESC,Small boost on cork and bark.,Kleiner Bonus auf Kork un
 UI_TITLE_META,Meta progression,Meta-Fortschritt
 UI_META_TITLE,Meta progression,Meta-Fortschritt
 UI_META_HISTORY_TITLE,Recent runs,Letzte Runs
+UI_META_POOL_STATUS_TITLE,Collection,Sammlung
 UI_META_CLOSE,Close,Schließen
 UI_UNLOCK_TITLE,New unlocks,Neue Freischaltungen
 UI_UNLOCK_NONE,No new unlocks this time.,Diesmal keine neuen Freischaltungen.
@@ -188,9 +189,9 @@ UI_UNLOCK_NEW,Newly unlocked:,Neu freigeschaltet:
 UI_UNLOCK_REASON_END_RUN,New content for the next run.,Neues für den nächsten Run.
 UI_RESULT_OUTCOME_WIN,Victory! Your racer wins.,Sieg! Deine Assel gewinnt.
 UI_RESULT_OUTCOME_LOSS,Defeat. The field was stronger.,Niederlage. Das Feld war stärker.
-UI_RESULT_SECTION_WHAT,Bets,Wetten
+UI_RESULT_SECTION_WHAT,Stakes,Einsätze
 UI_RESULT_SECTION_EVENTS,Key events,Wichtige Events
-UI_RESULT_SECTION_WHY,Race notes,Rennnotizen
+UI_RESULT_SECTION_WHY,At a glance,Kurzinfo
 UI_RESULT_BB_WIN_BET_LINE,"Win bet on %s • stake %d • %s","Siegwette auf %s • Einsatz %d • %s"
 UI_RESULT_BB_PLACE_BET_LINE,"Place bet on %s (Top %d) • stake %d • %s","Platzwette auf %s (Top %d) • Einsatz %d • %s"
 UI_RACE_OVERLAY_TITLE,Race live,Rennen läuft
@@ -217,6 +218,8 @@ UI_SHOP_BUILD_SUMMARY,"[b]Current build[/b]\n%s\n%s","[b]Aktueller Build[/b]\n%s
 UI_RARITY_COMMON,common,gewöhnlich
 UI_RARITY_UNCOMMON,uncommon,ungewöhnlich
 UI_RARITY_RARE,rare,selten
+META_PROFILE_SNAPSHOT,"%.1f%% win rate · %d best budget · %d wins","%.1f%% Siegquote · %d bestes Budget · %d Siege"
+UI_RACE_OVERLAY_TURNS,"Turns: %d","Kurven: %d"
 UI_MAIN_MENU_META_TEASER,%d runs · TW %d,%d Runs · TW %d
 UI_MAIN_MENU_META_ONE_LINE,%d runs · TW %d,%d Runs · TW %d
 UI_HEADER_MODE_MINIMAL,Budget and race progress show during a run — not on this home screen.,"Budget und Rennfortschritt erscheinen im Run — nicht auf diesem Homescreen."
@@ -225,6 +228,16 @@ UI_PRE_RACE_DETAILS_MORE,Data,Daten
 UI_PRE_RACE_DETAILS_EXTENDED,More only in meta.,Mehr nur in Meta.
 ODDS_EXPLAIN_QUAL_LINE,"Track %s • traits %s • training %s • risk %s","Strecke %s • Traits %s • Training %s • Risiko %s"
 TRACK_PREVIEW_STATS_QUAL,"Humidity %d%% • Heat %d%% • Turns %d","Feuchte %d%% • Hitze %d%% • Kurven %d"
+TRACK_PREVIEW_STATS_WEATHER,"Humidity %d%% • Heat %d%%","Feuchte %d%% • Hitze %d%%"
+UI_RACE_OFFER_VIBE_BOSS,"Finale · big purse","Finale · hohe Prämie"
+UI_RACE_OFFER_VIBE_ELITE,Elite field,Elite-Feld
+UI_RACE_OFFER_VIBE_EVENT,Event rules,Event-Regeln
+UI_RACE_OFFER_VIBE_SAFE,Calmer field,Eher ruhiges Feld
+UI_RACE_OFFER_VIBE_RISKY,Spicy field,Heikles Feld
+UI_RACE_OFFER_VIBE_BALANCED,Balanced field,Ausgewogenes Feld
+UI_RACE_OFFER_REWARD_REMINDER,"Purse: %s","Prämie: %s"
+UI_PRE_RACE_HERO_HEADLINE,"Your isopod: %s","Deine Assel: %s"
+UI_PRE_RACE_EXTRA_BETS_TIP,"Optional bonus bets with fixed stakes. Unlock more in the meta hub.","Optionale Bonus-Wetten mit festem Einsatz. Freischaltungen im Meta-Hub."
 RESULT_WHY_QUAL_OPEN,"%s • %s • %s","%s • %s • %s"
 RESULT_WHY_QUAL_TRACK,Track: %s,Strecke: %s
 RESULT_WHY_QUAL_PLACE,Finished: place %d.,Zielankunft: Platz %d.

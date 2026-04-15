@@ -48,6 +48,13 @@ theme_override_font_sizes/font_size = 18
 layout_mode = 2
 text = "UI_RACE_OVERLAY_POSITION_INITIAL"
 
+[node name="TrackTurns" type="Label" parent="Panel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+
 [node name="Trigger" type="Label" parent="Panel/Margin/VBox"]
 layout_mode = 2
 text = "UI_RACE_OVERLAY_TRIGGER_INITIAL"

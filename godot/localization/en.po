@@ -650,6 +650,9 @@ msgstr "New unlocks: %s"
 msgid "META_SUMMARY_LINE"
 msgstr "Runs %d | Wins %d | Winrate %.1f%% | Best budget %d"
 
+msgid "META_PROFILE_SNAPSHOT"
+msgstr "%.1f%% win rate · %d best budget · %d wins"
+
 msgid "META_UNLOCK_SUMMARY_LINE"
 msgstr "Unlocks: Tracks %d/%d | Relics %d/%d"
 
@@ -704,6 +707,9 @@ msgstr "Meta progression"
 msgid "UI_META_HISTORY_TITLE"
 msgstr "Recent runs"
 
+msgid "UI_META_POOL_STATUS_TITLE"
+msgstr "Collection"
+
 msgid "UI_META_CLOSE"
 msgstr "Close"
 
@@ -726,13 +732,13 @@ msgid "UI_RESULT_OUTCOME_LOSS"
 msgstr "Defeat. The field was stronger."
 
 msgid "UI_RESULT_SECTION_WHAT"
-msgstr "Bets"
+msgstr "Stakes"
 
 msgid "UI_RESULT_SECTION_EVENTS"
 msgstr "Key events"
 
 msgid "UI_RESULT_SECTION_WHY"
-msgstr "Race notes"
+msgstr "At a glance"
 
 msgid "UI_RACE_OVERLAY_TITLE"
 msgstr "Race live"
@@ -742,6 +748,9 @@ msgstr "Position: -"
 
 msgid "UI_RACE_OVERLAY_TRIGGER_INITIAL"
 msgstr "Trigger: -"
+
+msgid "UI_RACE_OVERLAY_TURNS"
+msgstr "Turns: %d"
 
 msgid "UI_RACE_OVERLAY_POSITION"
 msgstr "Position: %s"
@@ -998,6 +1007,12 @@ msgstr "Finish Race"
 
 msgid "UI_ACTION_TAKE_OFFER"
 msgstr "Take Offer"
+
+msgid "UI_ACTION_DETAILS_MORE"
+msgstr "More Details"
+
+msgid "UI_ACTION_DETAILS_LESS"
+msgstr "Fewer Details"
 
 msgid "UI_RACE_STATUS_RUNNING"
 msgstr "Race in progress"
@@ -1332,11 +1347,32 @@ msgstr "Take this race"
 msgid "UI_RACE_OFFER_LINE"
 msgstr "%s · %s · %s"
 
+msgid "UI_RACE_OFFER_VIBE_BOSS"
+msgstr "Finale · big purse"
+
+msgid "UI_RACE_OFFER_VIBE_ELITE"
+msgstr "Elite field"
+
+msgid "UI_RACE_OFFER_VIBE_EVENT"
+msgstr "Event rules"
+
+msgid "UI_RACE_OFFER_VIBE_SAFE"
+msgstr "Calmer field"
+
+msgid "UI_RACE_OFFER_VIBE_RISKY"
+msgstr "Spicy field"
+
+msgid "UI_RACE_OFFER_VIBE_BALANCED"
+msgstr "Balanced field"
+
+msgid "UI_RACE_OFFER_REWARD_REMINDER"
+msgstr "Purse: %s"
+
 msgid "TOOLTIP_RACE_OFFER_CONFIRM"
 msgstr "Head to the paddock for this race."
 
 msgid "TOOLTIP_RACE_OFFER_LIST"
-msgstr "Track, risk tone, and race format."
+msgstr "Pick a card for your next race."
 
 msgid "UI_PRE_RACE_DETAILS_MORE"
 msgstr "Details"
@@ -1575,6 +1611,9 @@ msgstr "[b]%s[/b] (%s)\n%s\n\n[b]%s[/b] • %s\n%s"
 msgid "TRACK_PREVIEW_STATS_QUAL"
 msgstr "Humidity %d%% • Heat %d%% • Turns %d"
 
+msgid "TRACK_PREVIEW_STATS_WEATHER"
+msgstr "Humidity %d%% • Heat %d%%"
+
 msgid "TRACK_PREVIEW_ODDS_SPREAD_HINT"
 msgstr "From race 2 on, win odds spread out more."
 
@@ -1676,6 +1715,9 @@ msgstr "Coins"
 
 msgid "UI_PRE_RACE_YOUR_PICK"
 msgstr "Your pick"
+
+msgid "UI_PRE_RACE_HERO_HEADLINE"
+msgstr "Your isopod: %s"
 
 msgid "UI_TRAIT_RARITY_TIP"
 msgstr "Rarity %d • %s"
@@ -1852,7 +1894,10 @@ msgid "UI_PRE_RACE_EVENT_STRIP"
 msgstr "Before start: %s — %s"
 
 msgid "UI_PRE_RACE_EXTRA_BETS_HEADER"
-msgstr "Side bets (meta)"
+msgstr "Side bets"
+
+msgid "UI_PRE_RACE_EXTRA_BETS_TIP"
+msgstr "Optional bonus bets with fixed stakes. Unlock more in the meta hub."
 
 msgid "UI_PRE_RACE_EXTRA_EXACTA"
 msgstr "Exacta"

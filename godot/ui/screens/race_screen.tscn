@@ -24,9 +24,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_bottom = 16
 
 [node name="Layout" type="VBoxContainer" parent="SafeArea"]
 layout_mode = 2
@@ -37,9 +37,9 @@ layout_mode = 2
 
 [node name="RaceViewport" type="PanelContainer" parent="SafeArea/Layout"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 300)
+custom_minimum_size = Vector2(0, 380)
 size_flags_vertical = 3
-theme_type_variation = &"PanelCard"
+theme_type_variation = &"TerrariumPanel"
 
 [node name="RaceScene" parent="SafeArea/Layout/RaceViewport" instance=ExtResource("6")]
 layout_mode = 1
@@ -51,7 +51,7 @@ grow_vertical = 2
 
 [node name="RaceLegendBar" type="PanelContainer" parent="SafeArea/Layout"]
 layout_mode = 2
-theme_type_variation = &"PanelCard"
+theme_type_variation = &"PanelInset"
 
 [node name="LegendMargin" type="MarginContainer" parent="SafeArea/Layout/RaceLegendBar"]
 layout_mode = 2
@@ -67,7 +67,7 @@ theme_override_constants/separation = 6
 [node name="LegendTitle" type="Label" parent="SafeArea/Layout/RaceLegendBar/LegendMargin/LegendVBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.82, 0.88, 0.94, 1)
+theme_override_colors/font_color = Color(0.72, 0.94, 0.86, 1)
 text = "UI_RACE_LEGEND_TITLE"
 
 [node name="LegendFlow" type="HFlowContainer" parent="SafeArea/Layout/RaceLegendBar/LegendMargin/LegendVBox"]

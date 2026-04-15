@@ -588,6 +588,25 @@ func localized_meta_summary() -> String:
 	return "%s\nTW: %d" % [tr("META_SUMMARY_LINE") % [runs_total, runs_won, winrate, best_budget], tw_balance]
 
 
+## Kompakte Run-Statistik (ohne TW — TW steht im Header). Ohne „Runs gesamt“ — Fokus Siegquote / Best Budget / Siege.
+func localized_profile_runs_line() -> String:
+	var runs_total := int(profile_stats.get("runs_total", 0))
+	var runs_won := int(profile_stats.get("runs_won", 0))
+	var best_budget := int(profile_stats.get("best_budget", BASELINE_BUDGET))
+	var winrate := (float(runs_won) / float(runs_total)) * 100.0 if runs_total > 0 else 0.0
+	return tr("META_PROFILE_SNAPSHOT") % [winrate, best_budget, runs_won]
+
+
+## Meta-Screen: Pool-Fortschritt + letzter Run-TW — ohne lange Historie/Codex-Rohlisten.
+func localized_meta_snapshot_tagline() -> String:
+	var lines: Array[String] = []
+	lines.append(localized_unlock_summary())
+	if not run_history.is_empty():
+		var entry: Dictionary = run_history[0]
+		lines.append(tr("UI_META_LAST_RUN_TW") % int(entry.get("tw_earned", 0)))
+	return "\n".join(lines)
+
+
 func localized_unlock_summary() -> String:
 	var tracks := PackedStringArray(profile_unlocks.get("tracks", PackedStringArray())).size()
 	var relics := PackedStringArray(profile_unlocks.get("relics", PackedStringArray())).size()

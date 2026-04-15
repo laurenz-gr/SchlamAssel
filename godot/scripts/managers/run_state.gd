@@ -246,7 +246,7 @@ func active_loadout_bbcode() -> String:
 		return "[i]%s[/i]" % tr("RUN_LOADOUT_EMPTY")
 	var parts: Array[String] = []
 	for s in chips:
-		parts.append("• %s" % s)
+		parts.append("- %s" % s)
 	return "\n".join(parts)
 
 
@@ -716,9 +716,14 @@ func _generate_race_offers() -> void:
 	race_offers.clear()
 	if current_race_index >= RACES_PER_RUN:
 		return
-	var count: int = 3 + (rng.randi() % 2)
+	var target_count: int = 3 + (rng.randi() % 2)
 	var risk_profiles: PackedStringArray = ["safe", "balanced", "risky"]
-	for i in count:
+	var seen: Dictionary = {}
+	var guard: int = 0
+	var max_attempts: int = target_count * 14
+	while race_offers.size() < target_count and guard < max_attempts:
+		guard += 1
+		var i := race_offers.size()
 		var risk: String = risk_profiles[i % risk_profiles.size()]
 		if i >= risk_profiles.size():
 			risk = risk_profiles[rng.randi_range(0, risk_profiles.size() - 1)]
@@ -730,13 +735,17 @@ func _generate_race_offers() -> void:
 		elif risk == "balanced" and rng.randf() < 0.35:
 			node_type = "event"
 		var offer := {
-			"id": "race_%d_%d_%s" % [current_race_index, i, risk],
+			"id": "race_%d_%d_%s_%d" % [current_race_index, i, risk, guard],
 			"type": node_type,
 			"risk": risk,
 			"reward_hint": _node_reward_hint(risk),
 			"seed": rng.randi(),
 		}
 		offer["track_path"] = RunBranchResolver.candidate_track_path_for_offer(offer, self)
+		var fp := "%s|%s|%s" % [str(offer.get("track_path", "")), risk, node_type]
+		if seen.has(fp):
+			continue
+		seen[fp] = true
 		race_offers.append(offer)
 
 

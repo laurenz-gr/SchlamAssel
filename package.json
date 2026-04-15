@@ -9,10 +9,12 @@
     "test:watch": "vitest",
     "demo": "tsx src/cli/demoRace.ts",
     "play": "tsx src/cli/playInteractive.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "web": "python3 -m http.server 4173 -d ."
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "playwright": "^1.59.1",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^3.0.2"

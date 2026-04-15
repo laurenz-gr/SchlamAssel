@@ -35,6 +35,7 @@ var _place_odds: PackedFloat32Array = PackedFloat32Array()
 @onready var _loadout_flow: HFlowContainer = $SafeArea/Layout/LoadoutRow/LoadoutFlow
 @onready var _pre_event_strip: Label = $SafeArea/Layout/PreEventStrip
 @onready var _extra_bets_box: VBoxContainer = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/ExtraBetsBox
+@onready var _extra_bets_header: Label = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/ExtraBetsBox/ExtraHeader
 @onready var _exacta_check: CheckBox = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/ExtraBetsBox/ExactaRow/ExactaCheck
 @onready var _exacta_second: OptionButton = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/ExtraBetsBox/ExactaRow/ExactaSecond
 @onready var _split_check: CheckBox = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/ExtraBetsBox/SplitCheck
@@ -91,6 +92,8 @@ func _ready() -> void:
 	_apply_viewport_layout()
 	if _loadout_title:
 		_loadout_title.text = tr("UI_RUN_LOADOUT_TITLE")
+	if _extra_bets_header:
+		_extra_bets_header.tooltip_text = tr("UI_PRE_RACE_EXTRA_BETS_TIP")
 	present_from_state()
 
 
@@ -199,7 +202,7 @@ func present_from_state() -> void:
 		_pre_event_strip.text = "\n".join(strip_parts)
 
 	refresh_run_header_only()
-	_loadout_row.visible = false
+	_loadout_row.visible = true
 
 	_participants_label.text = tr("UI_PRE_RACE_PARTICIPANTS_ROSTER")
 
@@ -241,7 +244,7 @@ func present_from_state() -> void:
 func _play_pre_event_audio(event_id: String) -> void:
 	var sfx_id := str(_PRE_EVENT_SFX_BY_ID.get(event_id, ""))
 	if not sfx_id.is_empty() and AudioManager.has_event(sfx_id):
-		AudioManager.play_event(sfx_id, {"volume_db": -12.0})
+		AudioManager.play_event(sfx_id, {"volume_db": -9.0})
 
 
 func _refresh_loadout_strip() -> void:
@@ -287,7 +290,7 @@ func _on_roster_selected(idx: int) -> void:
 	_sync_bet_picks_after_roster_change(_roster_idx_before_select, clamped)
 	_roster.set_highlight_only(clamped)
 	if AudioManager.has_event("ui.card.flip"):
-		AudioManager.play_event("ui.card.flip", {"volume_db": -13.0})
+		AudioManager.play_event("ui.card.flip", {"volume_db": -9.0})
 	_refresh_extra_bets_ui(clamped)
 	_refresh_selected_panels(clamped)
 	_normalize_bet_stakes()
@@ -453,7 +456,7 @@ func _refresh_selected_panels(idx: int) -> void:
 	var selected_assel: AsselData = _assels[idx]
 	var win_p: float = _win_probs[idx] if idx < _win_probs.size() else 0.18
 	if _hero_line:
-		_hero_line.text = selected_assel.localized_name()
+		_hero_line.text = tr("UI_PRE_RACE_HERO_HEADLINE") % selected_assel.localized_name()
 	_details_label.text = ""
 	_details_label.tooltip_text = ""
 

@@ -179,6 +179,8 @@ func _shot_result(vp: SubViewport, host: Control, out_dir: String, locale: Strin
 				"summary_bb": tr("UI_RESULT_EMPTY"),
 				"summary_one_line": "Payout +0 · Rank 3/6",
 				"why_bb": tr("UI_RESULT_REASON_LOSS"),
+				"why_bb_short": tr("UI_RESULT_REASON_LOSS"),
+				"why_bb_full": tr("UI_RESULT_REASON_LOSS"),
 				"finish_summary": {
 					"winner_name": "…",
 					"your_pick_name": "…",

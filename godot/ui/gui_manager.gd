@@ -18,17 +18,16 @@ const UI_SCREENS := {
 const OVERLAY_PAUSE := &"pause"
 const OVERLAY_CONFIRM := &"confirm"
 
-## Alle Schichten, die beim Screenwechsel nicht „mitlaufen“ sollen.
+## Race-/UI-Ambience, die pro Screen neu synchronisiert wird (nicht der globale Soundtrack).
 const _AMBIENCE_LOOPS_TO_SYNC: Array[String] = [
-	"music.title.loop",
-	"music.ambient.terrarium.loop",
-	"music.race.loop",
-	"music.race.tense.loop",
-	"music.shop.loop",
 	"race.crowd.loop",
 	"race.scuttle.loop",
 	"ambience.heat_lamp.buzz",
 ]
+
+const _GLOBAL_SOUNDTRACK_EVENT := "music.soundtrack.loop"
+const _SHOP_MUSIC_EVENT := "music.shop.loop"
+const _CREDITS_MUSIC_EVENT := "music.credits.loop"
 
 const ASSEL_PATHS: Array[String] = [
 	"res://data/assels/moosblitz.tres",
@@ -72,6 +71,7 @@ var _last_result_reason: String = ""
 var _last_result_summary_bb: String = ""
 var _last_result_summary_one_line: String = ""
 var _last_result_why_bb: String = ""
+var _last_result_why_bb_short: String = ""
 var _mid_event_kinds: PackedStringArray = PackedStringArray()
 var _last_end_run_victory: bool = false
 var _pending_reopen_pause: bool = false
@@ -250,29 +250,40 @@ func _stop_ambience_for_screen_change() -> void:
 
 func _sync_screen_music(screen_id: StringName) -> void:
 	_stop_ambience_for_screen_change()
+	if screen_id != UI_SCREENS.shop and AudioManager.has_event(_SHOP_MUSIC_EVENT):
+		AudioManager.stop_event(_SHOP_MUSIC_EVENT)
+	if screen_id != UI_SCREENS.info and AudioManager.has_event(_CREDITS_MUSIC_EVENT):
+		AudioManager.stop_event(_CREDITS_MUSIC_EVENT)
 	match screen_id:
-		UI_SCREENS.title, UI_SCREENS.menu:
-			if AudioManager.has_event("music.title.loop"):
-				AudioManager.play_event("music.title.loop", {"volume_db": -8.0})
-		UI_SCREENS.race_offer_select, UI_SCREENS.pre_race:
-			if AudioManager.has_event("music.ambient.terrarium.loop"):
-				AudioManager.play_event("music.ambient.terrarium.loop", {"volume_db": -12.0})
-		UI_SCREENS.race:
-			var event_id := "music.race.loop"
-			if RunState.current_race_index >= RunState.RACES_PER_RUN - 1:
-				event_id = "music.race.tense.loop"
-			if RunState.special_rule_flags.has("rule_boss_phases") and AudioManager.has_event("music_special_terrarium_gauntlet_loop"):
-				event_id = "music_special_terrarium_gauntlet_loop"
-			if AudioManager.has_event(event_id):
-				AudioManager.play_event(event_id, {"volume_db": -10.0})
 		UI_SCREENS.shop:
-			if AudioManager.has_event("music.shop.loop"):
-				AudioManager.play_event("music.shop.loop", {"volume_db": -11.0})
-		UI_SCREENS.result, UI_SCREENS.meta, UI_SCREENS.end_run, UI_SCREENS.settings, UI_SCREENS.info:
-			if AudioManager.has_event("music.ambient.terrarium.loop"):
-				AudioManager.play_event("music.ambient.terrarium.loop", {"volume_db": -16.0})
+			if AudioManager.has_event(_GLOBAL_SOUNDTRACK_EVENT):
+				AudioManager.stop_event(_GLOBAL_SOUNDTRACK_EVENT)
+			if AudioManager.has_event(_SHOP_MUSIC_EVENT):
+				AudioManager.play_event(_SHOP_MUSIC_EVENT, {"volume_db": -10.0})
+		UI_SCREENS.info:
+			if AudioManager.has_event(_GLOBAL_SOUNDTRACK_EVENT):
+				AudioManager.stop_event(_GLOBAL_SOUNDTRACK_EVENT)
+			if AudioManager.has_event(_CREDITS_MUSIC_EVENT):
+				AudioManager.play_event(_CREDITS_MUSIC_EVENT, {"volume_db": -14.0})
+		UI_SCREENS.title, UI_SCREENS.menu:
+			_play_global_soundtrack_if_available(-8.0)
+		UI_SCREENS.race_offer_select, UI_SCREENS.pre_race:
+			_play_global_soundtrack_if_available(-12.0)
+		UI_SCREENS.race:
+			var db := -10.0
+			if RunState.special_rule_flags.has("rule_boss_phases"):
+				db = -16.0
+			_play_global_soundtrack_if_available(db)
+		UI_SCREENS.result, UI_SCREENS.meta, UI_SCREENS.end_run, UI_SCREENS.settings:
+			_play_global_soundtrack_if_available(-16.0)
 		_:
 			pass
+
+
+func _play_global_soundtrack_if_available(volume_db: float) -> void:
+	if not AudioManager.has_event(_GLOBAL_SOUNDTRACK_EVENT):
+		return
+	AudioManager.play_event(_GLOBAL_SOUNDTRACK_EVENT, {"volume_db": volume_db})
 
 
 func _on_scale_root_resized() -> void:
@@ -451,7 +462,8 @@ func _on_race_completed(order: Array[int]) -> void:
 	if not extra_line.is_empty():
 		_last_result_summary_bb += "\n\n[i]%s[/i]" % extra_line
 	_last_result_summary_one_line = _format_result_summary_one_screen(player_rank, total_payout, assels.size())
-	_last_result_why_bb = _format_result_why_bb(order, assels)
+	_last_result_why_bb_short = _format_result_why_bb_short(order, assels)
+	_last_result_why_bb = _format_result_why_bb_full(order, assels)
 	_last_result_summary = _last_result_summary_bb
 	_last_result_reason = _last_result_why_bb
 	var summary_extra := _finish_summary_payload(order, assels, player_rank, total_payout, win_hit, place_hit, place_slots)
@@ -462,6 +474,8 @@ func _on_race_completed(order: Array[int]) -> void:
 		"summary_bb": _last_result_summary_bb,
 		"summary_one_line": _last_result_summary_one_line,
 		"why_bb": _last_result_why_bb,
+		"why_bb_short": _last_result_why_bb_short,
+		"why_bb_full": _last_result_why_bb,
 		"finish_summary": summary_extra,
 	}
 	RunState.save_resume_snapshot("result")
@@ -530,7 +544,31 @@ func _format_result_summary_one_screen(player_rank: int, payout: int, field_size
 	return tr("UI_RESULT_SUMMARY_ONE_SCREEN") % [player_rank, field_size, payout]
 
 
-func _format_result_why_bb(order: Array[int], assels: Array[AsselData]) -> String:
+func _format_result_why_bb_short(order: Array[int], assels: Array[AsselData]) -> String:
+	var track_res: Resource = RunState.selected_track
+	if track_res == null or not (track_res is TrackData):
+		return tr("UI_RESULT_REASON_LOSS") if not _last_race_won else tr("UI_RESULT_REASON_WIN")
+	var t := track_res as TrackData
+	var pick_idx := RunState.win_bet_target
+	if pick_idx < 0 or pick_idx >= assels.size():
+		pick_idx = clampi(RunState.player_assel_index, 0, maxi(0, assels.size() - 1))
+	var picked: AsselData = assels[pick_idx]
+	var para := OddsCalculator.result_why_paragraph(picked, t, RunState, pick_idx, order, _mid_event_kinds)
+	var lines := para.split("\n", false)
+	var short_parts: Array[String] = []
+	for i in mini(2, lines.size()):
+		var s := str(lines[i]).strip_edges()
+		if not s.is_empty():
+			short_parts.append(s)
+	if short_parts.is_empty():
+		return tr("UI_RESULT_REASON_LOSS") if not _last_race_won else tr("UI_RESULT_REASON_WIN")
+	var joined := " · ".join(short_parts)
+	if joined.length() > 220:
+		return joined.substr(0, 217).strip_edges() + "…"
+	return joined
+
+
+func _format_result_why_bb_full(order: Array[int], assels: Array[AsselData]) -> String:
 	var track_res: Resource = RunState.selected_track
 	if track_res == null or not (track_res is TrackData):
 		return tr("UI_RESULT_REASON_LOSS") if not _last_race_won else tr("UI_RESULT_REASON_WIN")
@@ -553,7 +591,7 @@ func _format_result_why_bb(order: Array[int], assels: Array[AsselData]) -> Strin
 		)
 		var cap := mini(1, pm.size())
 		for i in cap:
-			parts.append("• %s" % pm[i])
+			parts.append(str(pm[i]))
 	var joined := "\n\n".join(parts)
 	if joined.length() > 420:
 		return joined.substr(0, 417) + "…"
@@ -618,7 +656,7 @@ func _on_shop_purchase(item_path: String, cost: int) -> void:
 		return
 	RunState.budget -= buy_cost
 	if AudioManager.has_event("shop.upgrade.choose"):
-		AudioManager.play_event("shop.upgrade.choose", {"volume_db": -11.0})
+		AudioManager.play_event("shop.upgrade.choose", {"volume_db": -8.0})
 	if ResourceLoader.exists(item_path):
 		var loaded: Resource = load(item_path)
 		if loaded is UpgradeData:
@@ -703,7 +741,7 @@ func _on_open_settings() -> void:
 func _play_post_event_audio(event_id: String) -> void:
 	var sfx_id := str(_POST_EVENT_SFX_BY_ID.get(event_id, ""))
 	if not sfx_id.is_empty() and AudioManager.has_event(sfx_id):
-		AudioManager.play_event(sfx_id, {"volume_db": -11.0})
+		AudioManager.play_event(sfx_id, {"volume_db": -9.0})
 
 
 func _on_open_info() -> void:
@@ -840,12 +878,16 @@ func _refresh_visible_screen() -> void:
 			_race.call("present_from_state")
 		UI_SCREENS.result:
 			if RunState.last_result_payload.is_empty():
+				var why_f := _last_result_why_bb if _last_result_why_bb != "" else tr("UI_RESULT_REASON_LOSS")
+				var why_s := _last_result_why_bb_short if _last_result_why_bb_short != "" else why_f
 				_result.call("present_payload", {
 					"player_won": _last_race_won,
 					"budget_after": RunState.budget,
 					"summary_bb": _last_result_summary_bb if _last_result_summary_bb != "" else tr("UI_RESULT_EMPTY"),
 					"summary_one_line": _last_result_summary_one_line,
-					"why_bb": _last_result_why_bb if _last_result_why_bb != "" else tr("UI_RESULT_REASON_LOSS"),
+					"why_bb": why_f,
+					"why_bb_short": why_s,
+					"why_bb_full": why_f,
 				})
 			else:
 				_result.call("present_payload", RunState.last_result_payload)

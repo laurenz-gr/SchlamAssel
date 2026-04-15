@@ -6,8 +6,8 @@ signal unlock_purchased(unlock_name: String)
 
 @onready var _header: Control = $SafeArea/Layout/HeaderBar
 @onready var _stat: Control = $SafeArea/Layout/ProgressRows/StatRow
-@onready var _tw_stat: Control = $SafeArea/Layout/ProgressRows/TwRow
 @onready var _unlock_history: Control = $SafeArea/Layout/UnlockHistory
+@onready var _unlock_shop: PanelContainer = $SafeArea/Layout/UnlockShop
 @onready var _challenge_panel: VBoxContainer = $SafeArea/Layout/ChallengePanel
 @onready var _challenge_title: Label = $SafeArea/Layout/ChallengePanel/ChallengeTitle
 @onready var _challenge_hint: Label = $SafeArea/Layout/ChallengePanel/ChallengeHint
@@ -36,7 +36,7 @@ func present_from_state() -> void:
 		_entry_tween.kill()
 		_entry_tween = null
 	_shop_title.text = tr("UI_META_PROGRESSION_TITLE")
-	_shop_hint.text = tr("UI_META_PROGRESSION_HINT")
+	_shop_hint.visible = false
 	_challenge_title.text = tr("UI_META_CHALLENGES_TITLE")
 	_challenge_hint.text = tr("UI_META_CHALLENGES_HINT")
 	_header.call("present", {
@@ -47,16 +47,11 @@ func present_from_state() -> void:
 		"show_tw": true,
 		"tw_balance": GameState.get_tw_balance(),
 	})
-	_stat.call("present", {"title": GameState.localized_meta_summary()})
-	_tw_stat.call("present", {"title": tr("UI_META_TW_BALANCE") % GameState.get_tw_balance()})
-	var hist_limit := 8 if GameState.has_meta_unlock("unlock.comfort_event_log_plus") else 3
-	var hist := "%s\n%s" % [
-		GameState.localized_unlock_summary(),
-		GameState.localized_recent_history(hist_limit),
-	]
-	if GameState.has_meta_unlock("auto.meta_codex_unlock"):
-		hist = "%s\n\n%s" % [hist, GameState.localized_meta_codex_stub()]
-	_unlock_history.call("present", {"title": hist})
+	_stat.call("present", {"title": GameState.localized_profile_runs_line()})
+	_unlock_history.call("present", {
+		"title_key": "UI_META_POOL_STATUS_TITLE",
+		"tagline": GameState.localized_meta_snapshot_tagline(),
+	})
 	_rebuild_challenge_toggles()
 	_rebuild_unlock_rows()
 
@@ -68,12 +63,10 @@ func play_entry_motion() -> void:
 	var items: Array[CanvasItem] = []
 	items.append(_header as CanvasItem)
 	items.append(_stat as CanvasItem)
-	items.append(_tw_stat as CanvasItem)
-	items.append(_unlock_history as CanvasItem)
+	items.append(_unlock_shop as CanvasItem)
 	if _challenge_panel.visible:
 		items.append(_challenge_panel as CanvasItem)
-	items.append(_shop_title as CanvasItem)
-	items.append(_shop_hint as CanvasItem)
+	items.append(_unlock_history as CanvasItem)
 	var row_items: Array[CanvasItem] = []
 	for c in _unlock_rows.get_children():
 		if c == _row_template:
@@ -179,8 +172,15 @@ func _on_buy_row_pressed(_card: PanelContainer, unlock_id: String) -> void:
 	if not GameState.purchase_meta_unlock(unlock_id):
 		return
 	var label := GameState.localized_meta_unlock_label(unlock_id)
-	_stat.call("present", {"title": GameState.localized_meta_summary()})
-	_tw_stat.call("present", {"title": tr("UI_META_TW_BALANCE") % GameState.get_tw_balance()})
+	_stat.call("present", {"title": GameState.localized_profile_runs_line()})
+	_header.call("present", {
+		"title_key": "UI_SCREEN_META_TITLE",
+		"budget": RunState.budget,
+		"race_index": maxi(1, RunState.current_race_index + 1),
+		"race_total": RunState.RACES_PER_RUN,
+		"show_tw": true,
+		"tw_balance": GameState.get_tw_balance(),
+	})
 	_play_purchase_feedback_tw_only()
 	_rebuild_challenge_toggles()
 	_rebuild_unlock_rows()
@@ -207,13 +207,13 @@ func _rebuild_challenge_toggles() -> void:
 
 func _on_challenge_toggle(pressed: bool, challenge_id: String) -> void:
 	GameState.set_challenge_active(challenge_id, pressed)
-	_stat.call("present", {"title": GameState.localized_meta_summary()})
+	_stat.call("present", {"title": GameState.localized_profile_runs_line()})
 
 
 func _play_purchase_feedback_tw_only() -> void:
 	if _feedback_tween != null and _feedback_tween.is_valid():
 		_feedback_tween.kill()
-	_tw_stat.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	_unlock_shop.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	_feedback_tween = create_tween()
-	_feedback_tween.tween_property(_tw_stat, "modulate", Color(0.88, 1.0, 0.9, 1.0), 0.08)
-	_feedback_tween.tween_property(_tw_stat, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.14)
+	_feedback_tween.tween_property(_unlock_shop, "modulate", Color(0.92, 1.0, 0.94, 1.0), 0.08)
+	_feedback_tween.tween_property(_unlock_shop, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.14)

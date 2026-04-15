@@ -1,6 +1,9 @@
 [gd_resource type="Theme" format=3 uid="uid://cosp6m5gkdl17"]
 
 [ext_resource type="Texture2D" uid="uid://200720yu8kjh" path="res://assets/ui/ui_stall_panel.png" id="2_stall_panel_tex"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_glass_panel.png" id="3_glass_panel_tex"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_glass_panel_selected.png" id="4_glass_panel_selected_tex"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_glass_label.png" id="5_glass_label_tex"]
 
 [sub_resource type="StyleBoxFlat" id="13"]
 content_margin_left = 14.0
@@ -245,6 +248,39 @@ texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
 
+[sub_resource type="StyleBoxTexture" id="18"]
+texture = ExtResource("3_glass_panel_tex")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="19"]
+texture = ExtResource("4_glass_panel_selected_tex")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="20"]
+texture = ExtResource("5_glass_label_tex")
+texture_margin_left = 10.0
+texture_margin_top = 8.0
+texture_margin_right = 10.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+
 [resource]
 BannerHeader/base_type = &"PanelContainer"
 BannerHeader/styles/panel = SubResource("13")
@@ -267,6 +303,12 @@ Chip/base_type = &"PanelContainer"
 Chip/styles/panel = SubResource("9")
 FooterBar/base_type = &"PanelContainer"
 FooterBar/styles/panel = SubResource("15")
+GlassLabel/base_type = &"PanelContainer"
+GlassLabel/styles/panel = SubResource("20")
+GlassPanel/base_type = &"PanelContainer"
+GlassPanel/styles/panel = SubResource("18")
+GlassPanelSelected/base_type = &"PanelContainer"
+GlassPanelSelected/styles/panel = SubResource("19")
 HBoxContainer/constants/separation = 12
 Label/colors/font_color = Color(0.94902, 0.960784, 0.968627, 1)
 Label/font_sizes/font_size = 13
@@ -288,5 +330,5 @@ PanelToast/styles/panel = SubResource("5")
 PanelTooltip/base_type = &"PanelContainer"
 PanelTooltip/styles/panel = SubResource("4")
 TerrariumPanel/base_type = &"PanelContainer"
-TerrariumPanel/styles/panel = SubResource("17")
+TerrariumPanel/styles/panel = SubResource("18")
 VBoxContainer/constants/separation = 12

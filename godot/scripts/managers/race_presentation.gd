@@ -8,6 +8,7 @@ var _vfx_by_kind: Dictionary = {}
 var _loops_started: bool = false
 var _mid_event_audio_global_cooldown_until_ms: int = 0
 var _mid_event_audio_by_kind_until_ms: Dictionary = {}
+var _rng := RandomNumberGenerator.new()
 
 const _MID_EVENT_TRACKMOD_SFX: Dictionary = {
 	"drop": "sfx_trackmod_wet_pockets_01",
@@ -29,6 +30,7 @@ const _MID_EVENT_TRAIT_SFX: Dictionary = {
 
 
 func _ready() -> void:
+	_rng.randomize()
 	_reload_vfx_manifest()
 
 
@@ -115,29 +117,40 @@ func _play_mid_event_audio(kind: String) -> void:
 	var by_kind_until := int(_mid_event_audio_by_kind_until_ms.get(kind, 0))
 	if now < by_kind_until:
 		return
-	_mid_event_audio_global_cooldown_until_ms = now + 420
-	_mid_event_audio_by_kind_until_ms[kind] = now + 900
+	_mid_event_audio_global_cooldown_until_ms = now + 820
+	_mid_event_audio_by_kind_until_ms[kind] = now + 1650
 	match kind:
 		"drop":
-			_play_if_exists("race.moisture.splash", {"volume_db": -7.0})
+			_play_if_exists("race.moisture.splash", {"volume_db": -12.0})
 		"heat":
-			_play_if_exists("race.assel.stress", {"volume_db": -8.0})
+			_play_if_exists("race.assel.stress", {"volume_db": -13.0})
 		"gravel":
-			_play_if_exists("race.assel.collision", {"volume_db": -7.0})
+			_play_if_exists("race.assel.collision", {"volume_db": -12.0})
 		"food":
-			_play_if_exists("race.crumb.pickup", {"volume_db": -8.0})
+			_play_if_exists("race.crumb.pickup", {"volume_db": -12.0})
 		"pack":
-			_play_if_exists("race.assel.stumble", {"volume_db": -8.0})
+			_play_if_exists("race.assel.stumble", {"volume_db": -12.0})
 		"draft":
-			_play_if_exists("race.crowd.cheer.small", {"volume_db": -10.0})
+			_play_if_exists("race.crowd.cheer.small", {"volume_db": -14.0})
 		_:
 			pass
 	var trackmod_sfx := str(_MID_EVENT_TRACKMOD_SFX.get(kind, ""))
-	if not trackmod_sfx.is_empty():
-		_play_if_exists(trackmod_sfx, {"volume_db": -4.5})
 	var trait_sfx := str(_MID_EVENT_TRAIT_SFX.get(kind, ""))
+	var layered_candidates: Array[Dictionary] = []
+	if not trackmod_sfx.is_empty():
+		layered_candidates.append({"event_id": trackmod_sfx, "volume_db": -11.0})
 	if not trait_sfx.is_empty():
-		_play_if_exists(trait_sfx, {"volume_db": -5.0})
+		layered_candidates.append({"event_id": trait_sfx, "volume_db": -12.0})
+	if layered_candidates.is_empty():
+		return
+	# Zusätzliche Layer nur gelegentlich, damit Mid-Events nicht akustisch überfrachten.
+	if _rng.randf() > 0.55:
+		return
+	var chosen := layered_candidates[_rng.randi_range(0, layered_candidates.size() - 1)] as Dictionary
+	var chosen_event_id := str(chosen.get("event_id", ""))
+	if chosen_event_id.is_empty():
+		return
+	_play_if_exists(chosen_event_id, {"volume_db": float(chosen.get("volume_db", -8.0))})
 
 
 func _spawn_mid_event_vfx_fallback(kind: String, race_canvas: CanvasItem) -> void:
@@ -163,16 +176,16 @@ func _spawn_mid_event_vfx_fallback(kind: String, race_canvas: CanvasItem) -> voi
 func on_finish_line() -> void:
 	stop_race_ambience()
 	if AudioManager.has_event("race.finish.line"):
-		AudioManager.play_event("race.finish.line", {"volume_db": -2.0})
+		AudioManager.play_event("race.finish.line", {"volume_db": -4.0})
 
 
 func on_rank_change(previous_rank: int, new_rank: int) -> void:
 	if previous_rank < 1 or new_rank < 1:
 		return
 	if new_rank == 1 and previous_rank > 1 and AudioManager.has_event("race.lead.change"):
-		AudioManager.play_event("race.lead.change", {"volume_db": -3.0})
+		AudioManager.play_event("race.lead.change", {"volume_db": -5.0})
 	elif _is_notable_rank_change(previous_rank, new_rank) and new_rank < previous_rank and AudioManager.has_event("race.overtake.swish"):
-		AudioManager.play_event("race.overtake.swish", {"volume_db": -4.0})
+		AudioManager.play_event("race.overtake.swish", {"volume_db": -6.0})
 
 
 func is_notable_rank_change(previous_rank: int, new_rank: int) -> bool:

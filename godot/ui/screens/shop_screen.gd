@@ -13,8 +13,10 @@ var _purchase_committing: bool = false
 var _last_preview_sound_index: int = -1
 
 @onready var _header: Control = $SafeArea/Layout/HeaderBar
+@onready var _loadout_row: Control = $SafeArea/Layout/LoadoutRow
 @onready var _loadout_flow: HFlowContainer = $SafeArea/Layout/LoadoutRow/LoadoutFlow
 @onready var _loadout_title: Label = $SafeArea/Layout/LoadoutRow/LoadoutTitle
+@onready var _hint_row: Control = $SafeArea/Layout/HintRow
 @onready var _hint: Label = $SafeArea/Layout/HintRow/ShopHint
 @onready var _reroll_button: Button = $SafeArea/Layout/HintRow/RerollButton
 @onready var _cards_row: HBoxContainer = $SafeArea/Layout/Cards
@@ -121,12 +123,12 @@ func _on_reroll_pressed() -> void:
 		return
 	RunState.shop_offer_rerolls_remaining -= 1
 	if AudioManager.has_event(_SHOP_SELECT_EVENT_ID):
-		AudioManager.play_event(_SHOP_SELECT_EVENT_ID, {"volume_db": -14.0})
+		AudioManager.play_event(_SHOP_SELECT_EVENT_ID, {"volume_db": -10.0})
 	present_from_state()
 
 
 func _reset_shop_layer_opacity() -> void:
-	for n in [_header, _hint, _reroll_button, _cards_row, _footer_row]:
+	for n in [_header, _loadout_row, _hint_row, _hint, _reroll_button, _cards_row, _footer_row]:
 		if n is CanvasItem:
 			var ci := n as CanvasItem
 			ci.modulate = Color(ci.modulate.r, ci.modulate.g, ci.modulate.b, 1.0)
@@ -136,12 +138,16 @@ func _reset_shop_layer_opacity() -> void:
 			cc.modulate = Color(cc.modulate.r, cc.modulate.g, cc.modulate.b, 1.0)
 
 
-## Nur Kopfzeile + Hinweis — Karten/Footer nicht erneut auf alpha 0 setzen (sonst Klicks weg).
 func play_entry_motion() -> void:
 	if _entry_tween != null and _entry_tween.is_valid():
 		_entry_tween.kill()
 	_reset_shop_layer_opacity()
-	var items: Array[CanvasItem] = [_header as CanvasItem]
+	var items: Array[CanvasItem] = []
+	for node in [_header, _loadout_row, _hint_row, _cards_row, _footer_row]:
+		if node is CanvasItem:
+			var ci := node as CanvasItem
+			if ci.visible:
+				items.append(ci)
 	_entry_tween = UiTweenHelpers.stagger_fade_in_canvas_items(
 		items,
 		self,
@@ -292,7 +298,7 @@ func _play_offer_preview_audio(index: int) -> void:
 		return
 	_last_preview_sound_index = index
 	if AudioManager.has_event(_SHOP_SELECT_EVENT_ID):
-		AudioManager.play_event(_SHOP_SELECT_EVENT_ID, {"volume_db": -14.0})
+		AudioManager.play_event(_SHOP_SELECT_EVENT_ID, {"volume_db": -10.0})
 
 
 func _play_offer_confirm_audio(offer: UpgradeData) -> void:

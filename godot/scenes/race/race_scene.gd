@@ -100,8 +100,8 @@ func prepare(assels: Array[AsselData], track: TrackData, run: RunState, player_i
 			var lane_rect := lane as ColorRect
 			lane_rect.size = Vector2(race_width + 40.0, 5.0)
 			lane_rect.position = Vector2(24.0, lane_start_y + float(i) * lane_height + 28.0)
-			var stripe_a := Color(0.12, 0.14, 0.18, 0.42)
-			var stripe_b := Color(0.08, 0.1, 0.14, 0.38)
+			var stripe_a := Color(0.38, 0.82, 0.72, 0.2)
+			var stripe_b := Color(0.18, 0.44, 0.39, 0.24)
 			lane_rect.color = stripe_a if (i % 2 == 0) else stripe_b
 		_lanes_root.add_child(lane)
 	for c in _racers_root.get_children():
@@ -359,9 +359,9 @@ func _cached_event_callout_style(kind: String) -> StyleBoxFlat:
 		return cached as StyleBoxFlat
 	var style := StyleBoxFlat.new()
 	style.bg_color = _event_callout_bg_color(kind)
-	style.border_color = Color(0.96, 0.98, 1.0, 0.18)
+	style.border_color = Color(0.7, 0.96, 0.88, 0.45)
 	style.set_corner_radius_all(6)
-	style.set_border_width_all(1)
+	style.set_border_width_all(2)
 	style.content_margin_left = 2
 	style.content_margin_right = 2
 	style.content_margin_top = 1
@@ -373,19 +373,19 @@ func _cached_event_callout_style(kind: String) -> StyleBoxFlat:
 func _event_callout_bg_color(kind: String) -> Color:
 	match kind:
 		"drop":
-			return Color(0.07, 0.19, 0.25, 0.94)
+			return Color(0.04, 0.22, 0.27, 0.88)
 		"heat":
-			return Color(0.28, 0.12, 0.08, 0.94)
+			return Color(0.36, 0.18, 0.06, 0.9)
 		"gravel":
-			return Color(0.23, 0.19, 0.11, 0.94)
+			return Color(0.25, 0.22, 0.13, 0.9)
 		"food":
-			return Color(0.1, 0.22, 0.12, 0.94)
+			return Color(0.06, 0.25, 0.15, 0.9)
 		"pack":
-			return Color(0.24, 0.12, 0.25, 0.94)
+			return Color(0.18, 0.16, 0.29, 0.9)
 		"draft":
-			return Color(0.08, 0.22, 0.19, 0.94)
+			return Color(0.04, 0.24, 0.2, 0.9)
 		_:
-			return Color(0.12, 0.14, 0.18, 0.94)
+			return Color(0.07, 0.15, 0.17, 0.9)
 
 
 func _event_callout_fg_color(kind: String) -> Color:

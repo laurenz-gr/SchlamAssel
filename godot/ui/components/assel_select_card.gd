@@ -35,7 +35,8 @@ func present(data: Dictionary) -> void:
 	if a == null:
 		return
 	_name_label.text = a.localized_name()
-	_style_label.text = a.localized_species_style()
+	_name_label.tooltip_text = "%s\n%s" % [a.localized_name(), a.localized_species_style()]
+	_style_label.visible = false
 	if t != null and run != null:
 		_hint_label.text = tr(OddsCalculator.presentation_win_chance_bucket_key(win_p)) + " · " + tr(
 			OddsCalculator.presentation_track_fit_tier_key(OddsCalculator.track_fit_score_for_ui(a, t, run))

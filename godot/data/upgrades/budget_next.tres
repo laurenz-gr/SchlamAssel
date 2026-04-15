@@ -7,6 +7,7 @@ script = ExtResource("1")
 upgrade_name = "UPGRADE_BUDGET_NEXT_NAME"
 description = "UPGRADE_BUDGET_NEXT_DESC"
 is_relic = false
+shop_cost = 3
 effect_kind = 1
 effect_value = 3.0
 placeholder_color = Color(0.75, 0.7, 0.35, 1)

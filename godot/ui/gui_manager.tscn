@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://ui/screens/info_screen.tscn" id="23"]
 [ext_resource type="PackedScene" path="res://ui/components/pause_menu_overlay.tscn" id="18"]
 [ext_resource type="PackedScene" path="res://ui/components/confirm_modal.tscn" id="19"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/crowd_bg.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/terrarium_glass_bg.png" id="20"]
 [ext_resource type="Script" path="res://ui/motion/ui_transition_manager.gd" id="21"]
 
 [node name="GuiManager" type="Control"]
@@ -80,7 +80,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.08, 0.1, 0.12, 0.55)
+color = Color(0.04, 0.09, 0.1, 0.38)
 
 [node name="ScreenLayer" type="Control" parent="UiScaleRoot"]
 layout_mode = 1

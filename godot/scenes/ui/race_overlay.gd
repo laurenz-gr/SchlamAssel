@@ -2,6 +2,7 @@ extends Control
 
 @onready var _title: Label = $Panel/Margin/VBox/Header/Title
 @onready var _position: Label = $Panel/Margin/VBox/Header/Position
+@onready var _track_turns: Label = $Panel/Margin/VBox/TrackTurns
 @onready var _trigger: Label = $Panel/Margin/VBox/Trigger
 @onready var _boss_phase_rule: RichTextLabel = $Panel/Margin/VBox/BossPhaseRule
 @onready var _events: RichTextLabel = $Panel/Margin/VBox/Events
@@ -11,13 +12,19 @@ var _player_idx: int = 0
 var _event_lines: Array[String] = []
 
 
-func begin_race(names: PackedStringArray, player_idx: int) -> void:
+func begin_race(names: PackedStringArray, player_idx: int, track_turn_count: int = -1) -> void:
 	_names = names
 	_player_idx = clampi(player_idx, 0, max(0, names.size() - 1))
 	_event_lines.clear()
 	clear_boss_phase_rule()
 	_title.text = tr("UI_RACE_OVERLAY_TITLE")
 	_position.text = tr("UI_RACE_OVERLAY_POSITION") % "-"
+	if _track_turns != null:
+		if track_turn_count >= 0:
+			_track_turns.text = tr("UI_RACE_OVERLAY_TURNS") % track_turn_count
+			_track_turns.visible = true
+		else:
+			_track_turns.visible = false
 	_trigger.text = tr("UI_RACE_OVERLAY_TRIGGER") % "-"
 	_events.text = ""
 

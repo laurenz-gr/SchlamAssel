@@ -4,9 +4,22 @@
   "naming_convention": "{group}_{category}_{event}_{variant}.{ext}",
   "assets": [
     {
+      "id": "music.soundtrack.loop",
+      "category": "music",
+      "filename": "terrarium_derby.mp3",
+      "type": "loop",
+      "loop": true,
+      "priority": "must_have",
+      "scene_usage": [
+        "global_ui_soundtrack"
+      ],
+      "notes": "Ein durchgehender Soundtrack fuer alle Screens (ausser Shop); eine Player-Instanz.",
+      "variations": []
+    },
+    {
       "id": "music.title.loop",
       "category": "music",
-      "filename": "music_title_loop_a.wav",
+      "filename": "terrarium_derby.mp3",
       "type": "loop",
       "loop": true,
       "priority": "must_have",
@@ -14,30 +27,26 @@
         "title",
         "main_menu"
       ],
-      "notes": "Hauptmenü-Loop (WAV, nahtlos).",
-      "variations": [
-        "music_title_loop_b.wav"
-      ]
+      "notes": "Soundtrack Terrarium Derby (MP3, Loop im Code).",
+      "variations": []
     },
     {
       "id": "music.race.loop",
       "category": "music",
-      "filename": "music_race_loop_a.wav",
+      "filename": "terrarium_derby.mp3",
       "type": "loop",
       "loop": true,
       "priority": "must_have",
       "scene_usage": [
         "race"
       ],
-      "notes": "Standard-Race, bouncy und percussiv.",
-      "variations": [
-        "music_race_loop_b.wav"
-      ]
+      "notes": "Soundtrack Terrarium Derby (MP3, Loop im Code).",
+      "variations": []
     },
     {
       "id": "music.race.tense.loop",
       "category": "music",
-      "filename": "music_race_tense_loop_a.wav",
+      "filename": "terrarium_derby.mp3",
       "type": "loop",
       "loop": true,
       "priority": "must_have",
@@ -45,16 +54,13 @@
         "boss_race",
         "tense_race"
       ],
-      "notes": "Dichtere Race-Version mit mehr Dringlichkeit.",
-      "variations": [
-        "music_race_tense_loop_b.wav",
-        "event_risk_01.wav"
-      ]
+      "notes": "Soundtrack Terrarium Derby (MP3, Loop im Code).",
+      "variations": []
     },
     {
       "id": "music.shop.loop",
       "category": "music",
-      "filename": "music_shop_loop_a.wav",
+      "filename": "pebbles_on_the_shelf.mp3",
       "type": "loop",
       "loop": true,
       "priority": "must_have",
@@ -62,16 +68,27 @@
         "shop",
         "upgrade_screen"
       ],
-      "notes": "Leichter und verspielter als Race.",
-      "variations": [
-        "music_shop_loop_b.wav",
-        "event_rare_01.wav"
-      ]
+      "notes": "Pebbles on the Shelf — Shop-/Upgrade-Screen (MP3, Loop im Code).",
+      "variations": []
+    },
+    {
+      "id": "music.credits.loop",
+      "category": "music",
+      "filename": "pebbles_on_the_shelf.mp3",
+      "type": "loop",
+      "loop": true,
+      "priority": "must_have",
+      "scene_usage": [
+        "info",
+        "credits"
+      ],
+      "notes": "Pebbles on the Shelf — Info/Credits (MP3, Loop im Code).",
+      "variations": []
     },
     {
       "id": "music.ambient.terrarium.loop",
       "category": "music",
-      "filename": "music_ambient_terrarium_loop_a.wav",
+      "filename": "terrarium_derby.mp3",
       "type": "loop",
       "loop": true,
       "priority": "nice_to_have",
@@ -79,11 +96,8 @@
         "hub",
         "idle_menu"
       ],
-      "notes": "Optionale ruhige Bed unter UI.",
-      "variations": [
-        "music_ambient_terrarium_loop_b.wav",
-        "event_weather_01.wav"
-      ]
+      "notes": "Soundtrack Terrarium Derby (MP3, Loop im Code).",
+      "variations": []
     },
     {
       "id": "sting.victory.short",
@@ -149,7 +163,11 @@
       ],
       "notes": "Sehr kurz, hohe Nutzungsfrequenz.",
       "variations": [
-        "ui_scroll_01.wav"
+        "ui_scroll_01.wav",
+        "sfx_ui_button_hover_01.wav",
+        "sfx_ui_button_hover_02.wav",
+        "sfx_ui_button_hover_03.wav",
+        "sfx_ui_button_hover_04.wav"
       ]
     },
     {
@@ -164,7 +182,10 @@
       ],
       "notes": "Taktiles Hauptklicksignal.",
       "variations": [
-        "ui_click_02.wav"
+        "ui_click_02.wav",
+        "sfx_ui_button_click_01.wav",
+        "sfx_ui_button_click_02.wav",
+        "sfx_ui_button_click_03.wav"
       ]
     },
     {
@@ -181,7 +202,9 @@
       "notes": "Positive Bestaetigung.",
       "variations": [
         "ui_success_01.wav",
-        "assel_select_01.wav"
+        "assel_select_01.wav",
+        "sfx_ui_confirm_01.wav",
+        "sfx_ui_confirm_02.wav"
       ]
     },
     {
@@ -195,7 +218,10 @@
         "all_ui"
       ],
       "notes": "Neutral-negativer Rueckschritt.",
-      "variations": []
+      "variations": [
+        "sfx_ui_cancel_01.wav",
+        "sfx_ui_cancel_02.wav"
+      ]
     },
     {
       "id": "ui.error",
@@ -211,7 +237,9 @@
       "notes": "Fehlerhinweis mit Cooldown im Code.",
       "variations": [
         "ui_warning_01.wav",
-        "shop_insufficient.wav"
+        "shop_insufficient.wav",
+        "sfx_ui_error_01.wav",
+        "sfx_ui_error_02.wav"
       ]
     },
     {
@@ -227,7 +255,10 @@
       ],
       "notes": "Kartenfeedback fuer Wett- und Trait-Infos.",
       "variations": [
-        "shop_card_hover.wav"
+        "shop_card_hover.wav",
+        "sfx_ui_card_flip_01.wav",
+        "sfx_ui_card_flip_02.wav",
+        "sfx_ui_card_flip_03.wav"
       ]
     },
     {
@@ -241,7 +272,10 @@
         "betting"
       ],
       "notes": "Befriedigender Commit-Moment.",
-      "variations": []
+      "variations": [
+        "sfx_ui_bet_placed_01.wav",
+        "sfx_ui_bet_placed_02.wav"
+      ]
     },
     {
       "id": "bet.odds.reveal",
@@ -255,7 +289,10 @@
         "race_prep"
       ],
       "notes": "Infosichtbarkeit statt harter Impact.",
-      "variations": []
+      "variations": [
+        "sfx_ui_odds_reveal_01.wav",
+        "sfx_ui_odds_reveal_02.wav"
+      ]
     },
     {
       "id": "race.start",
@@ -268,7 +305,10 @@
         "race_start"
       ],
       "notes": "Startimpuls beim GO-Moment.",
-      "variations": []
+      "variations": [
+        "sfx_race_start_01.wav",
+        "sfx_race_start_02.wav"
+      ]
     },
     {
       "id": "race.countdown.tick",
@@ -297,7 +337,10 @@
         "race_mid_events"
       ],
       "notes": "Subtiles Crowd-Feedback fuer kleine Momente.",
-      "variations": []
+      "variations": [
+        "sfx_race_crowd_cheer_small_01.wav",
+        "sfx_race_crowd_cheer_small_02.wav"
+      ]
     },
     {
       "id": "race.crowd.cheer.win",
@@ -310,7 +353,10 @@
         "race_result_win"
       ],
       "notes": "Deutlicher Sieg-Jubel, kurz gehalten.",
-      "variations": []
+      "variations": [
+        "sfx_race_crowd_cheer_win_01.wav",
+        "sfx_race_crowd_cheer_win_02.wav"
+      ]
     },
     {
       "id": "race.assel.scuttle",
@@ -323,12 +369,16 @@
         "race_core_motion"
       ],
       "notes": "Wiederholtes Lauf-/Schabsignal mit No-Repeat-Logik.",
-      "variations": []
+      "variations": [
+        "race_assel_run_01.wav",
+        "assel_idle_01.wav"
+      ],
+      "mix_gain_db": -7.0
     },
     {
       "id": "race.assel.stumble",
       "category": "sfx_race",
-      "filename": "race_stumble_01.wav",
+      "filename": "assel_roll_01.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "must_have",
@@ -337,13 +387,14 @@
       ],
       "notes": "Kurzer Wobble/Fehltritt.",
       "variations": [
-        "race_roll_defense.wav"
-      ]
+        "race_stumble_01.wav"
+      ],
+      "mix_gain_db": -9.0
     },
     {
       "id": "race.assel.collision",
       "category": "sfx_race",
-      "filename": "track_hazard_01.wav",
+      "filename": "assel_hurt_01.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "must_have",
@@ -351,7 +402,10 @@
         "race_events"
       ],
       "notes": "Kurzer Impact mit Kiesanteil.",
-      "variations": []
+      "variations": [
+        "track_hazard_01.wav"
+      ],
+      "mix_gain_db": -9.0
     },
     {
       "id": "race.moisture.splash",
@@ -364,7 +418,10 @@
         "race_track_interaction"
       ],
       "notes": "Feuchtigkeitskontakt beim Rennen.",
-      "variations": []
+      "variations": [
+        "sfx_race_moisture_splash_01.wav"
+      ],
+      "mix_gain_db": -8.5
     },
     {
       "id": "race.crumb.pickup",
@@ -377,7 +434,10 @@
         "race_pickups"
       ],
       "notes": "Kurzes Sammel-Feedback.",
-      "variations": []
+      "variations": [
+        "sfx_race_crumb_pickup_01.wav"
+      ],
+      "mix_gain_db": -8.5
     },
     {
       "id": "shop.upgrade.choose",
@@ -392,7 +452,9 @@
       ],
       "notes": "Upgrade-Auswahl mit positiver Klarheit.",
       "variations": [
-        "upgrade_complete.wav"
+        "upgrade_complete.wav",
+        "sfx_ui_upgrade_choose_01.wav",
+        "sfx_ui_upgrade_choose_02.wav"
       ]
     },
     {
@@ -407,7 +469,10 @@
         "reward_reveal"
       ],
       "notes": "Relikt-Obtaining, gern zusammen mit Sting.",
-      "variations": []
+      "variations": [
+        "sfx_ui_relic_obtain_01.wav",
+        "sfx_ui_relic_obtain_02.wav"
+      ]
     },
     {
       "id": "economy.payout.gain",
@@ -438,7 +503,10 @@
         "economy"
       ],
       "notes": "Negatives Wette-Ergebnis, kurz und trocken.",
-      "variations": []
+      "variations": [
+        "sfx_ui_payout_loss_01.wav",
+        "sfx_ui_payout_loss_02.wav"
+      ]
     },
     {
       "id": "run.victory.popup",
@@ -467,7 +535,10 @@
         "race_result_loss"
       ],
       "notes": "Defeat-Popup, kurz und lesbar.",
-      "variations": []
+      "variations": [
+        "sfx_ui_defeat_popup_01.wav",
+        "sfx_ui_defeat_popup_02.wav"
+      ]
     },
     {
       "id": "ambience.heat_lamp.buzz",
@@ -711,7 +782,8 @@
         "stable"
       ],
       "notes": "Assel-Idle zur Praesenz (optional Trigger).",
-      "variations": []
+      "variations": [],
+      "mix_gain_db": -10.0
     },
     {
       "id": "race.assel.hurt",
@@ -724,7 +796,8 @@
         "race_events"
       ],
       "notes": "Schaden / harter Kontakt.",
-      "variations": []
+      "variations": [],
+      "mix_gain_db": -10.0
     },
     {
       "id": "race.assel.mutate",
@@ -751,7 +824,8 @@
         "race_special"
       ],
       "notes": "Einrollen / Defensive.",
-      "variations": []
+      "variations": [],
+      "mix_gain_db": -10.0
     },
     {
       "id": "race.assel.stress",
@@ -765,7 +839,8 @@
         "race_events"
       ],
       "notes": "Stress / Druckmoment.",
-      "variations": []
+      "variations": [],
+      "mix_gain_db": -11.0
     },
     {
       "id": "sfx_trait_moisture_feeder_01",
@@ -1106,18 +1181,19 @@
     {
       "id": "sfx_event_bookmaker_inspection_01",
       "category": "sfx_race",
-      "filename": "sfx_event_bookmaker_inspection_01.wav",
+      "filename": "assel_roll_01.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "must_have",
       "scene_usage": [
         "events"
       ],
-      "notes": "Autoritäres 3x Klopfen auf Holz.",
+      "notes": "Klangfamilie mechanisch/neutral.",
       "variations": [
-        "sfx_event_bookmaker_inspection_02.wav"
+        "race_roll_defense.wav",
+        "track_hazard_01.wav"
       ],
-      "mix_gain_db": 1.62
+      "mix_gain_db": -11.5
     },
     {
       "id": "sting_event_bookmaker_inspection_01",
@@ -1140,18 +1216,19 @@
     {
       "id": "sfx_event_power_outage_01",
       "category": "sfx_race",
-      "filename": "sfx_event_power_outage_01.wav",
+      "filename": "assel_roll_01.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "must_have",
       "scene_usage": [
         "events"
       ],
-      "notes": "Absteigendes elektrisches Summen + Schalter-Klack.",
+      "notes": "Klangfamilie mechanisch/neutral.",
       "variations": [
-        "sfx_event_power_outage_02.wav"
+        "race_roll_defense.wav",
+        "track_hazard_01.wav"
       ],
-      "mix_gain_db": -9.0
+      "mix_gain_db": -11.5
     },
     {
       "id": "sting_event_power_outage_01",
@@ -1174,18 +1251,19 @@
     {
       "id": "sfx_event_feeder_spill_01",
       "category": "sfx_race",
-      "filename": "sfx_event_feeder_spill_01.wav",
+      "filename": "race_moisture_boost.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "must_have",
       "scene_usage": [
         "events"
       ],
-      "notes": "Umkippen + Rieseln von Futter/Krümeln.",
+      "notes": "Klangfamilie organisch/feucht.",
       "variations": [
-        "sfx_event_feeder_spill_02.wav"
+        "assel_eat_01.wav",
+        "sfx_race_crumb_pickup_01.wav"
       ],
-      "mix_gain_db": 2.42
+      "mix_gain_db": -10.8
     },
     {
       "id": "sting_event_feeder_spill_01",
@@ -1208,18 +1286,19 @@
     {
       "id": "sfx_event_humidity_burst_01",
       "category": "sfx_race",
-      "filename": "sfx_event_humidity_burst_01.wav",
+      "filename": "race_moisture_boost.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "must_have",
       "scene_usage": [
         "events"
       ],
-      "notes": "Druckvoller Sprühstoß wie Pflanzensprüher.",
+      "notes": "Klangfamilie organisch/feucht.",
       "variations": [
-        "sfx_event_humidity_burst_02.wav"
+        "sfx_race_moisture_splash_01.wav",
+        "assel_eat_01.wav"
       ],
-      "mix_gain_db": 2.77
+      "mix_gain_db": -10.8
     },
     {
       "id": "sting_event_humidity_burst_01",
@@ -1242,18 +1321,19 @@
     {
       "id": "sfx_event_rival_sabotage_01",
       "category": "sfx_race",
-      "filename": "sfx_event_rival_sabotage_01.wav",
+      "filename": "assel_roll_01.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "must_have",
       "scene_usage": [
         "events"
       ],
-      "notes": "Heimliches Kratzen/Schaben im Dunkeln.",
+      "notes": "Klangfamilie mechanisch/neutral.",
       "variations": [
-        "sfx_event_rival_sabotage_02.wav"
+        "track_hazard_01.wav",
+        "race_roll_defense.wav"
       ],
-      "mix_gain_db": 0.51
+      "mix_gain_db": -11.5
     },
     {
       "id": "sting_event_rival_sabotage_01",
@@ -1276,18 +1356,19 @@
     {
       "id": "sfx_event_sponsor_dare_01",
       "category": "sfx_race",
-      "filename": "sfx_event_sponsor_dare_01.wav",
+      "filename": "assel_roll_01.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "must_have",
       "scene_usage": [
         "events"
       ],
-      "notes": "Pompöser Mini-Tusch, werblich übertrieben.",
+      "notes": "Klangfamilie mechanisch/neutral.",
       "variations": [
-        "sfx_event_sponsor_dare_02.wav"
+        "race_roll_defense.wav",
+        "track_hazard_01.wav"
       ],
-      "mix_gain_db": 0.18
+      "mix_gain_db": -11.5
     },
     {
       "id": "sting_event_sponsor_dare_01",
@@ -1310,18 +1391,19 @@
     {
       "id": "sfx_event_illegal_mod_deal_01",
       "category": "sfx_race",
-      "filename": "sfx_event_illegal_mod_deal_01.wav",
+      "filename": "assel_roll_01.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "slice_2",
       "scene_usage": [
         "events"
       ],
-      "notes": "Flüstern + Münzklirren, Schwarzmarktgefühl.",
+      "notes": "Klangfamilie mechanisch/neutral.",
       "variations": [
-        "sfx_event_illegal_mod_deal_02.wav"
+        "race_roll_defense.wav",
+        "track_hazard_01.wav"
       ],
-      "mix_gain_db": -1.67
+      "mix_gain_db": -11.5
     },
     {
       "id": "sting_event_illegal_mod_deal_01",
@@ -1344,18 +1426,19 @@
     {
       "id": "sfx_event_fan_riot_01",
       "category": "sfx_race",
-      "filename": "sfx_event_fan_riot_01.wav",
+      "filename": "race_moisture_boost.wav",
       "type": "one_shot",
       "loop": false,
       "priority": "slice_2",
       "scene_usage": [
         "events"
       ],
-      "notes": "Mikro-Aufruhr, stampfend/kreischend.",
+      "notes": "Klangfamilie organisch/feucht.",
       "variations": [
-        "sfx_event_fan_riot_02.wav"
+        "assel_eat_01.wav",
+        "sfx_race_crumb_pickup_01.wav"
       ],
-      "mix_gain_db": -0.39
+      "mix_gain_db": -10.8
     },
     {
       "id": "sting_event_fan_riot_01",
@@ -1658,17 +1741,15 @@
     {
       "id": "music_special_terrarium_gauntlet_loop",
       "category": "music",
-      "filename": "music_special_terrarium_gauntlet_loop.wav",
+      "filename": "terrarium_derby.mp3",
       "type": "loop",
       "loop": true,
       "priority": "must_have",
       "scene_usage": [
         "specials"
       ],
-      "notes": "Eigener epischer Race-Loop (~30s), druckvoll und treibend.",
-      "variations": [
-        "music_special_terrarium_gauntlet_loop_alt.wav"
-      ],
+      "notes": "Soundtrack Terrarium Derby (MP3, Loop im Code).",
+      "variations": [],
       "mix_gain_db": -6.0
     },
     {

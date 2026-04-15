@@ -374,7 +374,8 @@ func _trigger_random_event() -> void:
 
 
 func _event_cooldown_ticks() -> int:
-	return clampi(int(round(1.15 / TICK_SEC)), 10, 16)
+	# Etwas großzügigerer Mindestabstand zwischen Mid-Race-Events (ruhigeres Tempo, vergleichbar Web-Drossel-Idee).
+	return clampi(int(round(1.2 / TICK_SEC)), 12, 18)
 
 
 func _pick_event_kind() -> String:
