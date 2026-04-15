@@ -80,19 +80,28 @@ const UPGRADES = [
     id: "line",
     title: "Linienkorridor",
     text: "+0.45 Kurve",
+    price: 3,
     apply: (s) => withPlayerStats(s, (p) => (p.corner += 0.45))
   },
   {
     id: "tempo",
     title: "Mini-Sprint",
     text: "+0.35 Speed",
+    price: 3,
     apply: (s) => withPlayerStats(s, (p) => (p.speed += 0.35))
   },
-  { id: "bank", title: "Sponsor-Deckel", text: "+2 Budget", apply: (s) => (s.budget += 2) },
+  {
+    id: "bank",
+    title: "Sponsor-Deckel",
+    text: "+2 Budget",
+    price: 4,
+    apply: (s) => (s.budget += 2)
+  },
   {
     id: "stam",
     title: "Feuchtepuffer",
     text: "+0.4 Stamina",
+    price: 3,
     apply: (s) => withPlayerStats(s, (p) => (p.stamina += 0.4))
   }
 ];
@@ -587,6 +596,7 @@ function renderRace() {
   const trackEventRate = state.selectedTrack?.eventRate ?? 0.3;
   const baseEventMs = Math.max(1100, 2400 - trackEventRate * 1800);
   let nextEventAt = state.raceSim.startedAt + baseEventMs;
+  const MAX_EVENTS_PER_FRAME = 1;
 
   const tick = (now) => {
     if (raceToken !== state.activeRaceToken) return;
@@ -608,7 +618,8 @@ function renderRace() {
     }
 
     let ranking = rankingFor(sim);
-    while (now >= nextEventAt && t < 0.96) {
+    let eventsThisFrame = 0;
+    while (now >= nextEventAt && t < 0.96 && eventsThisFrame < MAX_EVENTS_PER_FRAME) {
       const ev = applyRaceEvent(sim, ranking, now);
       state.pendingEvents.push(ev);
       if (state.pendingEvents.length > 5) state.pendingEvents.shift();
@@ -618,6 +629,7 @@ function renderRace() {
       log.textContent = ev.text;
       nextEventAt += baseEventMs + state.rng.range(-350, 450);
       ranking = rankingFor(sim);
+      eventsThisFrame += 1;
     }
 
     ranking = rankingFor(sim);
@@ -637,16 +649,17 @@ function renderRace() {
 
     sim.ended = true;
     const order = ranking.map((r) => r.id);
-    finishRace(order);
+    const finishKind = allFinished ? "goal" : "time";
+    finishRace(order, finishKind);
   };
 
   requestAnimationFrame(tick);
 }
 
-function finishRace(order) {
+function finishRace(order, finishKind) {
   const s = settle(order);
   state.budget += s.payout;
-  state.result = { ...s, order };
+  state.result = { ...s, order, finishKind };
   renderResult();
 }
 
@@ -656,10 +669,17 @@ function renderResult() {
   const pIdx = r.order.indexOf(state.playerId) + 1;
   const pName = state.participants.find((p) => p.id === state.playerId)?.name || "?";
   const winnerName = state.participants.find((p) => p.id === r.winner)?.name || "?";
+  const fk = r.finishKind === "time" ? "time" : "goal";
+  const outcomeMain = fk === "goal" ? "Ziel erreicht" : "Zeit abgelaufen";
+  const outcomeSub = fk === "time" ? "Wertung nach aktuellem Stand" : "";
 
   renderHeader("Ergebnis");
 
   app.innerHTML += card(`
+    <div class="result-outcome">
+      <span class="outcome-badge outcome-badge--${fk}">${outcomeMain}</span>
+      ${fk === "time" ? `<span class="outcome-sub muted">${outcomeSub}</span>` : ""}
+    </div>
     <div class="summary">
       <div class="card"><strong>Sieger</strong><div>${winnerName}</div></div>
       <div class="card"><strong>Dein Platz</strong><div>${pIdx}</div></div>
@@ -675,17 +695,16 @@ function renderResult() {
   app.innerHTML += card(`
     <div class="row">
       <div class="col">
-        <h3>Warum?</h3>
-        <div class="log">
-          Dein Pick: ${pName}<br />
-          Siegwette: ${r.winHit ? "Treffer" : "daneben"}<br />
-          Platzwette: ${r.placeHit ? "Treffer" : "daneben"}<br />
-          Letzte Events: ${state.pendingEvents.map((e) => e.label).join(", ") || "keine"}
+        <h3>Wetten</h3>
+        <div class="result-facts">
+          <div><span class="muted">Pick</span> ${pName}</div>
+          <div><span class="muted">Sieg</span> ${r.winHit ? "✓" : "—"}</div>
+          <div><span class="muted">Platz</span> ${r.placeHit ? "✓" : "—"}</div>
         </div>
       </div>
       <div class="col">
-        <h3>Platzierungen</h3>
-        <div class="log">${orderLines}</div>
+        <h3>Rang</h3>
+        <div class="result-facts">${orderLines}</div>
       </div>
     </div>
     <div class="controls">
@@ -720,14 +739,16 @@ function renderShop() {
   renderHeader("Shop");
 
   const cards = offers
-    .map(
-      (o, i) => `
+    .map((o, i) => {
+      const can = state.budget >= o.price;
+      return `
       <div class="col card">
         <h3>${o.title}</h3>
         <p class="muted">${o.text}</p>
-        <button class="primary" data-buy="${i}">Nehmen</button>
-      </div>`
-    )
+        <p class="shop-price">${o.price} Münzen</p>
+        <button class="primary" data-buy="${i}" ${can ? "" : "disabled"}>${can ? "Kaufen" : "Zu knapp"}</button>
+      </div>`;
+    })
     .join("");
 
   app.innerHTML += card(`
@@ -740,7 +761,10 @@ function renderShop() {
   app.querySelectorAll("[data-buy]").forEach((btn) => {
     btn.onclick = () => {
       const idx = Number(btn.getAttribute("data-buy"));
-      offers[idx].apply(state);
+      const o = offers[idx];
+      if (state.budget < o.price) return;
+      state.budget -= o.price;
+      o.apply(state);
       advanceRace();
     };
   });

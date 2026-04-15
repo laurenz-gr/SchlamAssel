@@ -224,6 +224,47 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   color: #cbd5e1;
 }
 
+.result-outcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.outcome-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  background: #0f172a;
+}
+.outcome-badge--goal {
+  border-color: #059669;
+  color: #6ee7b7;
+}
+.outcome-badge--time {
+  border-color: #d97706;
+  color: #fcd34d;
+}
+.outcome-sub {
+  font-size: 10px;
+}
+.result-facts {
+  font-size: 11px;
+  line-height: 1.65;
+  color: #e5e7eb;
+}
+.result-facts .muted {
+  display: inline-block;
+  min-width: 3.2em;
+}
+.shop-price {
+  margin: 6px 0 10px;
+  font-size: 11px;
+  color: #fde68a;
+}
+
 @media (max-width: 720px) {
   #app { padding: 14px; }
   body { font-size: 16px; }
