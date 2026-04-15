@@ -203,6 +203,12 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   border-bottom: 1px solid var(--line);
   padding-bottom: 8px;
 }
+.odds-scroll-hint {
+  display: none;
+  margin: 10px 0 0;
+  font-size: 10px;
+  line-height: 1.35;
+}
 
 .onboarding-title {
   margin: 0 0 10px;
@@ -226,5 +232,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   .odds-table { min-width: 22rem; font-size: 10px; }
   .odds-table th,
   .odds-table td { padding: 5px 8px 5px 0; }
-  .onboarding-list { font-size: 10px; }
+  .odds-scroll-hint { display: block; }
+  .onboarding-list { font-size: 12px; line-height: 1.6; }
 }

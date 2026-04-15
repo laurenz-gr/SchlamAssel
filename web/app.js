@@ -55,14 +55,15 @@ const TRACKS = [
 /** Startbudget pro Run — gleicher Wert in `resetRun` und für Run-Ende-Vergleich. */
 const START_BUDGET = 12;
 
-/** Einmaliges Kurz-Onboarding im Hauptmenü (localStorage). */
+/** Kurz-Onboarding im Hauptmenü: localStorage wenn möglich, sonst nur diese Session merken. */
 const ONBOARDING_STORAGE_KEY = "schlamassel_web_onboarding_v1";
+let onboardingDismissedThisSession = false;
 
 function hasSeenOnboarding() {
   try {
     return localStorage.getItem(ONBOARDING_STORAGE_KEY) === "1";
   } catch {
-    return true;
+    return onboardingDismissedThisSession;
   }
 }
 
@@ -70,7 +71,7 @@ function setOnboardingSeen() {
   try {
     localStorage.setItem(ONBOARDING_STORAGE_KEY, "1");
   } catch {
-    /* Private Mode o. Ä. — kein Repeat-Zwang */
+    onboardingDismissedThisSession = true;
   }
 }
 
@@ -350,6 +351,7 @@ function renderPreRace() {
         <tbody>${rows}</tbody>
       </table>
     </div>
+    <p class="odds-scroll-hint muted">Schmale Anzeige: Tabelle seitlich scrollen.</p>
   `);
 
   app.innerHTML += card(`
