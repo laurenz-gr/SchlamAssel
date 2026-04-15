@@ -22,9 +22,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_bottom = 16
 
 [node name="Layout" type="VBoxContainer" parent="SafeArea"]
 layout_mode = 2
@@ -45,11 +45,12 @@ theme_override_constants/separation = 10
 [node name="Outcome" type="Label" parent="SafeArea/Layout/ResultScroll/ScrollInner"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.86, 1, 0.94, 1)
 text = "UI_RESULT_WIN"
 
 [node name="SummaryOneLine" type="Label" parent="SafeArea/Layout/ResultScroll/ScrollInner"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.89, 0.55, 1)
+theme_override_colors/font_color = Color(0.95, 0.82, 0.36, 1)
 theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 
@@ -64,6 +65,7 @@ theme_override_constants/separation = 8
 [node name="SummaryTitle" type="Label" parent="SafeArea/Layout/ResultScroll/ScrollInner/ExplainRows"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.72, 0.94, 0.86, 1)
 text = "UI_RESULT_SECTION_WHAT"
 
 [node name="SummaryText" type="RichTextLabel" parent="SafeArea/Layout/ResultScroll/ScrollInner/ExplainRows"]
@@ -74,10 +76,12 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 selection_enabled = true
+theme_override_colors/default_color = Color(0.78, 0.93, 0.89, 1)
 
 [node name="WhyTitle" type="Label" parent="SafeArea/Layout/ResultScroll/ScrollInner/ExplainRows"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.72, 0.94, 0.86, 1)
 text = "UI_RESULT_SECTION_WHY"
 
 [node name="WhyText" type="RichTextLabel" parent="SafeArea/Layout/ResultScroll/ScrollInner/ExplainRows"]
@@ -88,6 +92,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 selection_enabled = true
+theme_override_colors/default_color = Color(0.78, 0.93, 0.89, 1)
 
 [node name="Footer" type="HBoxContainer" parent="SafeArea/Layout"]
 layout_mode = 2

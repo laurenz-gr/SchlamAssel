@@ -61,7 +61,13 @@ func _apply_chip_accent(c: Color) -> void:
 		return
 	var sb := base.duplicate() as StyleBoxFlat
 	if sb == null:
-		return
+		sb = StyleBoxFlat.new()
+		sb.set_corner_radius_all(5)
+		sb.set_border_width_all(1)
+		sb.content_margin_left = 8
+		sb.content_margin_top = 4
+		sb.content_margin_right = 8
+		sb.content_margin_bottom = 4
 	sb.border_color = Color(c.r, c.g, c.b, 0.92)
-	sb.bg_color = Color(c.r, c.g, c.b, 0.16)
+	sb.bg_color = Color(c.r * 0.45, c.g * 0.55, c.b * 0.55, 0.28)
 	_category_badge.add_theme_stylebox_override("panel", sb)
