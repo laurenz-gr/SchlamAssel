@@ -25,9 +25,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_bottom = 16
 
 [node name="Layout" type="VBoxContainer" parent="SafeArea"]
 layout_mode = 2
@@ -42,7 +42,7 @@ theme_override_constants/separation = 6
 [node name="LoadoutTitle" type="Label" parent="SafeArea/Layout/LoadoutRow"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.78, 0.84, 0.92, 1)
+theme_override_colors/font_color = Color(0.72, 0.94, 0.86, 1)
 text = "UI_RUN_LOADOUT_TITLE"
 
 [node name="LoadoutFlow" type="HFlowContainer" parent="SafeArea/Layout/LoadoutRow"]
@@ -53,7 +53,7 @@ layout_mode = 2
 visible = false
 autowrap_mode = 3
 theme_override_font_sizes/font_size = 15
-theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_colors/font_color = Color(0.86, 1, 0.94, 1)
 
 [node name="BodyScroll" type="ScrollContainer" parent="SafeArea/Layout"]
 layout_mode = 2
@@ -76,6 +76,7 @@ layout_mode = 2
 
 [node name="ParticipantsLabel" type="Label" parent="SafeArea/Layout/BodyScroll/BodyFlow/LeftColumn"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.94, 0.86, 1)
 text = "UI_PRE_RACE_PARTICIPANTS"
 
 [node name="PreRaceRosterPanel" parent="SafeArea/Layout/BodyScroll/BodyFlow/LeftColumn" instance=ExtResource("4")]
@@ -89,7 +90,7 @@ theme_override_constants/separation = 10
 
 [node name="HeroLine" type="Label" parent="SafeArea/Layout/BodyScroll/BodyFlow/MiddleColumn"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.89, 0.55, 1)
+theme_override_colors/font_color = Color(0.95, 0.82, 0.36, 1)
 autowrap_mode = 3
 
 [node name="DetailsToggle" type="CheckBox" parent="SafeArea/Layout/BodyScroll/BodyFlow/MiddleColumn"]
@@ -129,6 +130,7 @@ theme_override_constants/separation = 8
 [node name="BetHeader" type="Label" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.72, 0.94, 0.86, 1)
 text = "UI_PRE_RACE_BET_HEADER"
 
 [node name="WinRow" type="HBoxContainer" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox"]
@@ -137,6 +139,7 @@ theme_override_constants/separation = 8
 
 [node name="WinLabel" type="Label" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/WinRow"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.93, 0.89, 1)
 text = "UI_PRE_RACE_BET_WIN"
 
 [node name="WinPick" type="OptionButton" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/WinRow"]
@@ -145,6 +148,7 @@ size_flags_horizontal = 3
 
 [node name="WinStakeLab" type="Label" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/WinRow"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.82, 0.77, 1)
 text = "UI_PRE_RACE_STAKE_SHORT"
 
 [node name="WinStake" type="SpinBox" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/WinRow"]
@@ -160,6 +164,7 @@ theme_override_constants/separation = 8
 
 [node name="PlaceLabel" type="Label" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/PlaceRow"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.93, 0.89, 1)
 text = "UI_PRE_RACE_BET_PLACE"
 
 [node name="PlacePick" type="OptionButton" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/PlaceRow"]
@@ -168,6 +173,7 @@ size_flags_horizontal = 3
 
 [node name="PlaceStakeLab" type="Label" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/PlaceRow"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.82, 0.77, 1)
 text = "UI_PRE_RACE_STAKE_SHORT"
 
 [node name="PlaceStake" type="SpinBox" parent="SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/PlaceRow"]

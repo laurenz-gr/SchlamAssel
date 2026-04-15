@@ -60,14 +60,18 @@ func _apply_selected_visuals(selected: bool) -> void:
 	if sb == null:
 		sb = StyleBoxFlat.new()
 		sb.set_corner_radius_all(8)
+	sb.content_margin_left = 10
+	sb.content_margin_top = 8
+	sb.content_margin_right = 10
+	sb.content_margin_bottom = 8
 	if selected:
 		sb.border_color = Color(0.95, 0.82, 0.35, 1.0)
 		sb.set_border_width_all(3)
-		sb.bg_color = Color(0.12, 0.14, 0.18, 0.92)
+		sb.bg_color = Color(0.09, 0.24, 0.22, 0.9)
 	else:
-		sb.border_color = Color(0.25, 0.28, 0.34, 1.0)
+		sb.border_color = Color(0.32, 0.62, 0.58, 0.55)
 		sb.set_border_width_all(1)
-		sb.bg_color = Color(0.1, 0.11, 0.14, 0.88)
+		sb.bg_color = Color(0.06, 0.15, 0.17, 0.78)
 	add_theme_stylebox_override("panel", sb)
 
 
