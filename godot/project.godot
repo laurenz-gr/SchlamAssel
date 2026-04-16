@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Assel Renn Roguelike"
 config/description="Vertical Slice: Roguelike-Management um Asselrennen."
-config/version="2026.04.08-alpha"
+config/version="2026.04.16-alpha"
 run/main_scene="res://ui/gui_manager.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"

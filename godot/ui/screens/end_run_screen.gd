@@ -2,6 +2,7 @@ extends Control
 class_name UiEndRunScreen
 
 signal acknowledged
+signal menu_requested
 
 @onready var _header: Control = $SafeArea/Layout/HeaderBar
 @onready var _title: Label = $SafeArea/Layout/Title
@@ -14,8 +15,13 @@ var _entry_tween: Tween
 
 
 func _ready() -> void:
-	_footer.present({"primary_key": "UI_ACTION_CONTINUE", "secondary_hidden": true, "primary_disabled": false})
+	_footer.present({
+		"primary_key": "UI_ACTION_META",
+		"secondary_key": "UI_ACTION_MAIN_MENU",
+		"primary_disabled": false,
+	})
 	_footer.primary_pressed.connect(func(_p: Dictionary) -> void: acknowledged.emit())
+	_footer.secondary_pressed.connect(func(_p: Dictionary) -> void: menu_requested.emit())
 	present(true, RunState.budget)
 
 

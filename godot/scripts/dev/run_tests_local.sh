@@ -5,7 +5,7 @@ MODE="${1:-all}"
 GODOT_BIN="${GODOT_BIN:-godot4}"
 PROJECT_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 LOG_DIR="${TMPDIR:-/tmp}"
-SANDBOX_HOME="${PROJECT_ROOT}/../.tmp-home"
+SANDBOX_HOME="${TMPDIR:-/tmp}/schlamassel-godot-home"
 
 mkdir -p "$SANDBOX_HOME"
 

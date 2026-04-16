@@ -20,14 +20,19 @@ func test_event_callout_tracks_relevant_lane_instead_of_staying_static() -> void
 
 	scene.call("_on_event_kind", "food")
 	var callout := scene.get_node("TrackPan/EventCallout") as Control
+	var icon := scene.get_node("TrackPan/EventCallout/Margin/Row/Icon") as TextureRect
 	var label := scene.get_node("TrackPan/EventCallout/Margin/Row/Label") as Label
 	assert_true(callout.visible)
-	assert_eq(label.text, tr("UI_RACE_CALLOUT_FOOD"))
+	assert_true(icon.visible)
+	assert_not_null(icon.texture)
+	assert_false(label.visible)
 	var food_y := callout.position.y
 
 	scene.call("_on_event_kind", "drop")
 	assert_true(callout.visible)
-	assert_eq(label.text, tr("UI_RACE_CALLOUT_DROP"))
+	assert_true(icon.visible)
+	assert_not_null(icon.texture)
+	assert_false(label.visible)
 	var drop_y := callout.position.y
 
 	assert_true(absf(drop_y - food_y) > 20.0)

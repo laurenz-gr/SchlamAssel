@@ -190,6 +190,7 @@ func _on_confirm_confirmed() -> void:
 			_start_new_run_flow()
 		&"quit_menu":
 			RacePresentation.stop_race_ambience()
+			RunState.clear_resume_snapshot()
 			get_tree().paused = false
 			_router.call("set_overlay_visible", OVERLAY_PAUSE, false)
 			_pause_overlay.call("close_overlay")
@@ -329,6 +330,7 @@ func _wire_signals() -> void:
 	_settings.connect("ui_scale_changed", _on_settings_ui_scale_changed)
 	_info.connect("close_requested", _on_info_close)
 	_end_run.connect("acknowledged", _on_end_run_acknowledged)
+	_end_run.connect("menu_requested", _on_end_run_menu_requested)
 	_pause_overlay.connect("resume_pressed", _on_pause_resume)
 	_pause_overlay.connect("settings_pressed", _on_pause_settings)
 	_pause_overlay.connect("quit_to_menu_pressed", _on_pause_quit_to_menu)
@@ -702,6 +704,12 @@ func _finalize_run_to_meta() -> void:
 func _on_end_run_acknowledged() -> void:
 	_go_to_screen(UI_SCREENS.meta, func() -> void:
 		_meta.call("present_from_state")
+	)
+
+
+func _on_end_run_menu_requested() -> void:
+	_go_to_screen(UI_SCREENS.menu, func() -> void:
+		_menu.call("present_from_state")
 	)
 
 

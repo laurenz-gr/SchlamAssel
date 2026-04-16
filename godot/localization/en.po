@@ -903,6 +903,9 @@ msgstr "New Run"
 msgid "UI_ACTION_META"
 msgstr "Meta Progress"
 
+msgid "UI_ACTION_MAIN_MENU"
+msgstr "Main Menu"
+
 msgid "UI_ACTION_BACK"
 msgstr "Back"
 

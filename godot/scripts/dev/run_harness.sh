@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-SANDBOX_HOME="${PROJECT_ROOT}/../.tmp-home"
+SANDBOX_HOME="${TMPDIR:-/tmp}/schlamassel-godot-home"
 
 mkdir -p "$SANDBOX_HOME"
 
