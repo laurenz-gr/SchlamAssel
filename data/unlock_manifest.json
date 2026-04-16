@@ -8,15 +8,15 @@
       "category": "system",
       "unlock_condition": "after_run_1",
       "cost_tw": 0,
-      "effect": "Aktiviert Codex-Ansicht fuer Traits, Relikte, Events und Wetten."
+      "effect": "Aktiviert Codex-Ansicht für Traits, Relikte, Events und Wetten."
     },
     {
       "id": "auto.reward_breakdown",
-      "name": "Reward-Aufschluesselung",
+      "name": "Reward-Aufschlüsselung",
       "category": "system",
       "unlock_condition": "after_run_1",
       "cost_tw": 0,
-      "effect": "Zeigt Terrarium-Wissen aufgeschluesselt nach Quellen."
+      "effect": "Zeigt Terrarium-Wissen aufgeschlüsselt nach Quellen."
     },
     {
       "id": "auto.challenge_tab_hint",
@@ -24,7 +24,7 @@
       "category": "system",
       "unlock_condition": "milestone.first_win",
       "cost_tw": 0,
-      "effect": "Macht Challenge-Menue sichtbar, ohne Modi zu erzwingen."
+      "effect": "Macht Challenge-Menü sichtbar, ohne Modi zu erzwingen."
     },
     {
       "id": "auto.pool_preview",
@@ -43,7 +43,7 @@
       "unlock_condition": "run_count>=2",
       "cost_tw": 12,
       "gameplay_effect": "Neuer Trait mit starkem Startbonus auf nassen Segmenten.",
-      "why_exciting": "Etabliert frueh einen klaren Nass-Build.",
+      "why_exciting": "Etabliert früh einen klaren Nass-Build.",
       "balance_risks": "Dominanter Start in kurzen Rennen.",
       "production_needs": {
         "asset": "trait icon",
@@ -60,9 +60,9 @@
       "category": "trait",
       "unlock_condition": "milestone.first_finish",
       "cost_tw": 14,
-      "gameplay_effect": "Erhoeht Lesbarkeit von Risiko-Wetten bei volatilen Quoten.",
+      "gameplay_effect": "Erhöht Lesbarkeit von Risiko-Wetten bei volatilen Quoten.",
       "why_exciting": "Belohnt informierte Entscheidungen statt rohen Buff.",
-      "balance_risks": "Koennte in jedem Build Auto-Pick werden.",
+      "balance_risks": "Könnte in jedem Build Auto-Pick werden.",
       "production_needs": {
         "asset": "trait icon",
         "ui": "odds tooltip line",
@@ -78,7 +78,7 @@
       "category": "relic",
       "unlock_condition": "run_count>=2",
       "cost_tw": 14,
-      "gameplay_effect": "Gewaehrt 1x pro Run einen Wettangebot-Reroll.",
+      "gameplay_effect": "Gewährt 1x pro Run einen Wettangebot-Reroll.",
       "why_exciting": "Mehr Agency ohne Stat-Schub.",
       "balance_risks": "High-roll Potenzial bei starken Wettkombis.",
       "production_needs": {
@@ -110,13 +110,13 @@
     },
     {
       "id": "unlock.track_sawdust_loop",
-      "name": "Saegemehl-Loop",
+      "name": "Sägemehl-Loop",
       "category": "track_mod",
       "unlock_condition": "run_count>=3",
       "cost_tw": 16,
       "gameplay_effect": "Neue trockene Burst-Lane Strecke.",
-      "why_exciting": "Erweitert Buildachsen fuer Tempo-orientierte Asseln.",
-      "balance_risks": "Trocken-Builds koennten Nass-Builds ausstechen.",
+      "why_exciting": "Erweitert Buildachsen für Tempo-orientierte Asseln.",
+      "balance_risks": "Trocken-Builds könnten Nass-Builds ausstechen.",
       "production_needs": {
         "asset": "track thumbnail + tiles",
         "ui": "track select badge",
@@ -150,9 +150,9 @@
       "category": "event_pool",
       "unlock_condition": "milestone.event_veteran",
       "cost_tw": 20,
-      "gameplay_effect": "Fuegt kuratiertes Quote/Manipulations-Event-Bucket hinzu.",
+      "gameplay_effect": "Fügt kuratiertes Quote/Manipulations-Event-Bucket hinzu.",
       "why_exciting": "Mehr emergente Entscheidungen mit Wettfokus.",
-      "balance_risks": "Zu hohe Volatilitaet bei unvorbereiteten Builds.",
+      "balance_risks": "Zu hohe Volatilität bei unvorbereiteten Builds.",
       "production_needs": {
         "asset": "3 event cards",
         "ui": "bucket toggle row",
@@ -164,7 +164,7 @@
     },
     {
       "id": "unlock.event_pool_terrarium_hazards",
-      "name": "Terrarium-Stoerfaelle",
+      "name": "Terrarium-Störfälle",
       "category": "event_pool",
       "unlock_condition": "run_count>=5",
       "cost_tw": 24,
@@ -187,7 +187,7 @@
       "unlock_condition": "run_count>=3",
       "cost_tw": 16,
       "gameplay_effect": "Wette auf exakte Top-2 Reihenfolge.",
-      "why_exciting": "Hoeherer Skill-Ausdruck fuer Quotenleser.",
+      "why_exciting": "Höherer Skill-Ausdruck für Quotenleser.",
       "balance_risks": "Snowball bei sehr starken Informationsbuilds.",
       "production_needs": {
         "asset": "bet icon",
@@ -204,9 +204,9 @@
       "category": "bet_type",
       "unlock_condition": "milestone.first_win",
       "cost_tw": 18,
-      "gameplay_effect": "Wette auf Fuehrungswechsel nach Halbzeit.",
+      "gameplay_effect": "Wette auf Führungswechsel nach Halbzeit.",
       "why_exciting": "Interagiert stark mit Midrace-Events.",
-      "balance_risks": "Kann fuer neue Spieler schwer lesbar sein.",
+      "balance_risks": "Kann für neue Spieler schwer lesbar sein.",
       "production_needs": {
         "asset": "bet icon",
         "ui": "split marker state",
@@ -224,7 +224,7 @@
       "cost_tw": 10,
       "gameplay_effect": "Persistentes Event-Log in Run und Meta-Hub.",
       "why_exciting": "Reduziert mentale Last bei komplexeren Runs.",
-      "balance_risks": "Kann UI ueberladen, wenn unstrukturiert.",
+      "balance_risks": "Kann UI überladen, wenn unstrukturiert.",
       "production_needs": {
         "asset": "none",
         "ui": "new panel + list",
@@ -296,7 +296,7 @@
       "cost_tw": 30,
       "gameplay_effect": "Klima wechselt alle 45s; Reward nur Kosmetik/Codex.",
       "why_exciting": "Sauberer Skilltest ohne Pflichtpower.",
-      "balance_risks": "Stresslevel fuer manche Spieler zu hoch.",
+      "balance_risks": "Stresslevel für manche Spieler zu hoch.",
       "production_needs": {
         "asset": "mode badge",
         "ui": "mode timer widget",
@@ -313,8 +313,8 @@
       "unlock_condition": "milestone.system_mixer",
       "cost_tw": 34,
       "gameplay_effect": "Startet mit Wett-Schulden, belohnt sauberes Comeback.",
-      "why_exciting": "Neues Risk/Reward-Profil fuer erfahrene Spieler.",
-      "balance_risks": "Kann zu frustigen Fruehfehlern fuehren.",
+      "why_exciting": "Neues Risk/Reward-Profil für erfahrene Spieler.",
+      "balance_risks": "Kann zu frustigen Frühfehlern führen.",
       "production_needs": {
         "asset": "mode badge",
         "ui": "debt meter",
@@ -330,9 +330,9 @@
       "category": "challenge_mode",
       "unlock_condition": "run_count>=8",
       "cost_tw": 32,
-      "gameplay_effect": "Mehr Crowd-Events, kuerzere Wettfenster.",
+      "gameplay_effect": "Mehr Crowd-Events, kürzere Wettfenster.",
       "why_exciting": "Hoher Fokus- und Tempo-Anspruch.",
-      "balance_risks": "Lesbarkeit und Accessibility koennen leiden.",
+      "balance_risks": "Lesbarkeit und Accessibility können leiden.",
       "production_needs": {
         "asset": "mode badge",
         "ui": "time warning states",
@@ -349,7 +349,7 @@
       "unlock_condition": "challenge_wins>=1",
       "cost_tw": 40,
       "gameplay_effect": "Strengere Quoten und weniger Safety-Events als Difficulty-Stufe.",
-      "why_exciting": "Bietet Langzeit-Ziel fuer High-Skill Runs.",
+      "why_exciting": "Bietet Langzeit-Ziel für High-Skill Runs.",
       "balance_risks": "Darf nicht zur verpflichtenden Farmstufe werden.",
       "production_needs": {
         "asset": "difficulty crest",

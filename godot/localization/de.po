@@ -1420,13 +1420,13 @@ msgid "UI_BET_TYPE_TOP2"
 msgstr "Top-2-Wette"
 
 msgid "UI_BET_TYPE_UNDERDOG"
-msgstr "Aussenseiterwette"
+msgstr "Außenseiterwette"
 
 msgid "UI_BET_TYPE_CHECKPOINT"
 msgstr "Zwischenzielwette"
 
 msgid "UI_BET_TYPE_EVENT_TRIGGER"
-msgstr "Event-Ausloesewette"
+msgstr "Event-Auslösewette"
 
 msgid "UI_BETTING_EXTRA_LINE"
 msgstr "%s: Einsatz %d"
@@ -1459,7 +1459,7 @@ msgid "TRACKMOD_TOY_TUNNELS_NAME"
 msgstr "Spielzeug-Tunnel"
 
 msgid "TRACKMOD_BAIT_CHECKPOINTS_NAME"
-msgstr "Koeder-Zwischenziele"
+msgstr "Köder-Zwischenziele"
 
 msgid "SPECIAL_ELITE_RISK_CUP_NAME"
 msgstr "Elite: Risiko-Cup"
@@ -1474,19 +1474,19 @@ msgid "EVENT_BOOKMAKER_INSPECTION_TITLE"
 msgstr "Buchmacher-Kontrolle"
 
 msgid "EVENT_BOOKMAKER_INSPECTION_DESC"
-msgstr "Aufseher pruefen deinen Stall."
+msgstr "Aufseher prüfen deinen Stall."
 
 msgid "EVENT_POWER_OUTAGE_TITLE"
 msgstr "Lampen-Ausfall"
 
 msgid "EVENT_POWER_OUTAGE_DESC"
-msgstr "Die Waermelampen flackern aus."
+msgstr "Die Wärmelampen flackern aus."
 
 msgid "EVENT_HUMIDITY_BURST_TITLE"
 msgstr "Feuchtewelle"
 
 msgid "EVENT_HUMIDITY_BURST_DESC"
-msgstr "Die Luft wird ploetzlich klamm."
+msgstr "Die Luft wird plötzlich klamm."
 
 msgid "EVENT_SPONSOR_DARE_TITLE"
 msgstr "Sponsor-Challenge"
@@ -1498,7 +1498,7 @@ msgid "EVENT_FEEDER_SPILL_TITLE"
 msgstr "Futter-Unfall"
 
 msgid "EVENT_FEEDER_SPILL_DESC"
-msgstr "Koeder verteilt sich auf der Strecke."
+msgstr "Köder verteilt sich auf der Strecke."
 
 msgid "EVENT_RIVAL_SABOTAGE_TITLE"
 msgstr "Stall-Sabotage"
@@ -1522,13 +1522,13 @@ msgid "EVENT_REASON_POWER_OUTAGE"
 msgstr "Blackout-Regel aktiv für das Rennen."
 
 msgid "EVENT_REASON_HUMIDITY_BURST"
-msgstr "Feuchte-Serie wurde verstaerkt."
+msgstr "Feuchte-Serie wurde verstärkt."
 
 msgid "EVENT_REASON_SPONSOR_DARE"
 msgstr "Sponsor fordert mehr Risiko gegen Bonus."
 
 msgid "EVENT_REASON_FEEDER_SPILL"
-msgstr "Koeder-Zwischenziele wurden aktiviert."
+msgstr "Köder-Zwischenziele wurden aktiviert."
 
 msgid "EVENT_REASON_RIVAL_SABOTAGE_COST"
 msgstr "Sabotage abgewehrt, aber Budgetverlust."
@@ -1552,7 +1552,7 @@ msgid "TRAIT_DRY_SPRINTER_DESC"
 msgstr "Explosiver Start auf trockenen Strecken."
 
 msgid "TRAIT_LATE_BLOOMER_NAME"
-msgstr "Nachzuegler-Turbo"
+msgstr "Nachzügler-Turbo"
 
 msgid "TRAIT_LATE_BLOOMER_DESC"
 msgstr "Dreht im letzten Renndrittel auf."
@@ -1570,28 +1570,28 @@ msgid "TRAIT_CHAOS_JUNKIE_DESC"
 msgstr "Profitiert von unruhigen Rennen mit vielen Ereignissen."
 
 msgid "TRAIT_UNDERDOG_AURA_NAME"
-msgstr "Aussenseiteraura"
+msgstr "Außenseiteraura"
 
 msgid "TRAIT_UNDERDOG_AURA_DESC"
-msgstr "Wenn unterschätzt, waechst die Rennenergie."
+msgstr "Wenn unterschätzt, wächst die Rennenergie."
 
 msgid "RELIC_CONDENSATION_JAR_NAME"
 msgstr "Kondensglas"
 
 msgid "RELIC_CONDENSATION_JAR_DESC"
-msgstr "Verstaerkt feuchte Rennbedingungen im Run."
+msgstr "Verstärkt feuchte Rennbedingungen im Run."
 
 msgid "RELIC_SIGNAL_LAMP_NAME"
 msgstr "Startlampe"
 
 msgid "RELIC_SIGNAL_LAMP_DESC"
-msgstr "Verbessert fruehe Rennphasen."
+msgstr "Verbessert frühe Rennphasen."
 
 msgid "RELIC_BAIT_FORCEPS_NAME"
-msgstr "Koederpinzette"
+msgstr "Köderpinzette"
 
 msgid "RELIC_BAIT_FORCEPS_DESC"
-msgstr "Erhoehter Nutzen aus Koeder-Situationen."
+msgstr "Erhöhter Nutzen aus Köder-Situationen."
 
 msgid "RELIC_ILLEGAL_HEAT_COIL_NAME"
 msgstr "Illegale Heizspule"
@@ -1894,7 +1894,7 @@ msgid "EVENT_REASON_POST_TERRANIUM_CATCHUP"
 msgstr "Ventil-Nachzahlung: %d Münzen, dafür +1 Budget-Bonus im nächsten Rennen."
 
 msgid "UI_PRE_RACE_EVENT_STRIP"
-msgstr "%s"
+msgstr "Vor dem Start: %s — %s"
 
 msgid "UI_PRE_RACE_EXTRA_BETS_HEADER"
 msgstr "Zusatzwetten"

@@ -4,6 +4,25 @@ extends GutTest
 
 const DE_PO := "res://localization/de.po"
 const EN_PO := "res://localization/en.po"
+const UNLOCK_MANIFEST := "res://../data/unlock_manifest.json"
+const ASCII_UMLAUT_REPLACEMENTS := [
+	"aussen",
+	"ausloes",
+	"erhoeh",
+	"frueh",
+	"fuer",
+	"koeder",
+	"koenn",
+	"nachzueg",
+	"oeff",
+	"ploetz",
+	"pruef",
+	"spaet",
+	"ueber",
+	"verstaerk",
+	"waechs",
+	"waerm",
+]
 
 
 func test_all_data_localization_keys_exist_in_de_and_en() -> void:
@@ -17,9 +36,11 @@ func test_all_data_localization_keys_exist_in_de_and_en() -> void:
 
 
 func test_de_visible_text_has_no_ascii_umlaut_replacement_patterns() -> void:
-	var de_text := _read_text(DE_PO).to_lower()
-	for bad in ["fuer", "ausser", "spaeter"]:
-		assert_eq(de_text.find(bad), -1, "ASCII umlaut replacement should not appear in de.po: %s" % bad)
+	_assert_no_ascii_umlaut_replacements(_read_text(DE_PO), "de.po")
+
+
+func test_runtime_german_manifest_has_no_ascii_umlaut_replacement_patterns() -> void:
+	_assert_no_ascii_umlaut_replacements(_read_text(UNLOCK_MANIFEST), "unlock_manifest.json")
 
 
 func _collect_required_keys() -> PackedStringArray:
@@ -106,3 +127,13 @@ func _read_text(path: String) -> String:
 	if f == null:
 		return ""
 	return f.get_as_text()
+
+
+func _assert_no_ascii_umlaut_replacements(text: String, source_label: String) -> void:
+	var lower := text.to_lower()
+	for bad in ASCII_UMLAUT_REPLACEMENTS:
+		assert_eq(
+			lower.find(bad),
+			-1,
+			"ASCII umlaut replacement should not appear in %s: %s" % [source_label, bad]
+		)

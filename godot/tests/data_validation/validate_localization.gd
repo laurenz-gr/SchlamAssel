@@ -3,6 +3,25 @@ extends SceneTree
 const DE_PO := "res://localization/de.po"
 const EN_PO := "res://localization/en.po"
 const TRANSLATIONS_CSV := "res://localization/translations.csv"
+const UNLOCK_MANIFEST := "res://../data/unlock_manifest.json"
+const ASCII_UMLAUT_REPLACEMENTS := [
+	"aussen",
+	"ausloes",
+	"erhoeh",
+	"frueh",
+	"fuer",
+	"koeder",
+	"koenn",
+	"nachzueg",
+	"oeff",
+	"ploetz",
+	"pruef",
+	"spaet",
+	"ueber",
+	"verstaerk",
+	"waechs",
+	"waerm",
+]
 
 var _issues := 0
 
@@ -11,8 +30,9 @@ func _initialize() -> void:
 	var de_text := _read_text(DE_PO)
 	var en_text := _read_text(EN_PO)
 	var csv_text := _read_text(TRANSLATIONS_CSV)
+	var unlock_text := _read_text(UNLOCK_MANIFEST)
 
-	if de_text.is_empty() or en_text.is_empty() or csv_text.is_empty():
+	if de_text.is_empty() or en_text.is_empty() or csv_text.is_empty() or unlock_text.is_empty():
 		_fail("Localization files missing/unreadable.")
 		_finish()
 		return
@@ -26,7 +46,8 @@ func _initialize() -> void:
 		if not en_keys.has(key):
 			_fail("Missing EN key: %s" % key)
 
-	_check_ascii_umlaut_replacements(de_text)
+	_check_ascii_umlaut_replacements(de_text, "de.po")
+	_check_ascii_umlaut_replacements(unlock_text, "unlock_manifest.json")
 	_check_placeholder_mismatch(de_text, en_text)
 
 	_finish()
@@ -70,11 +91,11 @@ func _extract_msgids(po_text: String) -> Dictionary:
 	return keys
 
 
-func _check_ascii_umlaut_replacements(de_text: String) -> void:
-	var lower := de_text.to_lower()
-	for bad in ["fuer", "ausser", "spaeter"]:
+func _check_ascii_umlaut_replacements(text: String, source_label: String) -> void:
+	var lower := text.to_lower()
+	for bad in ASCII_UMLAUT_REPLACEMENTS:
 		if lower.find(bad) >= 0:
-			_fail("Potential ASCII umlaut replacement found in de.po: `%s`" % bad)
+			_fail("Potential ASCII umlaut replacement found in %s: `%s`" % [source_label, bad])
 
 
 func _check_placeholder_mismatch(de_text: String, en_text: String) -> void:
