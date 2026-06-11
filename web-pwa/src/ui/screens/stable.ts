@@ -7,7 +7,7 @@ import { createRun } from "../../state/runState";
 import { saveRun } from "../../state/persistence";
 import type { AppCtx } from "../router";
 import { menuScreen } from "./menu";
-import { preRaceScreen } from "./preRace";
+import { raceOfferScreen } from "./raceOffer";
 
 function statBar(label: string, value: number): HTMLElement {
   const pct = Math.max(4, Math.min(100, (value / 7) * 100));
@@ -70,7 +70,7 @@ export function stableScreen(app: AppCtx): HTMLElement {
         app.run = run;
         app.race = null;
         saveRun(run);
-        app.go(preRaceScreen);
+        app.go(raceOfferScreen);
       }, { primary: true })
     ]
   });

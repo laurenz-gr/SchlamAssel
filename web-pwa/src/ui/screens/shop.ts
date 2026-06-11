@@ -6,7 +6,7 @@ import { saveRun } from "../../state/persistence";
 import { UPGRADES } from "../../state/shop";
 import type { AppCtx } from "../router";
 import { menuScreen } from "./menu";
-import { preRaceScreen } from "./preRace";
+import { raceOfferScreen } from "./raceOffer";
 
 export function shopScreen(app: AppCtx): HTMLElement {
   const run = app.run;
@@ -66,7 +66,7 @@ export function shopScreen(app: AppCtx): HTMLElement {
         run.lastResult = null;
         app.race = null;
         saveRun(run);
-        app.go(preRaceScreen);
+        app.go(raceOfferScreen);
       }, { primary: true })
     ]
   });

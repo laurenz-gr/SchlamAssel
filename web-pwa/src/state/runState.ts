@@ -1,7 +1,9 @@
 import { ASSELS, standardTracks, bossTrack, trackById } from "../data";
 import type { Assel, Track, RunMods } from "../domain/types";
 import { neutralMods } from "../domain/types";
+import { generateRaceOffers } from "../engine/offers";
 import { Rng } from "../engine/rng";
+import type { RaceOffer } from "../engine/offers";
 
 export const START_BUDGET = 12;
 export const RACES_TOTAL = 3;
@@ -77,6 +79,16 @@ export function createRun(playerAsselIndex: number, seed = Date.now()): RunState
 export function currentTrack(run: RunState): Track {
   const id = run.trackIds[run.raceIndex] ?? run.trackIds[run.trackIds.length - 1];
   return trackById(id) ?? standardTracks[0];
+}
+
+export function raceOffersForRun(run: RunState): RaceOffer[] {
+  return generateRaceOffers(run.seed, run.raceIndex, run.racesTotal, standardTracks, bossTrack);
+}
+
+export function selectRaceOffer(run: RunState, offer: RaceOffer): void {
+  run.trackIds[run.raceIndex] = offer.trackId;
+  run.budget += offer.budgetBonus;
+  run.lastResult = null;
 }
 
 export function buildMods(run: RunState): RunMods {

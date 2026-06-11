@@ -152,6 +152,66 @@ img.assel-avatar,
   margin: 4px 0 14px;
 }
 
+/* --- Rennangebote ---------------------------------------------------------- */
+.offer-list {
+  display: grid;
+  gap: 12px;
+}
+
+.offer-card {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+.offer-card.offer-risky,
+.offer-card.offer-boss {
+  border-color: var(--gold);
+}
+
+.offer-thumb {
+  min-height: 120px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.offer-body {
+  min-width: 0;
+}
+
+.offer-kicker {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.offer-name {
+  font-size: 19px;
+  margin: 3px 0 4px;
+}
+
+.offer-desc {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.offer-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
 /* --- Karten / Stall -------------------------------------------------------- */
 .card-grid {
   display: grid;
@@ -298,6 +358,11 @@ img.assel-avatar,
   padding: 3px 8px;
   border-radius: 999px;
   color: var(--muted);
+}
+
+.chip-gold {
+  color: var(--gold);
+  border-color: var(--gold);
 }
 
 .odds-list {
