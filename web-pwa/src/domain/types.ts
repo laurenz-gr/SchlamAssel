@@ -37,6 +37,28 @@ export interface Assel {
   color: string;
 }
 
+export type EffectKind =
+  | "moisture_fit_pct"
+  | "next_race_budget_plus"
+  | "mid_race_sprint"
+  | "outsider_odds_bonus"
+  | "extra_trait_slot"
+  | "relic_fog_sprayer"
+  | "relic_lucky_moss"
+  | "relic_bookmaker_mistake"
+  | "relic_cork_training";
+
+export interface Upgrade {
+  id: string;
+  nameKey: string;
+  descKey: string;
+  isRelic: boolean;
+  effectKind: EffectKind;
+  effectValue: number;
+  cost: number;
+  color: string;
+}
+
 export interface Track {
   id: string;
   nameKey: string;

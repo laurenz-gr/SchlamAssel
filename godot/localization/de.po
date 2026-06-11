@@ -51,7 +51,7 @@ msgid "UI_PRE_RACE_LIST_ENTRY"
 msgstr "%s - %s"
 
 msgid "UI_TRACK_BOX"
-msgstr "[b]%s[/b] - Untergrund: %s\nFeuchte %.0f%% - Temp %.0f%% - Kurven %d - Events %.0f%%\n%s"
+msgstr "[b]%s[/b] - Untergrund: %s\nDunst %.0f%% - Lampe %.0f%% - Windungen %d - Events %.0f%%\n%s"
 
 msgid "TRACK_SURFACE_MOSS"
 msgstr "Moos"
@@ -72,7 +72,7 @@ msgid "UI_PRE_RACE_TRAIT_LINE"
 msgstr "%s• [b]%s[/b]: %s\n"
 
 msgid "UI_PRE_RACE_DETAILS"
-msgstr "[b]%s[/b] (%s)\n%s\n--\nSpeed %.1f - Acc %.1f - Stamina %.1f - Kurve %.1f\nFeuchteliebe %.2f - Moos %.2f - Rinde %.2f - Kies %.2f\n--\n%s"
+msgstr "[b]%s[/b] (%s)\n%s\n--\nSpeed %.1f - Acc %.1f - Stamina %.1f - Linie %.1f\nTropfennähe %.2f - Moos %.2f - Rinde %.2f - Kies %.2f\n--\n%s"
 
 msgid "UI_BETTING_TITLE"
 msgstr "Wettbüro"
@@ -114,13 +114,13 @@ msgid "UI_STABLE_TITLE"
 msgstr "Stall"
 
 msgid "UI_STABLE_SUMMARY_PLACEHOLDER"
-msgstr "SPD +0.0 | ACC +0.0 | STA +0.0 | KURVE +0.0"
+msgstr "SPD +0.0 | ACC +0.0 | STA +0.0 | LINIE +0.0"
 
 msgid "UI_STABLE_CHOICE_SPRINT"
 msgstr "Sprinttraining (+ACC, +SPD)"
 
 msgid "UI_STABLE_CHOICE_CORNERS"
-msgstr "Kurvenlinie (+KURVE)"
+msgstr "Linientraining (+LINIE)"
 
 msgid "UI_STABLE_CHOICE_STAMINA"
 msgstr "Ausdauerblock (+STA)"
@@ -132,7 +132,7 @@ msgid "TOOLTIP_STABLE_SPRINT"
 msgstr "Temporärer Stallfokus: mehr Start- und Topspeed."
 
 msgid "TOOLTIP_STABLE_CORNERS"
-msgstr "Verbessert Linienwahl auf kurvigen Strecken."
+msgstr "Verbessert Linienwahl auf verwinkelten Strecken."
 
 msgid "TOOLTIP_STABLE_STAMINA"
 msgstr "Mehr Ausdauer für lange Läufe."
@@ -231,10 +231,10 @@ msgid "HUD_ANNOUNCE_SUMMARY"
 msgstr "%s | %s"
 
 msgid "RUN_TRAINING_SUMMARY"
-msgstr "SPD +%.1f | ACC +%.1f | STA +%.1f | KURVE +%.1f"
+msgstr "SPD +%.1f | ACC +%.1f | STA +%.1f | LINIE +%.1f"
 
 msgid "RUN_AFTEREFFECT_SUMMARY"
-msgstr "Eventeffekt SPD %.2f | ACC %.2f | STA %.2f | KURVE %.2f | FEUCHTE %.2f"
+msgstr "Eventeffekt SPD %.2f | ACC %.2f | STA %.2f | LINIE %.2f | DUNST %.2f"
 
 msgid "RUN_FINISHED_THREE_RACES"
 msgstr "Drei Rennen geschafft!"
@@ -246,7 +246,7 @@ msgid "EVENT_ANNOUNCE_HEAT"
 msgstr "Lampe knallt an - Hitze auf der Bahn!"
 
 msgid "EVENT_ANNOUNCE_GRAVEL"
-msgstr "Kieselrutsch - Kurvenkünstler profitieren."
+msgstr "Kieselrutsch - ruhige Linie hilft."
 
 msgid "EVENT_ANNOUNCE_FOOD"
 msgstr "Futterkrümel - kurzer Lockruf!"
@@ -321,10 +321,10 @@ msgid "POST_MORTEM_RANK"
 msgstr "Platz %d von %d für %s."
 
 msgid "POST_MORTEM_HUMIDITY_HIGH"
-msgstr "Hohe Feuchte: diese Assel ist eher für trockenere Bedingungen gebaut."
+msgstr "Schwere Luft: diese Assel wirkt eher trocken gebaut."
 
 msgid "POST_MORTEM_HUMIDITY_LOW"
-msgstr "Trockene Luft: deine Feuchte-Assel musste gegen ihren Habitat-Fit arbeiten."
+msgstr "Trockenluft: deine Assel sucht normalerweise nasse Ecken."
 
 msgid "POST_MORTEM_SURFACE_BARK"
 msgstr "Kork/Rinde war eigentlich ein Vorteil - Event-Tempo war hier wichtiger."
@@ -333,10 +333,10 @@ msgid "POST_MORTEM_SURFACE_GRAVEL"
 msgstr "Kies passt nicht ideal: Grip- und Stabilitätsnachteile wurden sichtbar."
 
 msgid "POST_MORTEM_SURFACE_CARDBOARD"
-msgstr "Enge Kartonlinien bevorzugen bessere Kurvenwerte und Tunnel-Traits."
+msgstr "Kartonenge kostet Tempo ohne sichere Linie."
 
 msgid "POST_MORTEM_EVENT_HEAT"
-msgstr "Lampenhitze hat feuchtigkeitsabhängige Asseln spürbar ausgebremst."
+msgstr "Lampenhitze hat nasse Builds spürbar ausgebremst."
 
 msgid "POST_MORTEM_EVENT_GRAVEL"
 msgstr "Kieselrutsch war ein Schlüsselmoment: Resistenz- und Panzer-Traits helfen hier."
@@ -345,7 +345,7 @@ msgid "POST_MORTEM_EVENT_PACK"
 msgstr "Pulkphasen belohnen Nähe-Boni wie Pulkgeist und robustere Asseln."
 
 msgid "POST_MORTEM_TIP"
-msgstr "Tipp: Vor der Wette Bahnwerte (Feuchte/Untergrund/Kurven) gegen Traits abgleichen."
+msgstr "Tipp: Lies Bahn, Untergrund und Traits vor der Wette."
 
 msgid "END_TITLE_VICTORY"
 msgstr "Sieg!"
@@ -375,7 +375,7 @@ msgid "ASSEL_MOOSBLITZ_STYLE"
 msgstr "Porcellio-Sprinter"
 
 msgid "ASSEL_MOOSBLITZ_DESC"
-msgstr "Feuchte-Spezialist: auf Moos explosiv, auf Kies nur Durchschnitt."
+msgstr "Moos-Profi: auf nassen Bahnen explosiv, auf Kies nur Durchschnitt."
 
 msgid "ASSEL_KORK_KARL_NAME"
 msgstr "Kork-Karl"
@@ -384,7 +384,7 @@ msgid "ASSEL_KORK_KARL_STYLE"
 msgstr "Kork-Kletterer"
 
 msgid "ASSEL_KORK_KARL_DESC"
-msgstr "Schwer, griffig - auf Rinde und in Kurven top, Sprintstart mäßig."
+msgstr "Schwer, griffig - auf Rinde und engen Linien top, Sprintstart mäßig."
 
 msgid "ASSEL_KIES_KAETHE_NAME"
 msgstr "Kies-Käthe"
@@ -393,7 +393,7 @@ msgid "ASSEL_KIES_KAETHE_STYLE"
 msgstr "Kiesel-Platte"
 
 msgid "ASSEL_KIES_KAETHE_DESC"
-msgstr "Auf Kies zuhause; Moos und Feuchte sind nicht ihre Wellenlänge."
+msgstr "Auf Kies zuhause; Moos und Tropfnähe sind nicht ihre Wellenlänge."
 
 msgid "ASSEL_KUGELMAX_NAME"
 msgstr "Kugelmax"
@@ -426,7 +426,7 @@ msgid "TRAIT_MOOSLAEUFER_NAME"
 msgstr "Moosläufer"
 
 msgid "TRAIT_MOOSLAEUFER_DESC"
-msgstr "Bonus auf feuchten Moosstrecken; liebt hohe Luftfeuchte."
+msgstr "Bonus auf nassen Moosstrecken; liebt Tropfnähe."
 
 msgid "TRAIT_EINROLLER_NAME"
 msgstr "Einroller"
@@ -438,7 +438,7 @@ msgid "TRAIT_TUNNELBLICK_NAME"
 msgstr "Tunnelblick"
 
 msgid "TRAIT_TUNNELBLICK_DESC"
-msgstr "Stark in engen Karton-Kurven und Sprintschächten."
+msgstr "Stark in engen Kartonpassagen und Sprintschächten."
 
 msgid "TRAIT_PULKGEIST_NAME"
 msgstr "Pulkgeist"
@@ -459,10 +459,10 @@ msgid "TRAIT_RESTEFRESSER_DESC"
 msgstr "Profitiert sichtbar von Futterkrümel-Events."
 
 msgid "TRACK_MOSS_OVAL_NAME"
-msgstr "Feuchtes Moosoval"
+msgstr "Moosglas-Oval"
 
 msgid "TRACK_MOSS_OVAL_DESC"
-msgstr "Feuchtes Moosoval."
+msgstr "Glänzendes Moosoval."
 
 msgid "TRACK_CORK_SPIRAL_NAME"
 msgstr "Korkspirale"
@@ -492,7 +492,7 @@ msgid "UPGRADE_MOISTURE_FIT_NAME"
 msgstr "Moosfilm-Salbe"
 
 msgid "UPGRADE_MOISTURE_FIT_DESC"
-msgstr "+10 % Feuchte-Fit."
+msgstr "Mehr Halt auf nassen Bahnen."
 
 msgid "UPGRADE_BUDGET_NEXT_NAME"
 msgstr "Kleingeldkrokodil"
@@ -522,7 +522,7 @@ msgid "RELIC_FOG_SPRAYER_NAME"
 msgstr "Nebelsprüher"
 
 msgid "RELIC_FOG_SPRAYER_DESC"
-msgstr "Permanente Feuchtehilfe."
+msgstr "Permanenter Nebelvorteil."
 
 msgid "RELIC_LUCKY_MOSS_NAME"
 msgstr "Glücksmoos"
@@ -558,7 +558,7 @@ msgid "EVENT_PRE_STABLE_TONIC_TITLE"
 msgstr "Stall-Tonic"
 
 msgid "EVENT_PRE_STABLE_TONIC_DESC"
-msgstr "Leichter Speed-/Kurvenbonus für deine Assel im nächsten Rennen."
+msgstr "Leichter Tempo-/Linienbonus für deine Assel im nächsten Rennen."
 
 msgid "EVENT_PRE_ODDS_DRIFT_TITLE"
 msgstr "Quoten-Drift"
@@ -591,7 +591,7 @@ msgid "EVENT_POST_FAN_BONUS_DESC"
 msgstr "Top-2 Platzierungen erzeugen Bonusbudget fürs nächste Rennen."
 
 msgid "EVENT_REASON_PRE_STABLE_TONIC"
-msgstr "Stall-Tonic aktiv: +Tempo und +Kurvenkontrolle für deine Assel."
+msgstr "Stall-Tonic aktiv: +Tempo und sichere Linien für deine Assel."
 
 msgid "EVENT_REASON_PRE_ODDS_DRIFT"
 msgstr "Quoten-Drift: höhere Auszahlungsmultiplikatoren für diese Wettrunde."
@@ -750,7 +750,7 @@ msgid "UI_RACE_OVERLAY_TRIGGER_INITIAL"
 msgstr "Trigger: -"
 
 msgid "UI_RACE_OVERLAY_TURNS"
-msgstr "Kurven: %d"
+msgstr "Windungen: %d"
 
 msgid "UI_RACE_OVERLAY_POSITION"
 msgstr "Platz: %s"
@@ -765,10 +765,10 @@ msgid "UI_RACE_OVERLAY_BOSS_PHASE_HEADER"
 msgstr "Boss Phase %d/%d"
 
 msgid "UI_BOSS_PHASE_RULE_1"
-msgstr "Feuchte: Mini-Boost, weniger Events."
+msgstr "Nebelstoß: kurzer Schub, weniger Tumult."
 
 msgid "UI_BOSS_PHASE_RULE_2"
-msgstr "Chaos-Spike: mehr Events, Kurven-Würfel."
+msgstr "Chaos-Spike: mehr Events, wacklige Linie."
 
 msgid "UI_BOSS_PHASE_RULE_3"
 msgstr "Ab 70 %%: Ausdauer entscheidet, du leicht im Plus."
@@ -870,7 +870,7 @@ msgid "UI_SHOP_SYNERGY_TRAIT_SLOT"
 msgstr "Gut für spätere Trait-Stacks."
 
 msgid "UI_SHOP_SYNERGY_RELIC_FOG"
-msgstr "Gut mit Feuchte-Fit."
+msgstr "Passt zu nassen Builds."
 
 msgid "UI_SHOP_SYNERGY_RELIC_MOSS"
 msgstr "Gut in wilden Rennen."
@@ -879,7 +879,7 @@ msgid "UI_SHOP_SYNERGY_RELIC_BOOK"
 msgstr "Gut für Siegwetten."
 
 msgid "UI_SHOP_SYNERGY_RELIC_CORK"
-msgstr "Gut auf Kork und in Kurven."
+msgstr "Gut auf Kork und engen Linien."
 
 msgid "UI_SHOP_SYNERGY_DEFAULT"
 msgstr "Kein Hinweis."
@@ -1399,7 +1399,7 @@ msgid "TOOLTIP_RUN_NODE_CONFIRM"
 msgstr "Übernimmt den markierten Knoten und geht in den Stall."
 
 msgid "HUD_CLIMATE_WET"
-msgstr "Feuchte-Serie"
+msgstr "Nass-Serie"
 
 msgid "HUD_CLIMATE_DRY"
 msgstr "Trocken-Serie"
@@ -1411,7 +1411,7 @@ msgid "HUD_CLIMATE_TIMELINE"
 msgstr "%s %s · noch %d/%d Rennen in dieser Serie"
 
 msgid "END_BOSS_PHASES_RECAP"
-msgstr "[b]Boss-Lauf:[/b] Drei Phasen (Feuchte-Boost → Chaos-Spike → Schlussphase) – siehe Renn-Overlay während des Laufs."
+msgstr "[b]Boss-Lauf:[/b] Drei Phasen (Nebelstoß → Chaos-Spike → Schlussphase) – siehe Renn-Overlay während des Laufs."
 
 msgid "UI_BETTING_EXTRA_BET"
 msgstr "Spezialwette"
@@ -1447,7 +1447,7 @@ msgid "UI_RULE_RISK_PAYOUT"
 msgstr "Risikoquote"
 
 msgid "TRACKMOD_WET_POCKETS_NAME"
-msgstr "Feuchte Inseln"
+msgstr "Nasse Inseln"
 
 msgid "TRACKMOD_DUST_LANES_NAME"
 msgstr "Staubspuren"
@@ -1483,7 +1483,7 @@ msgid "EVENT_POWER_OUTAGE_DESC"
 msgstr "Die Wärmelampen flackern aus."
 
 msgid "EVENT_HUMIDITY_BURST_TITLE"
-msgstr "Feuchtewelle"
+msgstr "Dunstwelle"
 
 msgid "EVENT_HUMIDITY_BURST_DESC"
 msgstr "Die Luft wird plötzlich klamm."
@@ -1522,7 +1522,7 @@ msgid "EVENT_REASON_POWER_OUTAGE"
 msgstr "Blackout-Regel aktiv für das Rennen."
 
 msgid "EVENT_REASON_HUMIDITY_BURST"
-msgstr "Feuchte-Serie wurde verstärkt."
+msgstr "Nass-Serie wurde verstärkt."
 
 msgid "EVENT_REASON_SPONSOR_DARE"
 msgstr "Sponsor fordert mehr Risiko gegen Bonus."
@@ -1540,10 +1540,10 @@ msgid "EVENT_REASON_ILLEGAL_MOD_DEAL"
 msgstr "Illegales Mod aktiv: mehr Tempo, mehr Druck."
 
 msgid "TRAIT_MOISTURE_FEEDER_NAME"
-msgstr "Feuchtefresser"
+msgstr "Tropfenläufer"
 
 msgid "TRAIT_MOISTURE_FEEDER_DESC"
-msgstr "Wird auf feuchten Passagen schneller, verliert auf trockenen etwas Tempo."
+msgstr "Wird auf nassen Passagen schneller, verliert auf trockenen etwas Tempo."
 
 msgid "TRAIT_DRY_SPRINTER_NAME"
 msgstr "Staubsprinter"
@@ -1579,7 +1579,7 @@ msgid "RELIC_CONDENSATION_JAR_NAME"
 msgstr "Kondensglas"
 
 msgid "RELIC_CONDENSATION_JAR_DESC"
-msgstr "Verstärkt feuchte Rennbedingungen im Run."
+msgstr "Verstärkt nasse Rennbedingungen im Run."
 
 msgid "RELIC_SIGNAL_LAMP_NAME"
 msgstr "Startlampe"
@@ -1612,10 +1612,13 @@ msgid "UI_PRE_RACE_DETAILS_QUAL"
 msgstr "[b]%s[/b] (%s)\n%s\n\n[b]%s[/b] • %s\n%s"
 
 msgid "TRACK_PREVIEW_STATS_QUAL"
-msgstr "Feuchte %d%% • Hitze %d%% • Kurven %d"
+msgstr "Dunst %d%% • Lampe %d%% • Windungen %d"
 
 msgid "TRACK_PREVIEW_STATS_WEATHER"
-msgstr "Feuchte %d%% • Hitze %d%%"
+msgstr "Dunst %d%% • Lampe %d%%"
+
+msgid "TRACK_PREVIEW_TERRARIUM_LINE"
+msgstr "Glas: %s • Lampe: %s"
 
 msgid "TRACK_PREVIEW_ODDS_SPREAD_HINT"
 msgstr "Ab Rennen 2 gehen Siegquoten weiter auseinander."
@@ -1693,13 +1696,22 @@ msgid "RACE_TAG_SURFACE_MIXED"
 msgstr "Gemischt"
 
 msgid "RACE_TAG_HUMID_WET"
-msgstr "Feuchte Luft"
+msgstr "beschlagen"
 
 msgid "RACE_TAG_HUMID_DRY"
-msgstr "Trockene Luft"
+msgstr "trocken"
 
 msgid "RACE_TAG_HUMID_MILD"
-msgstr "Ausgewogene Feuchte"
+msgstr "ruhig"
+
+msgid "RACE_TAG_LAMP_WARM"
+msgstr "heiß"
+
+msgid "RACE_TAG_LAMP_DIM"
+msgstr "schwach"
+
+msgid "RACE_TAG_LAMP_MILD"
+msgstr "mild"
 
 msgid "UI_PRE_RACE_PARTICIPANTS_ROSTER"
 msgstr "Startaufstellung"
@@ -1798,7 +1810,7 @@ msgid "RUN_CHIP_COMPASS"
 msgstr "Mooskompass"
 
 msgid "RUN_CHIP_MOISTURE"
-msgstr "Feuchte +%d%%"
+msgstr "Nass +%d%%"
 
 msgid "RUN_CHIP_SPRINT"
 msgstr "Endspurt"
@@ -1876,7 +1888,7 @@ msgid "EVENT_VAPOR_LOCK_PRACTICE_TITLE"
 msgstr "Terrarium-Übung: Dampfschleuse"
 
 msgid "EVENT_VAPOR_LOCK_PRACTICE_DESC"
-msgstr "Kurzes Drill — mehr Event-Chance, aber saubere Kurvenhilfe."
+msgstr "Kurzes Drill — mehr Event-Chance, aber saubere Linienhilfe."
 
 msgid "EVENT_POST_TERRANIUM_CATCHUP_TITLE"
 msgstr "Nachzahlung Ventil"
@@ -1888,7 +1900,7 @@ msgid "EVENT_REASON_BOOKMAKER_OVERTIME"
 msgstr "Die Nachtschicht strafft die Quoten — du hältst den Druck besser aus, wirst aber nervöser."
 
 msgid "EVENT_REASON_VAPOR_LOCK_PRACTICE"
-msgstr "Dampfschleusen-Training: Kurven plus, etwas mehr Event-Puls im Sauseschritt."
+msgstr "Dampfschleusen-Training: Linie plus, etwas mehr Event-Puls im Sauseschritt."
 
 msgid "EVENT_REASON_POST_TERRANIUM_CATCHUP"
 msgstr "Ventil-Nachzahlung: %d Münzen, dafür +1 Budget-Bonus im nächsten Rennen."
@@ -1927,7 +1939,7 @@ msgid "UI_META_POOL_PREVIEW_TRAIT"
 msgstr "Pool: %s"
 
 msgid "UI_META_POOL_PREVIEW_FEUCHTE"
-msgstr "+Trait Nass/Start (Feuchtefresser)"
+msgstr "+Trait Nass/Start (Tropfenläufer)"
 
 msgid "UI_META_POOL_PREVIEW_QUOTE"
 msgstr "+Trait Quotenleser"

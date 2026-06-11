@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-04-15T22:27:32Z",
+  "updated_at": "2026-06-11T19:19:44Z",
   "transcripts": {
     "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/0973245d-9429-41c4-94f0-f71afddf88a1/0973245d-9429-41c4-94f0-f71afddf88a1.jsonl": {
       "mtime": 1775500284
@@ -35,6 +35,18 @@
     "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/35948577-7fec-4719-a372-5a95fa2555f7/subagents/b0163e03-f6f3-4b10-b189-f0a444181fed.jsonl": {
       "mtime": 1775424247
     },
+    "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/36df8769-6448-4817-bf67-1e4210217747/36df8769-6448-4817-bf67-1e4210217747.jsonl": {
+      "mtime": 1781205444
+    },
+    "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/36df8769-6448-4817-bf67-1e4210217747/subagents/0dfe5c37-d72e-4a2e-b306-941e51d45613.jsonl": {
+      "mtime": 1781202865
+    },
+    "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/36df8769-6448-4817-bf67-1e4210217747/subagents/64569801-c423-48f9-b386-64977634c00d.jsonl": {
+      "mtime": 1781200905
+    },
+    "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/36df8769-6448-4817-bf67-1e4210217747/subagents/a76e1972-af5b-43aa-950d-6ce3759c8e04.jsonl": {
+      "mtime": 1781205452
+    },
     "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/39d61a36-8cc6-4b0e-8986-a19a0bbe533c/39d61a36-8cc6-4b0e-8986-a19a0bbe533c.jsonl": {
       "mtime": 1775437603
     },
@@ -54,7 +66,10 @@
       "mtime": 1775429136
     },
     "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/44d17f66-9c22-4425-8858-752975c855de/44d17f66-9c22-4425-8858-752975c855de.jsonl": {
-      "mtime": 1776292011
+      "mtime": 1776292057
+    },
+    "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/50162ce8-2420-4960-8ffc-e5d177aa82dd/50162ce8-2420-4960-8ffc-e5d177aa82dd.jsonl": {
+      "mtime": 1778077505
     },
     "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/552513d6-5671-4094-ae72-0eb51dbff819/552513d6-5671-4094-ae72-0eb51dbff819.jsonl": {
       "mtime": 1775428479
@@ -88,6 +103,9 @@
     },
     "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/9cc98c80-b8a2-4294-a325-54db17113af9/9cc98c80-b8a2-4294-a325-54db17113af9.jsonl": {
       "mtime": 1775427268
+    },
+    "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/be895c5e-0e11-4d28-af32-62833789cd9e/be895c5e-0e11-4d28-af32-62833789cd9e.jsonl": {
+      "mtime": 1776293550
     },
     "/Users/laurenzgruneberg/.cursor/projects/Users-laurenzgruneberg-SchlamAssel/agent-transcripts/c8e6c8a0-a51c-49b3-99c5-5fa1b7624168/c8e6c8a0-a51c-49b3-99c5-5fa1b7624168.jsonl": {
       "mtime": 1775502009

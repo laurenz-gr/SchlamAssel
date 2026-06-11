@@ -519,7 +519,7 @@ img.assel-avatar,
   position: relative;
   display: grid;
   gap: 8px;
-  padding: 12px;
+  padding: 28px 12px 12px;
   border-radius: var(--radius);
   background-color: #0c130c;
   background-size: 64px;
@@ -528,14 +528,82 @@ img.assel-avatar,
   overflow: hidden;
 }
 
+.race-crowd {
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-around;
+  color: rgba(240, 200, 90, 0.45);
+  font-size: 10px;
+  letter-spacing: 6px;
+}
+
+.race-crowd span {
+  transform-origin: bottom center;
+}
+
+.race-crowd.cheer span {
+  animation: crowd-hop 0.55s ease-out;
+}
+
+.race-crowd.cheer span:nth-child(2n) {
+  animation-delay: 0.06s;
+}
+
+.race-crowd.cheer span:nth-child(3n) {
+  animation-delay: 0.12s;
+}
+
+@keyframes crowd-hop {
+  0% { transform: translateY(0) scale(1); color: rgba(240, 200, 90, 0.45); }
+  35% { transform: translateY(-5px) scale(1.35); color: var(--gold); }
+  100% { transform: translateY(0) scale(1); color: rgba(240, 200, 90, 0.45); }
+}
+
 .lane {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 108px 1fr;
   align-items: center;
   gap: 8px;
   background: rgba(8, 14, 7, 0.6);
   border-radius: 10px;
   padding: 4px 8px;
+}
+
+.lane-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lane-rank {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lane-rank.rank-lead {
+  background: var(--gold);
+  color: #1a1405;
+}
+
+.lane.you .lane-rank {
+  color: var(--accent);
+}
+
+.lane.you .lane-rank.rank-lead {
+  color: #1a1405;
 }
 
 .lane.you {
@@ -548,6 +616,8 @@ img.assel-avatar,
 }
 
 .lane-label {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -574,6 +644,106 @@ img.assel-avatar,
   top: 50%;
   transform: translate(-50%, -50%);
   transition: left 0.085s linear;
+}
+
+.runner-running .assel-avatar {
+  animation: runner-scuttle 0.34s steps(2, end) infinite;
+}
+
+.lane.you .runner-running .assel-avatar {
+  filter: drop-shadow(0 0 5px rgba(143, 209, 106, 0.7));
+}
+
+@keyframes runner-scuttle {
+  0% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-1px) rotate(1.5deg); }
+  100% { transform: translateY(0) rotate(-1.5deg); }
+}
+
+.runner-bubble {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  font-size: 15px;
+  pointer-events: none;
+  animation: bubble-pop 0.9s ease-out forwards;
+}
+
+.bubble-boost {
+  filter: drop-shadow(0 0 4px rgba(143, 209, 106, 0.85));
+}
+
+.bubble-slow {
+  filter: drop-shadow(0 0 4px rgba(225, 113, 95, 0.85));
+}
+
+@keyframes bubble-pop {
+  0% { opacity: 0; transform: translate(-50%, 4px) scale(0.6); }
+  25% { opacity: 1; transform: translate(-50%, -2px) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -18px) scale(1); }
+}
+
+.endspurt-banner {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--gold);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.endspurt-banner.show {
+  opacity: 1;
+  animation: endspurt-pulse 1.3s ease-out;
+}
+
+.finish-burst {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.85);
+  opacity: 0;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(240, 200, 90, 0.18);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 900;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+}
+
+.finish-burst.show {
+  opacity: 1;
+  animation: finish-burst-pop 0.8s ease-out;
+}
+
+@keyframes finish-burst-pop {
+  0% { transform: translateY(-50%) scale(0.5); opacity: 0; }
+  35% { transform: translateY(-50%) scale(1.12); opacity: 1; }
+  100% { transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes endspurt-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.7); }
+  30% { transform: translate(-50%, -50%) scale(1.15); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.race-board.sprinting {
+  box-shadow: inset 0 0 0 2px rgba(240, 200, 90, 0.25);
+}
+
+.race-board.race-finished {
+  box-shadow: inset 0 0 0 2px rgba(240, 200, 90, 0.38), 0 0 22px rgba(240, 200, 90, 0.16);
 }
 
 .race-callout,
@@ -613,6 +783,94 @@ img.assel-avatar,
 }
 
 /* --- Result ---------------------------------------------------------------- */
+.win-celebration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: rgba(240, 200, 90, 0.14);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 17px;
+  animation: win-pop 0.5s ease-out;
+}
+
+.win-trophy {
+  font-size: 24px;
+  animation: win-trophy-bounce 0.9s ease-out;
+}
+
+.race-review-card {
+  margin: 0 0 14px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(143, 209, 106, 0.13), rgba(240, 200, 90, 0.1)),
+    var(--panel);
+  border: 1px solid rgba(143, 209, 106, 0.32);
+}
+
+.race-review-kicker {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.race-review-mood {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.race-review-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.race-review-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.race-review-item strong {
+  color: var(--gold);
+}
+
+.race-review-item.review-good {
+  border-color: rgba(143, 209, 106, 0.45);
+}
+
+.race-review-item.review-neutral {
+  color: var(--muted);
+}
+
+@keyframes win-pop {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes win-trophy-bounce {
+  0% { transform: translateY(0) scale(0.6); }
+  40% { transform: translateY(-6px) scale(1.2); }
+  100% { transform: translateY(0) scale(1); }
+}
+
 .podium {
   list-style: none;
   margin: 0 0 16px;
@@ -717,8 +975,8 @@ img.assel-avatar,
 }
 
 .shop-card {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 8px 1fr;
   gap: 12px;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -726,12 +984,33 @@ img.assel-avatar,
   padding: 12px 14px;
 }
 
+.shop-card.relic {
+  border-color: var(--gold);
+}
+
 .shop-card.owned {
-  opacity: 0.7;
+  opacity: 0.65;
+}
+
+.shop-swatch {
+  border-radius: 4px;
+  align-self: stretch;
 }
 
 .shop-info {
-  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+
+.shop-kicker {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.shop-card.relic .shop-kicker {
+  color: var(--gold);
 }
 
 .shop-name {
@@ -741,12 +1020,45 @@ img.assel-avatar,
 .shop-desc {
   color: var(--muted);
   font-size: 13px;
-  margin-top: 2px;
 }
 
 .shop-buy {
-  flex: 0 0 auto;
-  min-width: 110px;
+  margin-top: 6px;
+  width: 100%;
+}
+
+/* --- Shop: Besitz ---------------------------------------------------------- */
+.shop-owned {
+  margin-top: 16px;
+}
+
+.shop-owned-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.owned-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.owned-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.owned-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }
 
 /* --- End ------------------------------------------------------------------- */
@@ -772,4 +1084,196 @@ img.assel-avatar,
 .end-budget {
   font-weight: 700;
   font-size: 18px;
+}
+
+/* --- Renn-Events ---------------------------------------------------------- */
+.event-status {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.status-pill {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.status-pill.status-warn {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.hint-sub {
+  margin-top: -4px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.chip-calm {
+  border-color: var(--accent-2);
+  color: var(--accent);
+}
+
+.chip-heat {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Pre-Event-Banner auf dem Wett-Screen (statt Vollbild-Gate) */
+.event-banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.event-banner-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.event-banner-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.event-banner-desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 2px 0 8px;
+}
+
+.event-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.event-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 22, 15, 0.78), rgba(16, 22, 15, 0.94));
+}
+
+.event-card-post {
+  background: var(--panel);
+}
+
+.event-card-post::before {
+  display: none;
+}
+
+.event-card-body {
+  position: relative;
+  padding: 16px;
+}
+
+.event-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.event-headline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-icon {
+  font-size: 28px;
+}
+
+.event-title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.event-desc {
+  color: var(--muted);
+  margin: 8px 0 12px;
+}
+
+.fx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.fx-chip strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-good {
+  border-color: var(--accent-2);
+  color: var(--accent);
+}
+
+.fx-bad {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.fx-neutral {
+  color: var(--text);
+}
+
+/* Lane-Aufleuchten bei Mid-Race-Events (nonverbaler Cue) */
+.lane.lane-boost {
+  animation: lane-boost-flash 0.7s ease-out;
+}
+
+.lane.lane-slow {
+  animation: lane-slow-flash 0.7s ease-out;
+}
+
+@keyframes lane-boost-flash {
+  0% { background: rgba(143, 209, 106, 0.45); }
+  100% { background: transparent; }
+}
+
+@keyframes lane-slow-flash {
+  0% { background: rgba(225, 113, 95, 0.4); }
+  100% { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane.lane-boost,
+  .lane.lane-slow,
+  .race-crowd.cheer span,
+  .runner-running .assel-avatar,
+  .runner-bubble,
+  .endspurt-banner.show,
+  .finish-burst.show,
+  .win-celebration,
+  .win-trophy {
+    animation: none;
+  }
 }

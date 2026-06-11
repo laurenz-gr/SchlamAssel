@@ -477,10 +477,18 @@ static func track_humidity_tag_key(t: TrackData) -> String:
 	return "RACE_TAG_HUMID_MILD"
 
 
+static func track_lamp_tag_key(t: TrackData) -> String:
+	if t.temperature >= 0.58:
+		return "RACE_TAG_LAMP_WARM"
+	if t.temperature <= 0.38:
+		return "RACE_TAG_LAMP_DIM"
+	return "RACE_TAG_LAMP_MILD"
+
+
 static func track_preview_secondary_line(t: TrackData) -> String:
-	return TranslationServer.translate("TRACK_PREVIEW_STATS_WEATHER") % [
-		int(round(t.humidity * 100.0)),
-		int(round(t.temperature * 100.0)),
+	return TranslationServer.translate("TRACK_PREVIEW_TERRARIUM_LINE") % [
+		TranslationServer.translate(track_humidity_tag_key(t)),
+		TranslationServer.translate(track_lamp_tag_key(t)),
 	]
 
 

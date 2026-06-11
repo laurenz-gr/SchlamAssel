@@ -12,6 +12,17 @@ const OUT = resolve(__dirname, "..", "src", "data", "generated");
 const PUB_ASSETS = resolve(__dirname, "..", "public", "assets");
 
 const SURFACE = ["moss", "bark", "gravel", "cardboard", "lamp_arena"];
+const EFFECT_KIND = [
+  "moisture_fit_pct",
+  "next_race_budget_plus",
+  "mid_race_sprint",
+  "outsider_odds_bonus",
+  "extra_trait_slot",
+  "relic_fog_sprayer",
+  "relic_lucky_moss",
+  "relic_bookmaker_mistake",
+  "relic_cork_training"
+];
 
 mkdirSync(OUT, { recursive: true });
 
@@ -190,6 +201,39 @@ for (const file of listFiles(join(GODOT, "data", "tracks"), ".tres")) {
 }
 tracks.sort((a, b) => Number(a.isBoss) - Number(b.isBoss) || a.id.localeCompare(b.id));
 
+// --- Upgrades / Relikte ------------------------------------------------------
+// Standard-Shop-Kosten wie godot RewardGenerator._apply_default_shop_cost.
+function defaultShopCost(isRelic, effectKind) {
+  if (isRelic) return 3;
+  if (
+    effectKind === "mid_race_sprint" ||
+    effectKind === "outsider_odds_bonus" ||
+    effectKind === "extra_trait_slot"
+  ) {
+    return 2;
+  }
+  return 1;
+}
+
+const upgrades = [];
+for (const file of listFiles(join(GODOT, "data", "upgrades"), ".tres")) {
+  const { props } = parseTres(read(file));
+  const isRelic = boolean(props.is_relic);
+  const effectKind = EFFECT_KIND[num(props.effect_kind, 0)] || "moisture_fit_pct";
+  const explicitCost = num(props.shop_cost, 0);
+  upgrades.push({
+    id: basename(file, ".tres"),
+    nameKey: unquote(props.upgrade_name),
+    descKey: unquote(props.description),
+    isRelic,
+    effectKind,
+    effectValue: num(props.effect_value, 0),
+    cost: explicitCost > 0 ? explicitCost : defaultShopCost(isRelic, effectKind),
+    color: colorToHex(props.placeholder_color)
+  });
+}
+upgrades.sort((a, b) => Number(a.isRelic) - Number(b.isRelic) || a.id.localeCompare(b.id));
+
 // --- Lokalisierung (.po) -----------------------------------------------------
 function parsePo(text) {
   const out = {};
@@ -234,6 +278,7 @@ function filterContentStrings(all) {
   for (const a of assels) [a.nameKey, a.styleKey, a.descKey].forEach((k) => k && wanted.add(k));
   for (const t of tracks) [t.nameKey, t.descKey].forEach((k) => k && wanted.add(k));
   for (const t of traits) [t.nameKey, t.descKey].forEach((k) => k && wanted.add(k));
+  for (const u of upgrades) [u.nameKey, u.descKey].forEach((k) => k && wanted.add(k));
   const out = {};
   for (const k of wanted) if (all[k] != null) out[k] = all[k];
   return out;
@@ -252,6 +297,7 @@ const write = (name, data) =>
 write("assels.json", assels);
 write("tracks.json", tracks);
 write("traits.json", traits);
+write("upgrades.json", upgrades);
 write("strings.de.json", locales.de);
 write("strings.en.json", locales.en);
 
@@ -282,6 +328,7 @@ copied += copyDir("ui", () => true);
 
 console.log(
   `extract: ${assels.length} Asseln, ${tracks.length} Strecken, ${traits.length} Traits, ` +
+    `${upgrades.length} Upgrades, ` +
     `${Object.keys(locales.de).length} DE-Strings, ${Object.keys(locales.en).length} EN-Strings, ` +
     `${copied} Assets kopiert.`
 );

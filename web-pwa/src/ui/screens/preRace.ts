@@ -3,6 +3,9 @@ import { shell, button, stepper } from "../layout";
 import { asselAvatar, coin } from "../components";
 import { t } from "../../i18n";
 import { field, currentTrack, buildMods } from "../../state/runState";
+import type { EventChip } from "../../state/runState";
+import { resolvePreRaceEvent } from "../../state/eventFlow";
+import { saveRun } from "../../state/persistence";
 import { computeBettingOdds, winChanceBucketKey } from "../../engine/odds";
 import { Rng, raceSeed } from "../../engine/rng";
 import { trackTile } from "../assets";
@@ -12,9 +15,22 @@ import { raceScreen } from "./race";
 
 const fmtOdds = (x: number) => x.toFixed(1);
 
+const PRE_EVENT_ICON: Record<string, string> = {
+  pre_stable_tonic: "🧪",
+  pre_crowded_track: "👥",
+  event_bookmaker_inspection: "🕵️",
+  event_power_outage: "🔌",
+  event_humidity_burst: "💧",
+  event_sponsor_dare: "🎯"
+};
+
 export function preRaceScreen(app: AppCtx): HTMLElement {
   const run = app.run;
   if (!run) return menuScreen(app);
+
+  // Pre-Race-Event vor Quotenberechnung aufloesen (idempotent pro Renn-Index).
+  const preEvent = resolvePreRaceEvent(run);
+  saveRun(run);
 
   const assels = field();
   const track = currentTrack(run);
@@ -32,6 +48,21 @@ export function preRaceScreen(app: AppCtx): HTMLElement {
     placeIdx: null,
     placeStake: 0
   };
+
+  const eventChip = (chip: EventChip): HTMLElement =>
+    el("span", { class: `fx-chip fx-${chip.tone}` }, [
+      el("span", { text: t(chip.labelKey) }),
+      chip.value ? el("strong", { text: chip.value }) : null
+    ]);
+
+  const eventBanner = el("div", { class: "event-banner" }, [
+    el("span", { class: "event-banner-icon", text: PRE_EVENT_ICON[preEvent.id] ?? "✨" }),
+    el("div", { class: "event-banner-text" }, [
+      el("div", { class: "event-banner-title", text: t(preEvent.titleKey) }),
+      el("div", { class: "event-banner-desc", text: t(preEvent.descKey) }),
+      preEvent.chips.length ? el("div", { class: "fx-chips" }, preEvent.chips.map(eventChip)) : null
+    ])
+  ]);
 
   const content = el("div", { class: "prerace" });
 
@@ -135,7 +166,7 @@ export function preRaceScreen(app: AppCtx): HTMLElement {
   return shell({
     title: `${t("LABEL_RACE")} ${run.raceIndex + 1}/${run.racesTotal}`,
     right: el("span", { class: "budget-pill", text: `${t("LABEL_BUDGET")}: ${coin(run.budget)}` }),
-    body: content,
+    body: [eventBanner, content],
     actions: [
       button(t("PRE_RACE_START"), () => {
         app.race = { odds, bets };

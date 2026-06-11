@@ -1,6 +1,7 @@
 import { trackById } from "../../data";
 import { t } from "../../i18n";
-import { raceOffersForRun, selectRaceOffer } from "../../state/runState";
+import { raceOffersForRun, selectRaceOffer, pressureLevel } from "../../state/runState";
+import type { RunState } from "../../state/runState";
 import { saveRun } from "../../state/persistence";
 import { trackTile } from "../assets";
 import { coin } from "../components";
@@ -25,6 +26,18 @@ const RISK_DESC: Record<RaceOfferRisk, string> = {
   boss: "OFFER_BOSS_DESC"
 };
 
+function climateLabel(run: RunState): string {
+  const key = run.climateType === "wet" ? "CLIMATE_WET" : run.climateType === "dry" ? "CLIMATE_DRY" : "CLIMATE_MIXED";
+  return `${t(key)} (${run.climateRemaining})`;
+}
+
+/** Kleiner Druck-Hinweis-Chip auf der Angebotskarte (selbsterklaerend). */
+function pressureChip(risk: RaceOfferRisk): HTMLElement | null {
+  if (risk === "safe") return el("span", { class: "chip chip-calm", text: `🧘 ${t("OFFER_PRESSURE_DOWN")}` });
+  if (risk === "risky" || risk === "boss") return el("span", { class: "chip chip-heat", text: `🔥 ${t("OFFER_PRESSURE_UP")}` });
+  return null;
+}
+
 function offerCard(app: AppCtx, offer: RaceOffer): HTMLElement | null {
   const run = app.run;
   const track = trackById(offer.trackId);
@@ -43,7 +56,8 @@ function offerCard(app: AppCtx, offer: RaceOffer): HTMLElement | null {
         el("span", { class: "chip", text: t(`SURFACE_${track.surface.toUpperCase()}`) }),
         el("span", { class: "chip", text: `💧 ${Math.round(track.humidity * 100)}%` }),
         el("span", { class: "chip", text: `🔆 ${Math.round(track.temperature * 100)}%` }),
-        offer.budgetBonus > 0 ? el("span", { class: "chip chip-gold", text: `${t("OFFER_BONUS")} +${coin(offer.budgetBonus)}` }) : null
+        offer.budgetBonus > 0 ? el("span", { class: "chip chip-gold", text: `${t("OFFER_BONUS")} +${coin(offer.budgetBonus)}` }) : null,
+        pressureChip(offer.risk)
       ]),
       button(t("OFFER_CHOOSE"), () => {
         selectRaceOffer(run, offer);
@@ -63,12 +77,22 @@ export function raceOfferScreen(app: AppCtx): HTMLElement {
     .map((offer) => offerCard(app, offer))
     .filter((card): card is HTMLElement => card != null);
 
+  const level = pressureLevel(run);
+  const status = el("div", { class: "event-status" }, [
+    el("span", { class: "status-pill", text: `${t("STATUS_CLIMATE")}: ${climateLabel(run)}` }),
+    el("span", { class: `status-pill ${level >= 2 ? "status-warn" : ""}`, text: `${t("STATUS_PRESSURE")}: ${t(`PRESSURE_LEVEL_${level}`)}` })
+  ]);
+
+  const body: HTMLElement[] = [
+    el("p", { class: "hint", text: t("OFFER_HINT") }),
+    status
+  ];
+  if (level >= 1) body.push(el("p", { class: "hint hint-sub", text: t("PRESSURE_EFFECT_HINT") }));
+  body.push(el("div", { class: "offer-list" }, offerCards));
+
   return shell({
     title: t("OFFER_TITLE"),
     right: el("span", { class: "budget-pill", text: `${t("LABEL_BUDGET")}: ${coin(run.budget)}` }),
-    body: [
-      el("p", { class: "hint", text: t("OFFER_HINT") }),
-      el("div", { class: "offer-list" }, offerCards)
-    ]
+    body
   });
 }

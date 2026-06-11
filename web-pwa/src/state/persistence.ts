@@ -1,4 +1,5 @@
 import type { RunState } from "./runState";
+import { withRunDefaults } from "./runState";
 
 const RUN_KEY = "schlamassel_pwa_run_v1";
 const SETTINGS_KEY = "schlamassel_pwa_settings_v1";
@@ -53,7 +54,7 @@ export function loadRun(): RunState | null {
   if (!raw) return null;
   try {
     const parsed = JSON.parse(raw) as RunState;
-    if (parsed && parsed.version === 1 && !parsed.finished) return parsed;
+    if (parsed && parsed.version === 1 && !parsed.finished) return withRunDefaults(parsed);
     return null;
   } catch {
     return null;

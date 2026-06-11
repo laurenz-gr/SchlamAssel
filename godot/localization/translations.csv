@@ -14,7 +14,7 @@ UI_PRE_RACE_CONFIRM,Continue to betting,Weiter zur Wette
 TOOLTIP_PRE_RACE_LIST,Compare racers.,Asseln vergleichen.
 TOOLTIP_PRE_RACE_CONFIRM,Lock starter racer.,Starter-Assel festlegen.
 UI_PRE_RACE_LIST_ENTRY,"%s - %s","%s - %s"
-UI_TRACK_BOX,"[b]%s[/b] - Surface: %s\nHumidity %.0f%% - Temp %.0f%% - Turns %d - Events %.0f%%\n%s","[b]%s[/b] - Untergrund: %s\nFeuchte %.0f%% - Temp %.0f%% - Kurven %d - Events %.0f%%\n%s"
+UI_TRACK_BOX,"[b]%s[/b] - Surface: %s\nDamp %.0f%% - Lamp %.0f%% - Bends %d - Events %.0f%%\n%s","[b]%s[/b] - Untergrund: %s\nDunst %.0f%% - Lampe %.0f%% - Windungen %d - Events %.0f%%\n%s"
 TRACK_SURFACE_MOSS,Moss,Moos
 TRACK_SURFACE_BARK,Cork/Bark,Kork/Rinde
 TRACK_SURFACE_GRAVEL,Gravel,Kies
@@ -24,7 +24,7 @@ UI_PRE_RACE_TRAIT_LINE,"%s• [b]%s[/b]: %s\n","%s• [b]%s[/b]: %s\n"
 UI_PRE_RACE_DETAILS_SHORT,"[b]%s[/b]\n%s · %s\n%s","[b]%s[/b]\n%s · %s\n%s"
 UI_PRE_RACE_DETAILS_TOOLTIP_HINT,More:,Mehr:
 UI_ODDS_PREVIEW_COMPACT,Win x%.2f · Top %d x%.2f,Sieg x%.2f · Top %d x%.2f
-UI_PRE_RACE_DETAILS,"[b]%s[/b] (%s)\n%s\n--\nSpeed %.1f - Acc %.1f - Stamina %.1f - Cornering %.1f\nMoisture fit %.2f - Moss %.2f - Bark %.2f - Gravel %.2f\n--\n%s","[b]%s[/b] (%s)\n%s\n--\nSpeed %.1f - Acc %.1f - Stamina %.1f - Kurve %.1f\nFeuchteliebe %.2f - Moos %.2f - Rinde %.2f - Kies %.2f\n--\n%s"
+UI_PRE_RACE_DETAILS,"[b]%s[/b] (%s)\n%s\n--\nSpeed %.1f - Acc %.1f - Stamina %.1f - Line %.1f\nDrip fit %.2f - Moss %.2f - Bark %.2f - Gravel %.2f\n--\n%s","[b]%s[/b] (%s)\n%s\n--\nSpeed %.1f - Acc %.1f - Stamina %.1f - Linie %.1f\nTropfennähe %.2f - Moos %.2f - Rinde %.2f - Kies %.2f\n--\n%s"
 UI_BETTING_TITLE,Betting office,Wettbüro
 UI_BETTING_ASSELS,Racers,Asseln
 UI_BETTING_WIN_BET,Win bet,Siegwette
@@ -38,13 +38,13 @@ TOOLTIP_BET_PLACE_STAKE,Stake for the place bet.,Einsatz für die Platzwette.
 TOOLTIP_BET_CONFIRM,Lock bets and start.,Wetten fixieren und starten.
 UI_BETTING_ODDS_TEXT,"Win [b]%s[/b]: [b]x%.1f[/b]\nPlace [b]%s[/b] (Top %d): [b]x%.2f[/b]\nStake total: %d (Budget %d)","Sieg [b]%s[/b]: [b]x%.1f[/b]\nPlatz [b]%s[/b] (Top %d): [b]x%.2f[/b]\nEinsatz gesamt: %d (Budget %d)"
 UI_STABLE_TITLE,Stable,Stall
-UI_STABLE_SUMMARY_PLACEHOLDER,SPD +0.0 | ACC +0.0 | STA +0.0 | CORNER +0.0,SPD +0.0 | ACC +0.0 | STA +0.0 | KURVE +0.0
+UI_STABLE_SUMMARY_PLACEHOLDER,SPD +0.0 | ACC +0.0 | STA +0.0 | LINE +0.0,SPD +0.0 | ACC +0.0 | STA +0.0 | LINIE +0.0
 UI_STABLE_CHOICE_SPRINT,"Sprint training (+ACC, +SPD)","Sprinttraining (+ACC, +SPD)"
-UI_STABLE_CHOICE_CORNERS,Corner line (+CORNER),Kurvenlinie (+KURVE)
+UI_STABLE_CHOICE_CORNERS,Line drill (+LINE),Linientraining (+LINIE)
 UI_STABLE_CHOICE_STAMINA,Stamina block (+STA),Ausdauerblock (+STA)
 UI_STABLE_TITLE_WITH_NAME,Stable: %s,Stall: %s
 TOOLTIP_STABLE_SPRINT,Temporary stable focus: more start and top speed.,Temporärer Stallfokus: mehr Start- und Topspeed.
-TOOLTIP_STABLE_CORNERS,Improves line choice on curvy tracks.,Verbessert Linienwahl auf kurvigen Strecken.
+TOOLTIP_STABLE_CORNERS,Improves line choice on winding tracks.,Verbessert Linienwahl auf verwinkelten Strecken.
 TOOLTIP_STABLE_STAMINA,More endurance for longer runs.,Mehr Ausdauer für lange Läufe.
 UI_SHOP_TITLE,Intermission / Shop,Zwischenfütterung / Shop
 UI_SHOP_HINT,,
@@ -77,12 +77,12 @@ UI_HUD_RISK_PRE_RACE_LINE,%s | P%d | %s %d,%s | Druck %d | %s %d
 UI_META_LAST_RUN_TW,Last run TW: +%d,Letzter Run TW: +%d
 TOOLTIP_UNLOCK_CONTINUE,Continue to the summary.,Weiter zur Auswertung.
 HUD_ANNOUNCE_SUMMARY,"%s | %s","%s | %s"
-RUN_TRAINING_SUMMARY,SPD +%.1f | ACC +%.1f | STA +%.1f | CORNER +%.1f,SPD +%.1f | ACC +%.1f | STA +%.1f | KURVE +%.1f
-RUN_AFTEREFFECT_SUMMARY,Event effect SPD %.2f | ACC %.2f | STA %.2f | CORNER %.2f | MOISTURE %.2f,Eventeffekt SPD %.2f | ACC %.2f | STA %.2f | KURVE %.2f | FEUCHTE %.2f
+RUN_TRAINING_SUMMARY,SPD +%.1f | ACC +%.1f | STA +%.1f | LINE +%.1f,SPD +%.1f | ACC +%.1f | STA +%.1f | LINIE +%.1f
+RUN_AFTEREFFECT_SUMMARY,Event effect SPD %.2f | ACC %.2f | STA %.2f | LINE %.2f | DAMP %.2f,Eventeffekt SPD %.2f | ACC %.2f | STA %.2f | LINIE %.2f | DUNST %.2f
 RUN_FINISHED_THREE_RACES,Completed three races!,Drei Rennen geschafft!
 EVENT_ANNOUNCE_DROP,Water drop - moss lovers get a short sprint!,Wassertropfen - Moosfreunde spurtieren kurz!
 EVENT_ANNOUNCE_HEAT,Lamp flares up - heat on the track!,Lampe knallt an - Hitze auf der Bahn!
-EVENT_ANNOUNCE_GRAVEL,Gravel slide - corner experts benefit.,Kieselrutsch - Kurvenkünstler profitieren.
+EVENT_ANNOUNCE_GRAVEL,Gravel slide - steady lines help.,Kieselrutsch - ruhige Linie hilft.
 EVENT_ANNOUNCE_FOOD,Food crumbs - short lure!,Futterkrümel - kurzer Lockruf!
 EVENT_ANNOUNCE_PACK,Crowded pack - contact racing!,Gedränge im Pulk - Kontaktrennen!
 RESULT_EMPTY,No result.,Kein Ergebnis.
@@ -104,15 +104,15 @@ RESULT_NET_LOSS,"\n[i]Awkward - but the stable learns.[/i]","\n[i]Peinlich - abe
 RESULT_SECTION_POST_MORTEM,"\n[b]Post-mortem[/b]","\n[b]Post-Mortem[/b]"
 RESULT_BANKRUPT,"\n[b]Bankrupt![/b]","\n[b]Bankrott![/b]"
 POST_MORTEM_RANK,Place %d of %d for %s.,Platz %d von %d für %s.
-POST_MORTEM_HUMIDITY_HIGH,High humidity: this racer is built for drier conditions.,Hohe Feuchte: diese Assel ist eher für trockenere Bedingungen gebaut.
-POST_MORTEM_HUMIDITY_LOW,Dry air: your moisture racer had to fight against its habitat fit.,Trockene Luft: deine Feuchte-Assel musste gegen ihren Habitat-Fit arbeiten.
+POST_MORTEM_HUMIDITY_HIGH,Heavy air: this racer seems built for drier glass.,Schwere Luft: diese Assel wirkt eher trocken gebaut.
+POST_MORTEM_HUMIDITY_LOW,Dry air: your racer usually wants wetter pockets.,Trockenluft: deine Assel sucht normalerweise nasse Ecken.
 POST_MORTEM_SURFACE_BARK,Cork/Bark should have been an advantage - event pace mattered more.,Kork/Rinde war eigentlich ein Vorteil - Event-Tempo war hier wichtiger.
 POST_MORTEM_SURFACE_GRAVEL,Gravel is not an ideal fit: grip and stability drawbacks became visible.,Kies passt nicht ideal: Grip- und Stabilitätsnachteile wurden sichtbar.
-POST_MORTEM_SURFACE_CARDBOARD,Tight cardboard lines favor better cornering and tunnel traits.,Enge Kartonlinien bevorzugen bessere Kurvenwerte und Tunnel-Traits.
-POST_MORTEM_EVENT_HEAT,Lamp heat noticeably slowed moisture-dependent racers.,Lampenhitze hat feuchtigkeitsabhängige Asseln spürbar ausgebremst.
+POST_MORTEM_SURFACE_CARDBOARD,Tight cardboard costs speed without a steady line.,Kartonenge kostet Tempo ohne sichere Linie.
+POST_MORTEM_EVENT_HEAT,Lamp heat noticeably slowed wet-lane racers.,Lampenhitze hat nasse Builds spürbar ausgebremst.
 POST_MORTEM_EVENT_GRAVEL,Gravel slide was a key moment: resistance and armor traits help here.,Kieselrutsch war ein Schlüsselmoment: Resistenz- und Panzer-Traits helfen hier.
 POST_MORTEM_EVENT_PACK,Pack phases reward proximity bonuses like Pulkgeist and sturdy racers.,Pulkphasen belohnen Nähe-Boni wie Pulkgeist und robustere Asseln.
-POST_MORTEM_TIP,Tip: Before betting compare track values (humidity/surface/turns) against traits.,Tipp: Vor der Wette Bahnwerte (Feuchte/Untergrund/Kurven) gegen Traits abgleichen.
+POST_MORTEM_TIP,"Tip: read the track, surface, and traits before betting.","Tipp: Lies Bahn, Untergrund und Traits vor der Wette."
 END_TITLE_VICTORY,Victory!,Sieg!
 END_TITLE_GAME_OVER,Game Over,Game Over
 END_BUDGET_LEFT,Budget left: %d 🪙,Budget übrig: %d 🪙
@@ -122,13 +122,13 @@ END_REASON_VICTORY,"Three races survived. Your terrarium is a legend.\n%s","Drei
 UI_RACER_LABEL,Racer,Assel
 ASSEL_MOOSBLITZ_NAME,Mossbolt,Moosblitz
 ASSEL_MOOSBLITZ_STYLE,Porcellio sprinter,Porcellio-Sprinter
-ASSEL_MOOSBLITZ_DESC,"Moisture specialist: explosive on moss, average on gravel.","Feuchte-Spezialist: auf Moos explosiv, auf Kies nur Durchschnitt."
+ASSEL_MOOSBLITZ_DESC,"Moss specialist: explosive on wet lanes, average on gravel.","Moos-Profi: auf nassen Bahnen explosiv, auf Kies nur Durchschnitt."
 ASSEL_KORK_KARL_NAME,Cork Karl,Kork-Karl
 ASSEL_KORK_KARL_STYLE,Cork climber,Kork-Kletterer
-ASSEL_KORK_KARL_DESC,"Heavy and grippy - great on bark and in corners, modest sprint start.","Schwer, griffig - auf Rinde und in Kurven top, Sprintstart mäßig."
+ASSEL_KORK_KARL_DESC,"Heavy and grippy - great on bark and tight lines, modest sprint start.","Schwer, griffig - auf Rinde und engen Linien top, Sprintstart mäßig."
 ASSEL_KIES_KAETHE_NAME,Gravel Käthe,Kies-Käthe
 ASSEL_KIES_KAETHE_STYLE,Pebble plate,Kiesel-Platte
-ASSEL_KIES_KAETHE_DESC,At home on gravel; moss and humidity are not her thing.,Auf Kies zuhause; Moos und Feuchte sind nicht ihre Wellenlänge.
+ASSEL_KIES_KAETHE_DESC,At home on gravel; moss and drip zones are not her thing.,Auf Kies zuhause; Moos und Tropfnähe sind nicht ihre Wellenlänge.
 ASSEL_KUGELMAX_NAME,Kugelmax,Kugelmax
 ASSEL_KUGELMAX_STYLE,Pill performer,Pillen-Performer
 ASSEL_KUGELMAX_DESC,"Rolls with the pack - stronger in crowds, resilient in tight sections.","Rollt mit - im Pulk stärker, engen Passagen gewachsen."
@@ -139,19 +139,19 @@ ASSEL_TROEPFEL_TONI_NAME,Droplet Toni,Tröpfel-Toni
 ASSEL_TROEPFEL_TONI_STYLE,Dripstone hesitator,Tropfstein-Zögerer
 ASSEL_TROEPFEL_TONI_DESC,Loves drip zones; harsh lamp dryness makes him nervous.,Liebt Tropfnähe; unter grellem Lampentrockenstress wird er nervös.
 TRAIT_MOOSLAEUFER_NAME,Moss Runner,Moosläufer
-TRAIT_MOOSLAEUFER_DESC,Bonus on wet moss tracks; loves high humidity.,Bonus auf feuchten Moosstrecken; liebt hohe Luftfeuchte.
+TRAIT_MOOSLAEUFER_DESC,Bonus on wet moss tracks; loves drip zones.,Bonus auf nassen Moosstrecken; liebt Tropfnähe.
 TRAIT_EINROLLER_NAME,Roller,Einroller
 TRAIT_EINROLLER_DESC,Robust against collisions and gravel hazards.,Robust bei Kollisionen und Kiesel-Hindernissen.
 TRAIT_TUNNELBLICK_NAME,Tunnel Vision,Tunnelblick
-TRAIT_TUNNELBLICK_DESC,Strong in tight cardboard corners and sprint channels.,Stark in engen Karton-Kurven und Sprintschächten.
+TRAIT_TUNNELBLICK_DESC,Strong in tight cardboard sections and sprint channels.,Stark in engen Kartonpassagen und Sprintschächten.
 TRAIT_PULKGEIST_NAME,Pack Spirit,Pulkgeist
 TRAIT_PULKGEIST_DESC,Draws energy from nearby racers in crowd situations.,Zieht im Gedränge Energie aus der Nähe anderer Asseln.
 TRAIT_LAMPENPANIK_NAME,Lamp Panic,Lampenpanik
 TRAIT_LAMPENPANIK_DESC,Stumbles under dry lamp heat.,Gerät unter trockener Lampenhitze aus dem Tritt.
 TRAIT_RESTEFRESSER_NAME,Crumb Eater,Restefresser
 TRAIT_RESTEFRESSER_DESC,Benefits clearly from food-crumb events.,Profitiert sichtbar von Futterkrümel-Events.
-TRACK_MOSS_OVAL_NAME,Wet Moss Oval,Feuchtes Moosoval
-TRACK_MOSS_OVAL_DESC,Moss oval with slick corners.,Feuchtes Moosoval.
+TRACK_MOSS_OVAL_NAME,Wet Moss Oval,Moosglas-Oval
+TRACK_MOSS_OVAL_DESC,Moss oval with slick bends.,Glänzendes Moosoval.
 TRACK_CORK_SPIRAL_NAME,Cork Spiral,Korkspirale
 TRACK_CORK_SPIRAL_DESC,Tight cork spiral.,Enge Korkspirale.
 TRACK_GRAVEL_GUTTER_NAME,Gravel Gutter,Kiesrinne
@@ -161,7 +161,7 @@ TRACK_CARDBOARD_SPRINT_DESC,Tight cardboard lane.,Enger Kartonkanal.
 TRACK_LAMP_ARENA_NAME,Lamp Track,Lampenbahn
 TRACK_LAMP_ARENA_DESC,Dry lamp arena.,Trockene Lampenbahn.
 UPGRADE_MOISTURE_FIT_NAME,Moss Film Salve,Moosfilm-Salbe
-UPGRADE_MOISTURE_FIT_DESC,+10% moisture fit.,+10 % Feuchte-Fit.
+UPGRADE_MOISTURE_FIT_DESC,More grip on wet lanes.,Mehr Halt auf nassen Bahnen.
 UPGRADE_BUDGET_NEXT_NAME,Petty Cash Crocodile,Kleingeldkrokodil
 UPGRADE_BUDGET_NEXT_DESC,+5 budget next race.,+5 Budget im nächsten Rennen.
 UPGRADE_MID_SPRINT_NAME,Halftime Pepper,Halbzeit-Pfeffer
@@ -171,7 +171,7 @@ UPGRADE_OUTSIDER_ODDS_DESC,Better payout on underdogs.,Bessere Auszahlung auf Au
 UPGRADE_EXTRA_TRAIT_SLOT_NAME,Extra Armor Slot,Zusatzpanzer-Slot
 UPGRADE_EXTRA_TRAIT_SLOT_DESC,+1 trait slot.,+1 Trait-Slot.
 RELIC_FOG_SPRAYER_NAME,Fog Sprayer,Nebelsprüher
-RELIC_FOG_SPRAYER_DESC,Permanent moisture support.,Permanente Feuchtehilfe.
+RELIC_FOG_SPRAYER_DESC,Permanent mist support.,Permanenter Nebelvorteil.
 RELIC_LUCKY_MOSS_NAME,Lucky Moss,Glücksmoos
 RELIC_LUCKY_MOSS_DESC,More favorable race variance.,Günstigere Rennvarianz.
 RELIC_BOOKMAKER_NAME,Bookmaker Glitch,Buchmacherfehler
@@ -219,7 +219,7 @@ UI_RARITY_COMMON,common,gewöhnlich
 UI_RARITY_UNCOMMON,uncommon,ungewöhnlich
 UI_RARITY_RARE,rare,selten
 META_PROFILE_SNAPSHOT,"%.1f%% win rate · %d best budget · %d wins","%.1f%% Siegquote · %d bestes Budget · %d Siege"
-UI_RACE_OVERLAY_TURNS,"Turns: %d","Kurven: %d"
+UI_RACE_OVERLAY_TURNS,"Bends: %d","Windungen: %d"
 UI_MAIN_MENU_META_TEASER,%d runs · TW %d,%d Runs · TW %d
 UI_MAIN_MENU_META_ONE_LINE,%d runs · TW %d,%d Runs · TW %d
 UI_HEADER_MODE_MINIMAL,Budget and race progress show during a run — not on this home screen.,"Budget und Rennfortschritt erscheinen im Run — nicht auf diesem Homescreen."
@@ -227,8 +227,9 @@ UI_PRE_RACE_HERO_LINE,%s · %s · %s · %s,%s · %s · %s · %s
 UI_PRE_RACE_DETAILS_MORE,Data,Daten
 UI_PRE_RACE_DETAILS_EXTENDED,More only in meta.,Mehr nur in Meta.
 ODDS_EXPLAIN_QUAL_LINE,"Track %s • traits %s • training %s • risk %s","Strecke %s • Traits %s • Training %s • Risiko %s"
-TRACK_PREVIEW_STATS_QUAL,"Humidity %d%% • Heat %d%% • Turns %d","Feuchte %d%% • Hitze %d%% • Kurven %d"
-TRACK_PREVIEW_STATS_WEATHER,"Humidity %d%% • Heat %d%%","Feuchte %d%% • Hitze %d%%"
+TRACK_PREVIEW_STATS_QUAL,"Damp %d%% • Lamp %d%% • Bends %d","Dunst %d%% • Lampe %d%% • Windungen %d"
+TRACK_PREVIEW_STATS_WEATHER,"Damp %d%% • Lamp %d%%","Dunst %d%% • Lampe %d%%"
+TRACK_PREVIEW_TERRARIUM_LINE,Glass: %s • Lamp: %s,Glas: %s • Lampe: %s
 UI_RACE_OFFER_VIBE_BOSS,"Finale · big purse","Finale · hohe Prämie"
 UI_RACE_OFFER_VIBE_ELITE,Elite field,Elite-Feld
 UI_RACE_OFFER_VIBE_EVENT,Event rules,Event-Regeln
@@ -275,8 +276,8 @@ UI_SHOP_SYNERGY_BUDGET,Good with low budget.,Gut bei knappem Budget.
 UI_SHOP_SYNERGY_MID_SPRINT,Good for late pushes.,Gut für späte Schübe.
 UI_SHOP_SYNERGY_OUTSIDER,Good for outsider bets.,Gut für Außenseiter-Wetten.
 UI_SHOP_SYNERGY_TRAIT_SLOT,Good for later trait stacks.,Gut für spätere Trait-Stacks.
-UI_SHOP_SYNERGY_RELIC_FOG,Good with moisture fit.,Gut mit Feuchte-Fit.
+UI_SHOP_SYNERGY_RELIC_FOG,Good with damp builds.,Passt zu nassen Builds.
 UI_SHOP_SYNERGY_RELIC_MOSS,Good in wild races.,Gut in wilden Rennen.
 UI_SHOP_SYNERGY_RELIC_BOOK,Good for win bets.,Gut für Siegwetten.
-UI_SHOP_SYNERGY_RELIC_CORK,Good on cork and turns.,Gut auf Kork und in Kurven.
+UI_SHOP_SYNERGY_RELIC_CORK,Good on cork and tight lines.,Gut auf Kork und engen Linien.
 UI_SHOP_SYNERGY_DEFAULT,No special note.,Kein Hinweis.

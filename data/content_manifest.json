@@ -6,8 +6,8 @@
     {
       "id": "trait.moisture_feeder",
       "key": "TRAIT_MOISTURE_FEEDER",
-      "name": "Feuchtefresser",
-      "function": "Bonus auf feuchten Segmenten, leichter Malus auf trockenen.",
+      "name": "Tropfenläufer",
+      "function": "Bonus auf nassen Segmenten, leichter Malus auf trockenen.",
       "rarity": "common",
       "synergies": [
         "trackmod.wet_pockets",
@@ -153,7 +153,7 @@
       "id": "relic.condensation_jar",
       "key": "RELIC_CONDENSATION_JAR",
       "name": "Kondensglas",
-      "function": "Erzeugt periodisch Feuchtephasen.",
+      "function": "Erzeugt periodisch nasse Phasen.",
       "rarity": "uncommon",
       "synergies": [
         "trait.moisture_feeder",
@@ -302,8 +302,8 @@
     },
     {
       "id": "event.humidity_burst",
-      "name": "Feuchtewelle",
-      "function": "Die naechsten 2 Rennen werden feucht.",
+      "name": "Dunstwelle",
+      "function": "Die nächsten 2 Rennen werden nass.",
       "rarity": "uncommon",
       "synergies": [
         "trait.moisture_feeder",
@@ -334,8 +334,8 @@
   "track_modifiers": [
     {
       "id": "trackmod.wet_pockets",
-      "name": "Feuchte Inseln",
-      "function": "Periodische Feuchtefelder auf der Strecke.",
+      "name": "Nasse Inseln",
+      "function": "Periodische nasse Felder auf der Strecke.",
       "priority": "must_have"
     },
     {
@@ -424,7 +424,7 @@
     },
     {
       "id": "meta.moisture_cycle",
-      "name": "Feuchte/Trocken-Serie",
+      "name": "Nass/Trocken-Serie",
       "function": "Dreierzyklus fuer planbare Klimatrends.",
       "priority": "must_have"
     }

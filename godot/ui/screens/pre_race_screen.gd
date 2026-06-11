@@ -56,6 +56,7 @@ var _place_odds: PackedFloat32Array = PackedFloat32Array()
 @onready var _place_stake_label: Label = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/PlaceRow/PlaceStakeLab
 @onready var _win_stake: SpinBox = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/WinRow/WinStake
 @onready var _place_stake: SpinBox = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/PlaceRow/PlaceStake
+@onready var _place_row: Control = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BettingBox/PlaceRow
 @onready var _odds_panel: Control = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/OddsPanel
 @onready var _start: Button = $SafeArea/Layout/BodyScroll/BodyFlow/RightColumn/BetButton
 
@@ -94,6 +95,9 @@ func _ready() -> void:
 		_loadout_title.text = tr("UI_RUN_LOADOUT_TITLE")
 	if _extra_bets_header:
 		_extra_bets_header.tooltip_text = tr("UI_PRE_RACE_EXTRA_BETS_TIP")
+	# Casual-Default: weniger Auswahl, schneller ins Rennen.
+	_extra_bets_box.visible = false
+	_place_row.visible = false
 	present_from_state()
 
 
@@ -232,6 +236,7 @@ func present_from_state() -> void:
 	_apply_default_stakes()
 	_normalize_bet_stakes()
 	_refresh_extra_bets_ui(idx)
+	_extra_bets_box.visible = false
 	_refresh_selected_panels(idx)
 
 	_start.disabled = RunState.budget <= 0 or not _bets_are_valid()
@@ -373,8 +378,8 @@ func _apply_default_stakes() -> void:
 	var pool := _bet_pool()
 	_win_stake.max_value = maxi(0, pool)
 	_place_stake.max_value = maxi(0, pool)
-	var ws := mini(5, pool)
-	var ps := mini(3, maxi(0, pool - ws))
+	var ws := mini(3, pool)
+	var ps := 0
 	_win_stake.set_value_no_signal(ws)
 	_place_stake.set_value_no_signal(ps)
 

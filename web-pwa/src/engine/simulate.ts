@@ -22,10 +22,17 @@ const EVENT_LABEL_KEY: Record<EventKind, string> = {
   draft: "EVENT_DRAFT"
 };
 
+export interface RaceEvent {
+  kind: EventKind;
+  labelKey: string;
+  boosted: number[];
+  slowed: number[];
+}
+
 export interface Frame {
   tick: number;
   progresses: number[];
-  event: { kind: EventKind; labelKey: string } | null;
+  event: RaceEvent | null;
   bossPhase: number;
   finished: boolean;
   order: number[] | null;
@@ -119,13 +126,16 @@ export class RaceSim {
 
     const variance = this.run.varianceScale;
     let eventChance = clampf(this.track.eventChance + this.run.raceTempEventChanceDelta, 0.02, 0.7);
+    if (this.run.specialRuleFlags.includes("rule_blackout")) {
+      eventChance = clampf(eventChance + 0.03, 0.02, 0.82);
+    }
     if (this.bossEnabled) {
       if (this.bossPhase === 2) eventChance = clampf(eventChance + 0.12, 0.02, 0.85);
       else if (this.bossPhase === 3) eventChance = clampf(eventChance + 0.08, 0.02, 0.85);
       else eventChance = clampf(eventChance - 0.02, 0.02, 0.82);
     }
 
-    let firedEvent: EventKind | null = null;
+    let firedEvent: RaceEvent | null = null;
     if (this.eventCooldown <= 0 && this.rng.next() < eventChance * variance) {
       firedEvent = this.triggerRandomEvent();
     }
@@ -156,7 +166,7 @@ export class RaceSim {
       return {
         tick: this.tick,
         progresses: this.progress.slice(),
-        event: firedEvent ? { kind: firedEvent, labelKey: EVENT_LABEL_KEY[firedEvent] } : null,
+        event: firedEvent,
         bossPhase: this.bossPhase,
         finished: true,
         order: this.finalOrder()
@@ -166,7 +176,7 @@ export class RaceSim {
     return {
       tick: this.tick,
       progresses: this.progress.slice(),
-      event: firedEvent ? { kind: firedEvent, labelKey: EVENT_LABEL_KEY[firedEvent] } : null,
+      event: firedEvent,
       bossPhase: this.bossPhase,
       finished: false,
       order: null
@@ -258,31 +268,54 @@ export class RaceSim {
   }
 
   private pickEventKind(): EventKind {
+    // Port aus run_event_system.pick_mid_race_event_kind (ohne "draft":
+    // mid_draft ist im frischen Lauf nicht freigeschaltet).
     const t = this.track;
-    const weights: Record<EventKind, number> = {
-      drop: 0.5 + t.humidity * 1.2,
-      heat: 0.3 + Math.max(0, t.temperature - 0.45) * 1.6,
-      gravel: 0.3 + t.hazards * 0.25,
-      food: 0.5,
-      pack: 0.6,
-      draft: 0.5
+    const weights: Record<string, number> = {
+      drop: 1.0 + t.humidity * 1.6,
+      heat: 1.0 + t.temperature * 1.8,
+      gravel: 1.0 + t.hazards * 0.45,
+      food: 1.0 + t.eventChance * 2.2,
+      pack: 1.0 + 0.7 + this.assels.length * 0.05
     };
-    if (this.lastEventKind in weights) weights[this.lastEventKind as EventKind] *= 0.35;
-    const kinds = Object.keys(weights) as EventKind[];
-    const total = kinds.reduce((s, k) => s + weights[k], 0);
-    let r = this.rng.next() * total;
-    for (const k of kinds) {
-      r -= weights[k];
-      if (r <= 0) return k;
+    switch (t.surface) {
+      case "moss":
+        weights.drop += 0.9;
+        break;
+      case "gravel":
+        weights.gravel += 1.1;
+        break;
+      case "cardboard":
+        weights.pack += 0.6;
+        break;
+      case "lamp_arena":
+        weights.heat += 1.3;
+        break;
+      default:
+        break;
     }
-    return "draft";
+    if (t.eventChance > 0.22) weights.pack += 0.4;
+    if (t.temperature > 0.65) weights.heat += 0.5;
+    if (this.lastEventKind && this.lastEventKind in weights) {
+      weights[this.lastEventKind] *= 0.18;
+    }
+    const keys = Object.keys(weights).sort();
+    let total = 0;
+    for (const k of keys) total += Math.max(0.01, weights[k]);
+    let r = this.rng.next() * total;
+    for (const k of keys) {
+      r -= Math.max(0.01, weights[k]);
+      if (r <= 0) return k as EventKind;
+    }
+    return (keys[keys.length - 1] ?? "drop") as EventKind;
   }
 
-  private triggerRandomEvent(): EventKind {
+  private triggerRandomEvent(): RaceEvent {
     this.eventCooldown = this.eventCooldownTicks();
     const kind = this.pickEventKind();
     this.lastEventKind = kind;
     const n = this.assels.length;
+    const before = this.tempBoost.slice();
     switch (kind) {
       case "drop":
         for (let i = 0; i < n; i++) {
@@ -345,7 +378,14 @@ export class RaceSim {
         }
         break;
     }
-    return kind;
+    const boosted: number[] = [];
+    const slowed: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const delta = this.tempBoost[i] - before[i];
+      if (delta > 0.001) boosted.push(i);
+      else if (delta < -0.001) slowed.push(i);
+    }
+    return { kind, labelKey: EVENT_LABEL_KEY[kind], boosted, slowed };
   }
 
   private applyBossPhaseTick(i: number): void {
