@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+*.local
+.DS_Store
+
+# Generierte Inhalte (per `npm run extract` / `npm run icons` reproduzierbar)
+src/data/generated
+public/assets
+public/icons
