@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { ASSELS, TRACKS } from "../src/data";
 import { neutralMods } from "../src/domain/types";
 import { Rng } from "../src/engine/rng";
+import { buildMods, createRun, setActiveAssel, trainingFor } from "../src/state/runState";
+import { applyStableChoice } from "../src/state/stableTraining";
 import {
   winProbabilities,
   placeProbabilitiesFromWin,
@@ -43,5 +45,18 @@ describe("odds", () => {
     expect(odds.placeOdds.length).toBe(ASSELS.length);
     const maxProb = Math.max(...odds.winProbs);
     expect(odds.winProbs[odds.favoriteIdx]).toBe(maxProb);
+  });
+
+  it("Training wirkt nur auf die aktive Assel in den Quoten", () => {
+    const run = createRun([0, 1], 0, 77);
+    applyStableChoice(trainingFor(run, 0), "sprint");
+    applyStableChoice(trainingFor(run, 0), "sprint");
+
+    const oddsTrainedActive = computeBettingOdds(ASSELS, TRACKS[0], buildMods(run), new Rng(42));
+    setActiveAssel(run, 1);
+    const oddsOtherActive = computeBettingOdds(ASSELS, TRACKS[0], buildMods(run), new Rng(42));
+
+    expect(oddsTrainedActive.winProbs[0]).not.toBe(oddsOtherActive.winProbs[0]);
+    expect(oddsTrainedActive.winProbs[0]).toBeGreaterThan(oddsOtherActive.winProbs[0]);
   });
 });

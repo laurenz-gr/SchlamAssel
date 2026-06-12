@@ -8,7 +8,7 @@ import { saveRun } from "../../state/persistence";
 import { raceReviewItems, raceReviewMoodKey } from "../../state/raceReview";
 import type { AppCtx } from "../router";
 import { menuScreen } from "./menu";
-import { shopScreen } from "./shop";
+import { trainStableScreen } from "./stable";
 import { endScreen } from "./end";
 
 const POST_EVENT_ICON: Record<string, string> = {
@@ -172,7 +172,7 @@ export function resultScreen(app: AppCtx): HTMLElement {
       app.go(endScreen);
     }, { primary: true });
   } else {
-    primary = button(t("RESULT_TO_SHOP"), () => app.go(shopScreen), { primary: true });
+    primary = button(t("RESULT_TO_STABLE"), () => app.go(trainStableScreen), { primary: true });
   }
 
   return shell({

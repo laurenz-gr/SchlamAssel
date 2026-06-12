@@ -1,6 +1,7 @@
 import { trackById } from "../../data";
 import { t } from "../../i18n";
-import { raceOffersForRun, selectRaceOffer, pressureLevel } from "../../state/runState";
+import { raceOffersForRun, selectRaceOffer, pressureLevel, field } from "../../state/runState";
+import { asselAvatar } from "../components";
 import type { RunState } from "../../state/runState";
 import { saveRun } from "../../state/persistence";
 import { trackTile } from "../assets";
@@ -78,17 +79,20 @@ export function raceOfferScreen(app: AppCtx): HTMLElement {
     .filter((card): card is HTMLElement => card != null);
 
   const level = pressureLevel(run);
+  const deployAssel = field()[run.playerAsselIndex];
   const status = el("div", { class: "event-status" }, [
     el("span", { class: "status-pill", text: `${t("STATUS_CLIMATE")}: ${climateLabel(run)}` }),
-    el("span", { class: `status-pill ${level >= 2 ? "status-warn" : ""}`, text: `${t("STATUS_PRESSURE")}: ${t(`PRESSURE_LEVEL_${level}`)}` })
+    el("span", { class: `status-pill ${level >= 2 ? "status-warn" : ""}`, text: `${t("STATUS_PRESSURE")}: ${t(`PRESSURE_LEVEL_${level}`)}` }),
+    deployAssel
+      ? el("span", { class: "status-pill status-deploy" }, [
+          el("span", { text: `${t("LABEL_DEPLOYMENT")}: ` }),
+          asselAvatar(deployAssel, 22),
+          el("span", { text: t(deployAssel.nameKey) })
+        ])
+      : null
   ]);
 
-  const body: HTMLElement[] = [
-    el("p", { class: "hint", text: t("OFFER_HINT") }),
-    status
-  ];
-  if (level >= 1) body.push(el("p", { class: "hint hint-sub", text: t("PRESSURE_EFFECT_HINT") }));
-  body.push(el("div", { class: "offer-list" }, offerCards));
+  const body: HTMLElement[] = [status, el("div", { class: "offer-list" }, offerCards)];
 
   return shell({
     title: t("OFFER_TITLE"),

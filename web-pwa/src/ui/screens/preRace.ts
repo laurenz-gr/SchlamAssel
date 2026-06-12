@@ -1,12 +1,13 @@
 import { el } from "../dom";
 import { shell, button, stepper } from "../layout";
-import { asselAvatar, coin } from "../components";
+import { asselAvatar, coin, rosterStrip } from "../components";
 import { t } from "../../i18n";
-import { field, currentTrack, buildMods } from "../../state/runState";
+import { field, currentTrack, buildMods, setActiveAssel } from "../../state/runState";
 import type { EventChip } from "../../state/runState";
 import { resolvePreRaceEvent } from "../../state/eventFlow";
+import { syncBetPicksAfterRosterChange } from "../../state/betSync";
 import { saveRun } from "../../state/persistence";
-import { computeBettingOdds, winChanceBucketKey } from "../../engine/odds";
+import { computeBettingOdds, winChanceBucketKey, type BettingOdds } from "../../engine/odds";
 import { Rng, raceSeed } from "../../engine/rng";
 import { trackTile } from "../assets";
 import type { AppCtx, BetSelection } from "../router";
@@ -28,26 +29,26 @@ export function preRaceScreen(app: AppCtx): HTMLElement {
   const run = app.run;
   if (!run) return menuScreen(app);
 
-  // Pre-Race-Event vor Quotenberechnung aufloesen (idempotent pro Renn-Index).
   const preEvent = resolvePreRaceEvent(run);
   saveRun(run);
 
   const assels = field();
   const track = currentTrack(run);
-  const mods = buildMods(run);
-  const odds = computeBettingOdds(
-    assels,
-    track,
-    mods,
-    new Rng((raceSeed(run.seed, run.raceIndex) ^ 0x5bd1e995) >>> 0)
-  );
 
   const bets: BetSelection = {
-    winIdx: odds.favoriteIdx,
+    winIdx: 0,
     winStake: Math.min(2, run.budget),
     placeIdx: null,
     placeStake: 0
   };
+
+  let odds: BettingOdds = computeBettingOdds(
+    assels,
+    track,
+    buildMods(run),
+    new Rng((raceSeed(run.seed, run.raceIndex) ^ 0x5bd1e995) >>> 0)
+  );
+  bets.winIdx = odds.favoriteIdx;
 
   const eventChip = (chip: EventChip): HTMLElement =>
     el("span", { class: `fx-chip fx-${chip.tone}` }, [
@@ -64,7 +65,17 @@ export function preRaceScreen(app: AppCtx): HTMLElement {
     ])
   ]);
 
+  const rosterHost = el("div");
   const content = el("div", { class: "prerace" });
+
+  function recomputeOdds(): void {
+    odds = computeBettingOdds(
+      assels,
+      track,
+      buildMods(run!),
+      new Rng((raceSeed(run!.seed, run!.raceIndex) ^ 0x5bd1e995) >>> 0)
+    );
+  }
 
   function clampStakes(): void {
     bets.winStake = Math.max(0, Math.min(bets.winStake, run!.budget - bets.placeStake));
@@ -72,8 +83,26 @@ export function preRaceScreen(app: AppCtx): HTMLElement {
     bets.placeStake = Math.max(0, Math.min(bets.placeStake, run!.budget - bets.winStake));
   }
 
+  function onRosterSelect(newIdx: number): void {
+    if (newIdx === run!.playerAsselIndex) return;
+    const oldIdx = run!.playerAsselIndex;
+    setActiveAssel(run!, newIdx);
+    syncBetPicksAfterRosterChange(bets, oldIdx, newIdx);
+    recomputeOdds();
+    saveRun(run!);
+    render();
+  }
+
+  function renderRoster(): void {
+    rosterHost.replaceChildren(
+      rosterStrip(assels, run!.ownedAsselIndexes, run!.playerAsselIndex, onRosterSelect)
+    );
+  }
+
   function render(): void {
     clampStakes();
+    renderRoster();
+
     const rows = assels.map((a, i) => {
       const isWin = bets.winIdx === i;
       const isPlace = bets.placeIdx === i;
@@ -142,6 +171,7 @@ export function preRaceScreen(app: AppCtx): HTMLElement {
     ]);
 
     content.replaceChildren(
+      rosterHost,
       el("section", { class: "track-preview" }, [
         el("div", {
           class: "track-thumb",
@@ -156,7 +186,6 @@ export function preRaceScreen(app: AppCtx): HTMLElement {
           ])
         ])
       ]),
-      el("h2", { class: "section-title", text: t("PRE_RACE_ODDS") }),
       el("div", { class: "odds-list" }, rows),
       stakes
     );

@@ -152,6 +152,124 @@ img.assel-avatar,
   margin: 4px 0 14px;
 }
 
+/* --- Stall / Roster -------------------------------------------------------- */
+.roster-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.roster-strip-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.roster-chip {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.roster-chip.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.roster-pick-count {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.roster-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.roster-pick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.roster-pick-card.on {
+  border-color: var(--accent-2);
+}
+
+.roster-pick-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.roster-pick-name {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.stable-train-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.stable-train-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stable-train-chips {
+  margin-top: 6px;
+}
+
+.stable-train-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stable-train-btn {
+  min-height: 48px;
+  font-size: 13px;
+}
+
+.status-deploy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-deploy .assel-avatar {
+  width: 22px;
+  height: 22px;
+}
+
 /* --- Rennangebote ---------------------------------------------------------- */
 .offer-list {
   display: grid;
@@ -300,12 +418,9 @@ img.assel-avatar,
   white-space: nowrap;
 }
 
-.section-title {
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--muted);
-  margin: 16px 0 8px;
+.prerace {
+  display: grid;
+  gap: 10px;
 }
 
 .track-preview {
@@ -469,7 +584,6 @@ img.assel-avatar,
 }
 
 .stakes {
-  margin-top: 14px;
   display: grid;
   gap: 8px;
 }
@@ -519,7 +633,7 @@ img.assel-avatar,
   position: relative;
   display: grid;
   gap: 8px;
-  padding: 28px 12px 12px;
+  padding: 12px;
   border-radius: var(--radius);
   background-color: #0c130c;
   background-size: 64px;
@@ -528,16 +642,24 @@ img.assel-avatar,
   overflow: hidden;
 }
 
+.race-stage {
+  position: relative;
+  height: 32px;
+  margin-bottom: 2px;
+  border-radius: 10px;
+  background: rgba(8, 14, 7, 0.45);
+}
+
 .race-crowd {
   position: absolute;
-  top: 7px;
-  left: 12px;
-  right: 12px;
+  left: 0;
+  right: 0;
+  top: 8px;
   display: flex;
   justify-content: space-around;
-  color: rgba(240, 200, 90, 0.45);
-  font-size: 10px;
-  letter-spacing: 6px;
+  color: rgba(240, 200, 90, 0.5);
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
 .race-crowd span {
@@ -581,21 +703,25 @@ img.assel-avatar,
 
 .lane-rank {
   flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 11px;
-  font-weight: 800;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--muted);
-  transition: background 0.2s ease, color 0.2s ease;
+  font-size: 13px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .lane-rank.rank-lead {
   background: var(--gold);
+  border-color: var(--gold);
   color: #1a1405;
+  transform: scale(1.12);
+  box-shadow: 0 0 10px rgba(240, 200, 90, 0.5);
 }
 
 .lane.you .lane-rank {
@@ -663,39 +789,46 @@ img.assel-avatar,
 .runner-bubble {
   position: absolute;
   left: 50%;
-  top: -12px;
+  top: -16px;
   transform: translateX(-50%);
-  font-size: 15px;
+  font-size: 22px;
   pointer-events: none;
-  animation: bubble-pop 0.9s ease-out forwards;
+  z-index: 5;
+  animation: bubble-pop 1.2s ease-out forwards;
 }
 
 .bubble-boost {
-  filter: drop-shadow(0 0 4px rgba(143, 209, 106, 0.85));
+  filter: drop-shadow(0 0 6px rgba(143, 209, 106, 0.95));
 }
 
 .bubble-slow {
-  filter: drop-shadow(0 0 4px rgba(225, 113, 95, 0.85));
+  filter: drop-shadow(0 0 6px rgba(225, 113, 95, 0.95));
 }
 
 @keyframes bubble-pop {
-  0% { opacity: 0; transform: translate(-50%, 4px) scale(0.6); }
-  25% { opacity: 1; transform: translate(-50%, -2px) scale(1.15); }
-  100% { opacity: 0; transform: translate(-50%, -18px) scale(1); }
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.5); }
+  20% { opacity: 1; transform: translate(-50%, -2px) scale(1.3); }
+  100% { opacity: 0; transform: translate(-50%, -26px) scale(1); }
 }
 
 .endspurt-banner {
   position: absolute;
   left: 50%;
-  top: 40%;
+  top: 50%;
   transform: translate(-50%, -50%) scale(0.8);
   opacity: 0;
   pointer-events: none;
-  font-size: 34px;
+  z-index: 6;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: rgba(8, 14, 7, 0.82);
+  border: 2px solid var(--gold);
+  font-size: 32px;
   font-weight: 900;
   letter-spacing: 1px;
   color: var(--gold);
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 28px rgba(240, 200, 90, 0.35);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -706,17 +839,18 @@ img.assel-avatar,
 
 .finish-burst {
   position: absolute;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%) scale(0.85);
+  right: 14px;
+  top: 3px;
+  transform: scale(0.85);
   opacity: 0;
   pointer-events: none;
-  padding: 6px 10px;
+  z-index: 4;
+  padding: 4px 14px;
   border-radius: 999px;
-  background: rgba(240, 200, 90, 0.18);
+  background: rgba(240, 200, 90, 0.22);
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 900;
   text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
 }
@@ -727,9 +861,9 @@ img.assel-avatar,
 }
 
 @keyframes finish-burst-pop {
-  0% { transform: translateY(-50%) scale(0.5); opacity: 0; }
-  35% { transform: translateY(-50%) scale(1.12); opacity: 1; }
-  100% { transform: translateY(-50%) scale(1); opacity: 1; }
+  0% { transform: scale(0.5); opacity: 0; }
+  35% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes endspurt-pulse {
@@ -746,7 +880,6 @@ img.assel-avatar,
   box-shadow: inset 0 0 0 2px rgba(240, 200, 90, 0.38), 0 0 22px rgba(240, 200, 90, 0.16);
 }
 
-.race-callout,
 .countdown {
   position: absolute;
   left: 50%;
@@ -757,17 +890,28 @@ img.assel-avatar,
 }
 
 .race-callout {
-  top: 10px;
-  background: rgba(8, 14, 7, 0.9);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 3;
+  background: rgba(8, 14, 7, 0.92);
   border: 1px solid var(--accent);
   color: var(--accent);
-  font-weight: 700;
-  padding: 6px 14px;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 5px 16px;
   border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .race-callout.show {
   opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .countdown {
@@ -1017,14 +1161,23 @@ img.assel-avatar,
   font-weight: 700;
 }
 
-.shop-desc {
-  color: var(--muted);
-  font-size: 13px;
+.shop-fx {
+  margin: 2px 0 2px;
+}
+
+.shop-fx .fx-chip {
+  font-size: 12px;
+  padding: 4px 9px;
 }
 
 .shop-buy {
-  margin-top: 6px;
+  margin-top: 8px;
   width: 100%;
+}
+
+.owned-fx {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 /* --- Shop: Besitz ---------------------------------------------------------- */
@@ -1091,7 +1244,7 @@ img.assel-avatar,
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .status-pill {
@@ -1106,12 +1259,6 @@ img.assel-avatar,
 .status-pill.status-warn {
   border-color: var(--danger);
   color: var(--danger);
-}
-
-.hint-sub {
-  margin-top: -4px;
-  font-size: 12px;
-  opacity: 0.85;
 }
 
 .chip-calm {

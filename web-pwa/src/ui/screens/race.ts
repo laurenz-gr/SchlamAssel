@@ -41,21 +41,18 @@ export function raceScreen(app: AppCtx): HTMLElement {
   const countdown = el("div", { class: "countdown" });
   const endspurt = el("div", { class: "endspurt-banner", text: t("RACE_ENDSPURT") });
   const finishBurst = el("div", { class: "finish-burst", text: t("RACE_FINISH") });
-  const crowd = el("div", { class: "race-crowd", "aria-hidden": "true" }, [
-    el("span", { text: "●" }),
-    el("span", { text: "●" }),
-    el("span", { text: "●" }),
-    el("span", { text: "●" }),
-    el("span", { text: "●" }),
-    el("span", { text: "●" }),
-    el("span", { text: "●" }),
-    el("span", { text: "●" })
-  ]);
+  const crowd = el(
+    "div",
+    { class: "race-crowd", "aria-hidden": "true" },
+    Array.from({ length: 14 }, () => el("span", { text: "●" }))
+  );
+  // Reservierte Kopf-Buehne: Crowd + Mid-Race-Callout liegen hier, nie ueber den Lanes.
+  const stage = el("div", { class: "race-stage" }, [crowd, callout]);
 
   const board = el(
     "div",
     { class: "race-board", style: { backgroundImage: `url(${trackTile(track.surface)})` } },
-    [crowd, ...lanes, callout, endspurt, finishBurst, countdown]
+    [stage, ...lanes, endspurt, finishBurst, countdown]
   );
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -161,6 +158,7 @@ export function raceScreen(app: AppCtx): HTMLElement {
     // Mid-Race-Folgeeffekte fuers naechste Rennen + Post-Race-Event aufloesen.
     const last = isLastRace(run!);
     applyRaceAftereffects(run!, eventKinds);
+    run!.lastRaceAsselIndex = run!.playerAsselIndex;
     const playerRank = order.indexOf(run!.playerAsselIndex) + 1;
     resolvePostRaceEvent(run!, playerRank, last);
 

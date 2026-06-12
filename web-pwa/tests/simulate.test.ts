@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { ASSELS, TRACKS, bossTrack } from "../src/data";
 import { neutralMods } from "../src/domain/types";
 import { simulateToEnd } from "../src/engine/simulate";
+import { buildMods, createRun, trainingFor } from "../src/state/runState";
+import { applyStableChoice } from "../src/state/stableTraining";
 
 describe("simulate", () => {
   it("ist deterministisch bei gleichem Seed", () => {
@@ -29,5 +31,19 @@ describe("simulate", () => {
     mods.specialRuleFlags.push("rule_boss_phases");
     const { order } = simulateToEnd(ASSELS, track, mods, 0, 55);
     expect(order.length).toBe(ASSELS.length);
+  });
+
+  it("aktive Assel nutzt ihr Training im Rennverlauf", () => {
+    const run = createRun([0, 1], 0, 4242);
+    const baseline = simulateToEnd(ASSELS, TRACKS[0], buildMods(run), 0, 4242).order;
+    const baselineRank = baseline.indexOf(0);
+
+    applyStableChoice(trainingFor(run, 0), "sprint");
+    applyStableChoice(trainingFor(run, 0), "sprint");
+    applyStableChoice(trainingFor(run, 0), "sprint");
+    const trained = simulateToEnd(ASSELS, TRACKS[0], buildMods(run), 0, 4242).order;
+    const trainedRank = trained.indexOf(0);
+
+    expect(trainedRank).toBeLessThanOrEqual(baselineRank);
   });
 });

@@ -6,6 +6,7 @@ import { upgradeById } from "../../data";
 import { saveRun } from "../../state/persistence";
 import { advanceClimate } from "../../state/runState";
 import { shopOffersForRun, isOwned, buyUpgrade } from "../../state/shop";
+import { upgradeChips } from "../../engine/upgradeEffects";
 import type { Upgrade } from "../../domain/types";
 import type { AppCtx } from "../router";
 import { menuScreen } from "./menu";
@@ -43,12 +44,23 @@ export function shopScreen(app: AppCtx): HTMLElement {
       { disabled, primary: up.isRelic, class: "shop-buy" }
     );
 
+    const chips = el(
+      "div",
+      { class: "fx-chips shop-fx" },
+      upgradeChips(up).map((c) =>
+        el("span", { class: `fx-chip fx-${c.tone}` }, [
+          el("span", { text: t(c.labelKey) }),
+          ...(c.value ? [el("strong", { text: c.value })] : [])
+        ])
+      )
+    );
+
     return el("article", { class: `shop-card${up.isRelic ? " relic" : ""}${owned ? " owned" : ""}` }, [
       el("div", { class: "shop-swatch", style: { background: up.color } }),
       el("div", { class: "shop-info" }, [
         el("div", { class: "shop-kicker", text: up.isRelic ? t("SHOP_RELIC_TAG") : t("SHOP_UPGRADE_TAG") }),
         el("div", { class: "shop-name", text: t(up.nameKey) }),
-        el("div", { class: "shop-desc", text: t(up.descKey) }),
+        chips,
         buy
       ])
     ]);
@@ -65,10 +77,12 @@ export function shopScreen(app: AppCtx): HTMLElement {
     for (const id of run!.boughtUpgradeIds) {
       const up = upgradeById(id);
       if (!up) continue;
+      const fx = upgradeChips(up)[0];
       chips.append(
         el("span", { class: "owned-chip" }, [
           el("span", { class: "owned-dot", style: { background: up.color } }),
-          el("span", { text: t(up.nameKey) })
+          el("span", { text: t(up.nameKey) }),
+          ...(fx ? [el("strong", { class: "owned-fx", text: fx.value ?? t(fx.labelKey) })] : [])
         ])
       );
     }
@@ -86,7 +100,7 @@ export function shopScreen(app: AppCtx): HTMLElement {
   return shell({
     title: t("SHOP_TITLE"),
     right: budgetPill,
-    body: [el("p", { class: "hint", text: t("SHOP_HINT") }), list, ownedBox],
+    body: [list, ownedBox],
     actions: [
       button(
         t("SHOP_NEXT_RACE"),

@@ -1,5 +1,12 @@
-import type { RunState } from "./runState";
+import type { RunState, Training } from "./runState";
 import { withRunDefaults } from "./runState";
+
+/** Gespeicherter Run (v1 mit globalem `training` oder v2 mit Stall). */
+type SavedRunPayload = Partial<Omit<RunState, "version">> & {
+  version?: 1 | 2;
+  training?: Training;
+  finished?: boolean;
+};
 
 const RUN_KEY = "schlamassel_pwa_run_v1";
 const SETTINGS_KEY = "schlamassel_pwa_settings_v1";
@@ -53,8 +60,11 @@ export function loadRun(): RunState | null {
   const raw = safeGet(RUN_KEY);
   if (!raw) return null;
   try {
-    const parsed = JSON.parse(raw) as RunState;
-    if (parsed && parsed.version === 1 && !parsed.finished) return withRunDefaults(parsed);
+    const parsed = JSON.parse(raw) as SavedRunPayload;
+    const version = parsed.version;
+    if (parsed && (version === 1 || version === 2) && !parsed.finished) {
+      return withRunDefaults(parsed as RunState & { training?: Training; version?: number });
+    }
     return null;
   } catch {
     return null;

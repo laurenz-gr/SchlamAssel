@@ -62,7 +62,7 @@ describe("event picking", () => {
 
 describe("pressure & variance", () => {
   test("pressure level thresholds match Godot (30/55/80)", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     run.pressureValue = 0;
     expect(pressureLevel(run)).toBe(0);
     run.pressureValue = 30;
@@ -74,7 +74,7 @@ describe("pressure & variance", () => {
   });
 
   test("variance scale grows with race index and pressure", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     run.raceIndex = 0;
     expect(raceVarianceScale(run)).toBeCloseTo(0.85, 5);
     run.raceIndex = 1;
@@ -86,7 +86,7 @@ describe("pressure & variance", () => {
   });
 
   test("pressure is clamped to 0..100", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     addPressure(run, 200);
     expect(run.pressureValue).toBe(100);
     addPressure(run, -500);
@@ -100,25 +100,25 @@ describe("apply pre-race effects", () => {
   }
 
   test("stable tonic boosts the player's temp speed/cornering", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     applyPreRaceEvent(run, defOf("pre_stable_tonic"));
     expect(run.raceTempPlayerSpeedBonus).toBeCloseTo(0.35, 5);
     expect(run.raceTempPlayerCorneringBonus).toBeCloseTo(0.25, 5);
   });
 
   test("crowded track adds reward bonus and more events", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     applyPreRaceEvent(run, defOf("pre_crowded_track"));
     expect(run.raceTempRewardBonus).toBe(2);
     expect(run.raceTempEventChanceDelta).toBeCloseTo(0.05, 5);
   });
 
   test("bookmaker inspection: low pressure adds pressure, high pressure costs coins", () => {
-    const low = createRun(0, 1);
+    const low = createRun([0], 0, 1);
     applyPreRaceEvent(low, defOf("event_bookmaker_inspection"));
     expect(low.pressureValue).toBe(5);
 
-    const high = createRun(0, 1);
+    const high = createRun([0], 0, 1);
     high.pressureValue = 60; // level 2
     high.budget = 10;
     applyPreRaceEvent(high, defOf("event_bookmaker_inspection"));
@@ -127,7 +127,7 @@ describe("apply pre-race effects", () => {
   });
 
   test("power outage sets blackout rule for the race", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     applyPreRaceEvent(run, defOf("event_power_outage"));
     expect(run.raceTempRuleFlags).toContain("rule_blackout");
   });
@@ -139,19 +139,19 @@ describe("apply post-race effects", () => {
   }
 
   test("sponsor tip pays more for a podium finish", () => {
-    const podium = createRun(0, 1);
+    const podium = createRun([0], 0, 1);
     podium.budget = 5;
     applyPostRaceEvent(podium, defOf("post_sponsor_tip"), 2);
     expect(podium.budget).toBe(7);
 
-    const back = createRun(0, 1);
+    const back = createRun([0], 0, 1);
     back.budget = 5;
     applyPostRaceEvent(back, defOf("post_sponsor_tip"), 5);
     expect(back.budget).toBe(6);
   });
 
   test("illegal mod deal routes the speed gain into the next race + heavy pressure", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     applyPostRaceEvent(run, defOf("event_illegal_mod_deal"), 3);
     expect(run.eventSpeedMod).toBeGreaterThan(0);
     expect(run.pressureValue).toBe(14);
@@ -160,12 +160,12 @@ describe("apply post-race effects", () => {
 
 describe("aftereffects", () => {
   test("food crumbs improve next-race speed/stamina, clamped", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     applyRaceAftereffects(run, ["food", "food"]);
     expect(run.eventSpeedMod).toBeCloseTo(0.16, 5);
     expect(run.eventStaminaMod).toBeCloseTo(0.24, 5);
 
-    const many = createRun(0, 1);
+    const many = createRun([0], 0, 1);
     applyRaceAftereffects(many, new Array(50).fill("food"));
     expect(many.eventSpeedMod).toBeLessThanOrEqual(0.8);
   });
@@ -173,7 +173,7 @@ describe("aftereffects", () => {
 
 describe("resolve idempotency", () => {
   test("pre-race resolution applies once per race index", () => {
-    const run = createRun(0, 42);
+    const run = createRun([0], 0, 42);
     const payload = resolvePreRaceEvent(run);
     expect(PRE_IDS).toContain(payload.id);
     const budgetAfterFirst = run.budget;
@@ -185,7 +185,7 @@ describe("resolve idempotency", () => {
   });
 
   test("pre-race resolution resets stale temp modifiers first", () => {
-    const run = createRun(0, 7);
+    const run = createRun([0], 0, 7);
     run.raceTempWinOddsMult = 9;
     run.raceTempRewardBonus = 99;
     resolvePreRaceEvent(run);
@@ -195,7 +195,7 @@ describe("resolve idempotency", () => {
   });
 
   test("post-race resolution applies once per race index", () => {
-    const run = createRun(0, 99);
+    const run = createRun([0], 0, 99);
     const payload = resolvePostRaceEvent(run, 1);
     const budgetAfterFirst = run.budget;
     const pressureAfterFirst = run.pressureValue;
@@ -208,7 +208,7 @@ describe("resolve idempotency", () => {
 
 describe("broke stipend", () => {
   test("rescues once when budget hits zero, then lets you fail", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     run.budget = 0;
     expect(grantBrokeStipendIfNeeded(run)).toBe(BROKE_STIPEND);
     expect(run.budget).toBe(BROKE_STIPEND);
@@ -219,7 +219,7 @@ describe("broke stipend", () => {
   });
 
   test("does nothing while budget is positive", () => {
-    const run = createRun(0, 1);
+    const run = createRun([0], 0, 1);
     run.budget = 5;
     expect(grantBrokeStipendIfNeeded(run)).toBe(0);
     expect(run.budget).toBe(5);
@@ -228,12 +228,12 @@ describe("broke stipend", () => {
 
 describe("pressure lever via race offers", () => {
   test("safe meeting lowers pressure, risky raises it", () => {
-    const safe = createRun(0, 1);
+    const safe = createRun([0], 0, 1);
     safe.pressureValue = 30;
     selectRaceOffer(safe, { id: "x", trackId: safe.trackIds[0], risk: "safe", budgetBonus: 0, isBoss: false });
     expect(safe.pressureValue).toBe(30 + OFFER_PRESSURE.safe);
 
-    const risky = createRun(0, 1);
+    const risky = createRun([0], 0, 1);
     risky.pressureValue = 30;
     selectRaceOffer(risky, { id: "y", trackId: risky.trackIds[0], risk: "risky", budgetBonus: 2, isBoss: false });
     expect(risky.pressureValue).toBe(30 + OFFER_PRESSURE.risky);
@@ -242,7 +242,7 @@ describe("pressure lever via race offers", () => {
 
 describe("buildMods integration", () => {
   test("race-temp + variance flow into RunMods", () => {
-    const run: RunState = createRun(0, 1);
+    const run: RunState = createRun([0], 0, 1);
     run.raceIndex = 2;
     run.raceTempWinOddsMult = 1.08;
     run.raceTempPlayerSpeedBonus = 0.35;

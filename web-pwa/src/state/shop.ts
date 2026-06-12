@@ -1,11 +1,64 @@
-import { UPGRADES } from "../data";
-import type { Upgrade } from "../domain/types";
+import { UPGRADES, upgradeById } from "../data";
+import type { EffectKind, Upgrade } from "../domain/types";
 import { Rng } from "../engine/rng";
 import { isConsumableUpgrade, isSupportedUpgrade } from "../engine/upgradeEffects";
+import { addPressure } from "./runState";
 import type { RunState } from "./runState";
 
 const OFFER_COUNT = 3;
 const RELIC_ROW_CHANCE = 0.45;
+
+/** Boolesche Relikt-Flags, die der Spieler bereits über gekaufte Upgrades aktiviert hat. */
+function activeRelicEffects(run: RunState): Set<EffectKind> {
+  const active = new Set<EffectKind>();
+  for (const id of run.boughtUpgradeIds) {
+    const u = upgradeById(id);
+    if (u) active.add(u.effectKind);
+  }
+  return active;
+}
+
+/**
+ * Ein Angebot ist nur sinnvoll, wenn der Kauf mechanisch etwas bewirkt.
+ * - `relic_moss_compass` dupliziert `relic_lucky_moss` ohne Zusatzwirkung -> nie anbieten.
+ * - Relikte mit namensbasierter Zusatzwirkung sind immer wirksam.
+ * - Reine Boolean-Relikte sind ein No-Op, wenn ihr Flag schon aktiv ist.
+ */
+export function isMeaningfulOffer(run: RunState, upgrade: Upgrade): boolean {
+  if (upgrade.id === "relic_moss_compass") return false;
+  if (
+    upgrade.id === "relic_condensation_jar" ||
+    upgrade.id === "relic_illegal_heat_coil" ||
+    upgrade.id === "relic_bait_forceps"
+  ) {
+    return true;
+  }
+  switch (upgrade.effectKind) {
+    case "relic_fog_sprayer":
+    case "relic_lucky_moss":
+    case "relic_bookmaker_mistake":
+    case "relic_cork_training":
+      return !activeRelicEffects(run).has(upgrade.effectKind);
+    default:
+      return true;
+  }
+}
+
+/** Namensbasierte Godot-Zusatzeffekte beim Kauf (faithful zu run_state.apply_upgrade). */
+function applyPurchaseSideEffects(run: RunState, upgrade: Upgrade): void {
+  switch (upgrade.id) {
+    case "relic_condensation_jar":
+      run.climateType = "wet";
+      run.climateRemaining = Math.max(run.climateRemaining, 2);
+      break;
+    case "relic_illegal_heat_coil":
+      addPressure(run, 10);
+      break;
+    case "relic_bait_forceps":
+      run.budget += 1;
+      break;
+  }
+}
 
 function shuffled<T>(items: readonly T[], rng: Rng): T[] {
   const out = items.slice();
@@ -18,7 +71,10 @@ function shuffled<T>(items: readonly T[], rng: Rng): T[] {
 
 function availablePool(run: RunState): Upgrade[] {
   return UPGRADES.filter(
-    (u) => isSupportedUpgrade(u) && (isConsumableUpgrade(u) || !run.boughtUpgradeIds.includes(u.id))
+    (u) =>
+      isSupportedUpgrade(u) &&
+      (isConsumableUpgrade(u) || !run.boughtUpgradeIds.includes(u.id)) &&
+      isMeaningfulOffer(run, u)
   );
 }
 
@@ -67,5 +123,6 @@ export function buyUpgrade(run: RunState, upgrade: Upgrade): boolean {
   } else {
     run.boughtUpgradeIds.push(upgrade.id);
   }
+  applyPurchaseSideEffects(run, upgrade);
   return true;
 }

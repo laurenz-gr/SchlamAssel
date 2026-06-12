@@ -202,6 +202,10 @@ for (const file of listFiles(join(GODOT, "data", "tracks"), ".tres")) {
 tracks.sort((a, b) => Number(a.isBoss) - Number(b.isBoss) || a.id.localeCompare(b.id));
 
 // --- Upgrades / Relikte ------------------------------------------------------
+// Hinweis: Das effect_kind-Mapping (EFFECT_KIND oben) ist 1:1 zu Godot.
+// Godots namensbasierte Zusatzeffekte (z. B. Condensation Jar -> Nass-Klima,
+// Heat Coil -> +Druck, Bait Forceps -> +1 Budget, Moss Compass = Duplikat von
+// Lucky Moss) liegen bewusst im PWA-Code (state/shop.ts), nicht im Datenexport.
 // Standard-Shop-Kosten wie godot RewardGenerator._apply_default_shop_cost.
 function defaultShopCost(isRelic, effectKind) {
   if (isRelic) return 3;

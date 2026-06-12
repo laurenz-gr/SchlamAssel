@@ -5,9 +5,12 @@ import { generateRaceOffers } from "../engine/offers";
 import { applyUpgradeToMods } from "../engine/upgradeEffects";
 import { Rng } from "../engine/rng";
 import type { RaceOffer } from "../engine/offers";
+import { emptyTraining } from "./stableTraining";
 
 export const START_BUDGET = 12;
 export const RACES_TOTAL = 3;
+/** Anzahl Asseln im Spieler-Stall zu Run-Start. */
+export const START_TEAM_SIZE = 3;
 export const PRESSURE_MAX = 100;
 export const BROKE_STIPEND = 3;
 
@@ -56,13 +59,19 @@ export interface EventCardPayload {
 }
 
 export interface RunState {
-  version: 1;
+  version: 2;
   seed: number;
   raceIndex: number;
   racesTotal: number;
   budget: number;
+  /** Aktive Assel für dieses Rennen (Einsatz). */
   playerAsselIndex: number;
-  training: Training;
+  /** Indizes der Asseln im Spieler-Stall (Subset von ASSELS). */
+  ownedAsselIndexes: number[];
+  /** Trainingswerte pro Assel-Index (nur Stall-Asseln relevant). */
+  asselTraining: Record<string, Training>;
+  /** Assel, die zuletzt ein Rennen gefahren hat (Trainings-Screen). */
+  lastRaceAsselIndex: number;
   trackIds: string[];
   boughtUpgradeIds: string[];
   lastResult: LastResult | null;
@@ -125,15 +134,22 @@ function rollClimate(seed: number): ClimateType {
   return "mixed";
 }
 
-export function createRun(playerAsselIndex: number, seed = Date.now()): RunState {
+export function createRun(ownedAsselIndexes: number[], activeAsselIndex: number, seed = Date.now()): RunState {
+  const owned = [...new Set(ownedAsselIndexes)].sort((a, b) => a - b);
+  const active = owned.includes(activeAsselIndex) ? activeAsselIndex : owned[0] ?? 0;
+  const asselTraining: Record<string, Training> = {};
+  for (const idx of owned) asselTraining[String(idx)] = emptyTraining();
+
   return {
-    version: 1,
+    version: 2,
     seed: seed >>> 0,
     raceIndex: 0,
     racesTotal: RACES_TOTAL,
     budget: START_BUDGET,
-    playerAsselIndex,
-    training: { speed: 0, acceleration: 0, stamina: 0, cornering: 0 },
+    playerAsselIndex: active,
+    ownedAsselIndexes: owned,
+    asselTraining,
+    lastRaceAsselIndex: active,
     trackIds: pickTrackIds(seed),
     boughtUpgradeIds: [],
     lastResult: null,
@@ -163,10 +179,51 @@ export function createRun(playerAsselIndex: number, seed = Date.now()): RunState
   };
 }
 
-/** Ergänzt fehlende Event-/Druck-Felder bei älteren Spielständen (Save-Migration). */
-export function withRunDefaults(run: RunState): RunState {
-  const base = createRun(run.playerAsselIndex ?? 0, run.seed ?? Date.now());
-  return { ...base, ...run };
+/** Trainingswerte einer Stall-Assel (legt fehlende Keys an). */
+export function trainingFor(run: RunState, asselIndex: number): Training {
+  const key = String(asselIndex);
+  if (!run.asselTraining[key]) run.asselTraining[key] = emptyTraining();
+  return run.asselTraining[key];
+}
+
+/** Asseln im Spieler-Stall als Datenobjekte. */
+export function ownedAssels(run: RunState): Assel[] {
+  return run.ownedAsselIndexes.map((i) => ASSELS[i]).filter((a): a is Assel => a != null);
+}
+
+/** Aktive Assel wechseln (nur Stall-Asseln erlaubt). */
+export function setActiveAssel(run: RunState, asselIndex: number): boolean {
+  if (!run.ownedAsselIndexes.includes(asselIndex)) return false;
+  run.playerAsselIndex = asselIndex;
+  return true;
+}
+
+/** Ergänzt fehlende Felder bei älteren Spielständen (v1 → v2 Migration). */
+export function withRunDefaults(raw: RunState & { training?: Training; version?: number }): RunState {
+  const playerIdx = raw.playerAsselIndex ?? 0;
+  const seed = raw.seed ?? Date.now();
+  const base = createRun([playerIdx], playerIdx, seed);
+
+  const merged = { ...base, ...raw, version: 2 as const };
+
+  if (!raw.ownedAsselIndexes?.length) {
+    merged.ownedAsselIndexes = [playerIdx];
+  }
+  if (!raw.asselTraining || Object.keys(raw.asselTraining).length === 0) {
+    merged.asselTraining = { ...base.asselTraining };
+    if (raw.training) {
+      merged.asselTraining[String(playerIdx)] = { ...raw.training };
+    }
+  }
+  for (const idx of merged.ownedAsselIndexes) {
+    const key = String(idx);
+    if (!merged.asselTraining[key]) merged.asselTraining[key] = emptyTraining();
+  }
+  if (merged.lastRaceAsselIndex == null || !merged.ownedAsselIndexes.includes(merged.lastRaceAsselIndex)) {
+    merged.lastRaceAsselIndex = merged.playerAsselIndex;
+  }
+
+  return merged;
 }
 
 export function currentTrack(run: RunState): Track {
@@ -196,10 +253,11 @@ export function grantBrokeStipendIfNeeded(run: RunState): number {
 
 export function buildMods(run: RunState): RunMods {
   const mods = neutralMods(run.playerAsselIndex, run.raceIndex);
-  mods.playerTrainingSpeed = run.training.speed;
-  mods.playerTrainingAcceleration = run.training.acceleration;
-  mods.playerTrainingStamina = run.training.stamina;
-  mods.playerTrainingCornering = run.training.cornering;
+  const training = trainingFor(run, run.playerAsselIndex);
+  mods.playerTrainingSpeed = training.speed;
+  mods.playerTrainingAcceleration = training.acceleration;
+  mods.playerTrainingStamina = training.stamina;
+  mods.playerTrainingCornering = training.cornering;
   for (const id of run.boughtUpgradeIds) {
     const upgrade = upgradeById(id);
     if (upgrade) applyUpgradeToMods(mods, upgrade);
